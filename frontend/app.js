@@ -68,6 +68,15 @@ const REGIME_COLORS = {
 // waking, say plainly that the backend is offline, and fail fast from then on.
 let _connFails = 0
 let _offline = false
+// Render suspends free backends when the month's shared free hours run out, and
+// resumes them on the 1st. Only shown while the backend can't be reached.
+function pausedUntil() {
+  const now = new Date()
+  if (now.getDate() === 1) return 'This month’s free hosting hours ran out; it comes back on its own later today.'
+  const first = new Date(now.getFullYear(), now.getMonth() + 1, 1)
+  return 'This month’s free hosting hours have run out; it comes back on its own on ' +
+    first.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '.'
+}
 const RETRY_BUDGET_MS = 20000
 
 function setConn(reachable, offline = false) {
@@ -90,7 +99,7 @@ function setConn(reachable, offline = false) {
     _offline = true
     b.classList.add('offline')
     b.innerHTML = '<span class="conn-dot"></span><span>The live backend is offline right now, so backtests, ' +
-      'predictions and scans can’t run. Please check back later.</span>' +
+      'predictions and scans can’t run. ' + pausedUntil() + '</span>' +
       '<button type="button" class="btn btn-ghost btn-sm conn-retry">Check again</button>'
     b.querySelector('.conn-retry').addEventListener('click', checkBackend)
   } else if (!b.classList.contains('offline')) {
@@ -201,7 +210,7 @@ async function api(path, opts = {}) {
 // What to tell the reader when a request returned nothing.
 const failMsg = (data, fallback) =>
   data?.error ? 'Error: ' + data.error
-  : _offline ? 'The backend is offline right now, so this can’t run. Please check back later.'
+  : _offline ? 'The backend is offline right now, so this can’t run. ' + pausedUntil()
   : fallback
 
 const el     = id => document.getElementById(id)
