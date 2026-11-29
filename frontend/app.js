@@ -124,17 +124,6 @@ async function savedApi(name) {
   return null
 }
 
-// The backend's own keep-alive holds it awake on weekdays 09:00-16:30 New York
-// time (backend/app.py), so a live call in that window costs no wake-up.
-function backendLikelyWarm(now = new Date()) {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
-  }).formatToParts(now).map(x => [x.type, x.value]))
-  if (p.weekday === 'Sat' || p.weekday === 'Sun') return false
-  const m = Number(p.hour) * 60 + Number(p.minute)
-  return m >= 9 * 60 && m < 16 * 60 + 30
-}
-
 // "Saved Nov 7, 4:41 PM. Refresh for live numbers." under a result shown from a saved copy.
 function savedNote(box, iso, what = 'Refresh') {
   if (!box || !iso) return
@@ -1561,15 +1550,15 @@ function initSignals() {
   }
 
   // Opening the page: the default list's scan saved after the last close shows
-  // at once (tools/static_api.py). During market hours the backend is awake
-  // anyway, so a live scan replaces it; outside them, Rescan goes live.
+  // at once (tools/static_api.py); Rescan goes live. Opening the page on the
+  // default list doesn't wake the backend, which costs free-tier hours.
   let regimeFromSave = false
   async function firstLoad() {
     renderChips()
     const saved = await savedApi('screener.json')
     const same = saved && saved.tickers && saved.tickers.length === tickers.length &&
       tickers.every(t => saved.tickers.includes(t))
-    if (!same || backendLikelyWarm()) { loadRegime(); scan(); return }
+    if (!same) { loadRegime(); scan(); return }
     loadRegime(saved.regime); regimeFromSave = true
     const keep = saved.scan.scanned.filter(row => tickers.includes(row.ticker))
     renderScan({ ...saved.scan, scanned: tickers.map(t => keep.find(r => r.ticker === t)).filter(Boolean) })

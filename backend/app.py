@@ -149,11 +149,16 @@ def _start_keepalive():
     first visitor pays one ~50s cold start, which the frontend already covers
     with a "waking the backend" pill.
 
+    Off by default since 2026-11-29: even the window used ~205 of the 750
+    shared hours, and the cap still ran out every month. Set KEEPALIVE=1 to
+    turn it back on (sensible only on a paid instance or a workspace of its own).
     Active only in production, where Render sets RENDER_EXTERNAL_URL.
     """
     import threading
     import time
 
+    if os.getenv('KEEPALIVE', '').strip().lower() not in ('1', 'true', 'yes'):
+        return
     url = os.getenv('RENDER_EXTERNAL_URL', '').strip()
     if not url:
         host = os.getenv('RENDER_EXTERNAL_HOSTNAME', '').strip()
@@ -887,8 +892,8 @@ def optimize_portfolio():
 @app.route('/health')
 @limiter.exempt
 def health():
-    # Exempt from rate limiting: the keep-warm self-ping (and any external
-    # uptime monitor) hits this frequently to keep the free instance awake.
+    # Exempt from rate limiting: uptime checks and the opt-in self-ping
+    # (KEEPALIVE=1) hit it, and so does the page's wake-on-intent ping.
     return jsonify({
         'status': 'ok',
         'ts':     datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),

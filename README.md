@@ -559,7 +559,7 @@ alphaglyph/
 │   ├── index.html · backtest.html · options.html · predict.html
 │   ├── screener.html · portfolio.html · research.html
 │   └── style.css · config.js · app.js · options.js
-├── .github/workflows/   ci.yml · keepwarm.yml
+├── .github/workflows/   ci.yml · forward-ledger.yml · static-api.yml · options-quotes.yml
 └── render.yaml · .flake8 · .env.example · README.md
 ```
 
@@ -596,7 +596,8 @@ IPs, while Tiingo's free tier is reliable from anywhere.
 | `DATABASE_URL` | Postgres connection string — makes the **forward ledger survive redeploys** (SQLite used if unset) |
 | `PORT` | Flask port (default 5000) |
 | `CORS_ORIGINS` | Allowed origins (default `*`; set to your Vercel URL in prod) |
-| `KEEPALIVE_SECONDS` | Self-ping interval to keep the free Render instance warm (default 600) |
+| `KEEPALIVE` | `1` turns on a weekday 09:00-16:30 ET self-ping that keeps the instance awake. Off by default: it uses about 205 of Render's 750 shared free hours a month |
+| `KEEPALIVE_SECONDS` | Self-ping interval when `KEEPALIVE=1` (default 600) |
 
 ---
 
@@ -608,7 +609,7 @@ IPs, while Tiingo's free tier is reliable from anywhere.
   ledger to accrue across redeploys.
 - **Frontend → Vercel** — root directory `frontend/`, no build step; point
   `frontend/config.js` (`window.RENDER_URL`) at your Render API URL.
-- **`workers = 1`** keeps the in-process cache, rate limiter, and keep-warm thread
+- **`workers = 1`** keeps the in-process cache, rate limiter, and (opt-in) keep-warm thread
   coherent; the free instance self-pings `RENDER_EXTERNAL_URL` every ~10 min so it
   stays warm without an external uptime service.
 
