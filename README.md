@@ -37,8 +37,9 @@ Backtest Overfitting**, a transaction-cost sensitivity sweep, and an append-only
 **forward track record** that grades predictions after the fact.
 
 <p align="center">
-  <a href="https://alphaglyph.org"><img src="docs/screenshots/verdict.png" width="860" alt="Strategy Validation Report: skill test vs random timing, Deflated Sharpe, and Fama-French alpha combined into one colour-coded verdict"></a>
+  <a href="https://alphaglyph.org"><img src="docs/demo.gif" width="860" alt="A real backtest, recorded: the Ride the trend preset (SMA 20/50 on SPY and QQQ) runs, earns +0.54% against +67.6% for buying SPY, and the Monte Carlo, Validation and Trades tabs show why"></a>
 </p>
+<p align="center"><sub>A real run, recorded by <code>tools/make_demo.py</code>: every number was computed by the backend during the capture.</sub></p>
 
 > ⚠️ **Disclaimer — educational, simulated only.** AlphaGlyph backtests strategies at
 > **real historical market prices** with **simulated capital**. There is no brokerage
