@@ -5,45 +5,131 @@
    "components": [
     {
      "available": true,
-     "confidence": 0.24719999999999995,
+     "confidence": 0.2478000000000001,
      "distribution": {
-      "q10": -1.48,
-      "q25": -0.85,
-      "q50": -0.06,
+      "q10": -1.4,
+      "q25": -0.77,
+      "q50": 0.0,
       "q75": 2.33,
-      "q90": 4.74
+      "q90": 4.69
      },
      "factors": [
       "ML transformer puts the odds of an up-move at 55% over the next 5 trading days.",
-      "Model's median forecast return: -0.1% (q10 -1.5% \u2026 q90 +4.7%)."
+      "Model's median forecast return: +0.0% (q10 -1.4% \u2026 q90 +4.7%)."
      ],
      "key": "price",
      "label": "Price / Technical (ML transformer)",
-     "p_up": 0.5486,
-     "price": 354.0,
-     "score": 0.09719999999999995,
+     "p_up": 0.5489,
+     "price": 351.19,
+     "score": 0.09780000000000011,
      "signal": "HOLD",
      "source": "ml",
-     "vol": 22.1,
-     "weight": 0.368
+     "vol": 21.22,
+     "weight": 0.273
     },
     {
      "available": true,
-     "confidence": 0.7065,
+     "confidence": 0.6990000000000001,
      "eps_yoy_pct": 13.5,
      "event_risk": false,
      "factors": [
-      "Beat EPS estimates by 5.8% on Nov 02, 2026 (29d ago).",
-      "Post-earnings drift (PEAD) still leans higher (52% of its ~1-quarter window remaining).",
+      "Beat EPS estimates by 5.8% on Nov 02, 2026 (30d ago).",
+      "Post-earnings drift (PEAD) still leans higher (50% of its ~1-quarter window remaining).",
       "Reported EPS is up 14% year-over-year.",
-      "Next report in ~58d."
+      "Earnings history from a saved snapshot (2026-12-02); the live earnings feed was unavailable.",
+      "Next report in ~57d."
      ],
      "key": "earnings",
      "label": "Earnings (PEAD + growth)",
-     "next_days": 58,
-     "score": 0.322156624289871,
+     "next_days": 57,
+     "score": 0.3154399915535362,
      "surprise_pct": 5.8,
-     "weight": 0.632
+     "weight": 0.462
+    },
+    {
+     "available": true,
+     "confidence": 0.6,
+     "factors": [
+      "News tone over the last week is positive (+0.5 on GDELT's \u221210\u2026+10 scale) and steady vs its 60-day average."
+     ],
+     "key": "sentiment",
+     "label": "News sentiment (GDELT)",
+     "n_points": 58,
+     "score": 0.12198886923533311,
+     "tone": 0.53,
+     "tone_momentum": 0.08,
+     "weight": 0.265
+    }
+   ],
+   "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
+   "distribution": {
+    "q10": -1.4,
+    "q25": -0.77,
+    "q50": 0.0,
+    "q75": 2.33,
+    "q90": 4.69
+   },
+   "generated_at": "2026-12-02T17:00:29.746988+00:00",
+   "horizon": 5,
+   "prediction": {
+    "agreement": 0.897,
+    "confidence": 0.521,
+    "confidence_label": "WEAK",
+    "direction": "BULLISH",
+    "p_up": 0.6024,
+    "score": 0.2048,
+    "signal": "BUY",
+    "verdict_text": "AAPL leans bullish over the next few days \u2014 a blended 60% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
+   },
+   "price": 351.19,
+   "snapshot_at": "2026-12-02T16:58Z",
+   "ticker": "AAPL"
+  },
+  "AMZN": {
+   "available": true,
+   "components": [
+    {
+     "available": true,
+     "confidence": 0.27480000000000004,
+     "distribution": {
+      "q10": -1.4,
+      "q25": -0.75,
+      "q50": 0.12,
+      "q75": 2.88,
+      "q90": 5.49
+     },
+     "factors": [
+      "ML transformer puts the odds of an up-move at 56% over the next 5 trading days.",
+      "Model's median forecast return: +0.1% (q10 -1.4% \u2026 q90 +5.5%)."
+     ],
+     "key": "price",
+     "label": "Price / Technical (ML transformer)",
+     "p_up": 0.5624,
+     "price": 262.48,
+     "score": 0.12480000000000002,
+     "signal": "BUY",
+     "source": "ml",
+     "vol": 26.44,
+     "weight": 0.433
+    },
+    {
+     "available": true,
+     "confidence": 0.5991000000000001,
+     "eps_yoy_pct": -3.1,
+     "event_risk": false,
+     "factors": [
+      "Missed EPS estimates by 3.5% on Oct 29, 2026 (34d ago).",
+      "Post-earnings drift (PEAD) still leans lower (43% of its ~1-quarter window remaining).",
+      "Reported EPS is down 3% year-over-year.",
+      "Earnings history from a saved snapshot (2026-12-02); the live earnings feed was unavailable.",
+      "Next report in ~64d."
+     ],
+     "key": "earnings",
+     "label": "Earnings (PEAD + growth)",
+     "next_days": 64,
+     "score": -0.14191698133740815,
+     "surprise_pct": -3.47,
+     "weight": 0.567
     },
     {
      "available": false,
@@ -55,110 +141,26 @@
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
    "distribution": {
-    "q10": -1.48,
-    "q25": -0.85,
-    "q50": -0.06,
-    "q75": 2.33,
-    "q90": 4.74
+    "q10": -1.4,
+    "q25": -0.75,
+    "q50": 0.12,
+    "q75": 2.88,
+    "q90": 5.49
    },
-   "generated_at": "2026-12-02T02:15:04.116223+00:00",
+   "generated_at": "2026-12-02T17:03:03.356806+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.892,
-    "confidence": 0.508,
-    "confidence_label": "WEAK",
-    "direction": "BULLISH",
-    "p_up": 0.6197,
-    "score": 0.2394,
-    "signal": "BUY",
-    "verdict_text": "AAPL leans bullish over the next few days \u2014 a blended 62% chance of an up-move across price, earnings, where the signals broadly agree."
-   },
-   "price": 354.0,
-   "snapshot_at": "2026-12-02T02:13Z",
-   "ticker": "AAPL"
-  },
-  "AMZN": {
-   "available": true,
-   "components": [
-    {
-     "available": true,
-     "confidence": 0.27460000000000007,
-     "distribution": {
-      "q10": -1.43,
-      "q25": -0.77,
-      "q50": 0.09,
-      "q75": 2.84,
-      "q90": 5.45
-     },
-     "factors": [
-      "ML transformer puts the odds of an up-move at 56% over the next 5 trading days.",
-      "Model's median forecast return: +0.1% (q10 -1.4% \u2026 q90 +5.5%)."
-     ],
-     "key": "price",
-     "label": "Price / Technical (ML transformer)",
-     "p_up": 0.5623,
-     "price": 258.74,
-     "score": 0.12460000000000004,
-     "signal": "BUY",
-     "source": "ml",
-     "vol": 26.33,
-     "weight": 0.313
-    },
-    {
-     "available": true,
-     "confidence": 0.6066,
-     "eps_yoy_pct": -3.1,
-     "event_risk": false,
-     "factors": [
-      "Missed EPS estimates by 3.5% on Oct 29, 2026 (33d ago).",
-      "Post-earnings drift (PEAD) still leans lower (45% of its ~1-quarter window remaining).",
-      "Reported EPS is down 3% year-over-year.",
-      "Next report in ~65d."
-     ],
-     "key": "earnings",
-     "label": "Earnings (PEAD + growth)",
-     "next_days": 65,
-     "score": -0.14634186140446812,
-     "surprise_pct": -3.47,
-     "weight": 0.414
-    },
-    {
-     "available": true,
-     "confidence": 0.6,
-     "factors": [
-      "News tone over the last week is neutral (+0.2 on GDELT's \u221210\u2026+10 scale) and steady vs its 60-day average."
-     ],
-     "key": "sentiment",
-     "label": "News sentiment (GDELT)",
-     "n_points": 61,
-     "score": 0.030762986945298533,
-     "tone": 0.18,
-     "tone_momentum": -0.03,
-     "weight": 0.273
-    }
-   ],
-   "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
-   "distribution": {
-    "q10": -1.43,
-    "q25": -0.77,
-    "q50": 0.09,
-    "q75": 2.84,
-    "q90": 5.45
-   },
-   "generated_at": "2026-12-02T02:18:11.715918+00:00",
-   "horizon": 5,
-   "prediction": {
-    "agreement": 0.882,
-    "confidence": 0.471,
+    "agreement": 0.868,
+    "confidence": 0.428,
     "confidence_label": "WEAK",
     "direction": "NEUTRAL",
-    "p_up": 0.4934,
-    "score": -0.0132,
+    "p_up": 0.4868,
+    "score": -0.0264,
     "signal": "HOLD",
-    "verdict_text": "AMZN is roughly balanced over the next few days \u2014 a blended 49% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
+    "verdict_text": "AMZN is roughly balanced over the next few days \u2014 a blended 49% chance of an up-move across price, earnings, where the signals broadly agree."
    },
-   "price": 258.74,
-   "snapshot_at": "2026-12-02T02:13Z",
+   "price": 262.48,
+   "snapshot_at": "2026-12-02T16:58Z",
    "ticker": "AMZN"
   },
   "JPM": {
@@ -166,12 +168,12 @@
    "components": [
     {
      "available": true,
-     "confidence": 0.27660000000000007,
+     "confidence": 0.277,
      "distribution": {
-      "q10": -1.34,
-      "q25": -0.72,
-      "q50": 0.07,
-      "q75": 2.44,
+      "q10": -1.31,
+      "q25": -0.69,
+      "q50": 0.1,
+      "q75": 2.46,
       "q90": 4.84
      },
      "factors": [
@@ -180,62 +182,70 @@
      ],
      "key": "price",
      "label": "Price / Technical (ML transformer)",
-     "p_up": 0.5633,
-     "price": 322.31,
-     "score": 0.12660000000000005,
+     "p_up": 0.5635,
+     "price": 324.11,
+     "score": 0.127,
      "signal": "BUY",
      "source": "ml",
-     "vol": 20.87,
-     "weight": 0.49
+     "vol": 20.57,
+     "weight": 0.346
     },
     {
      "available": true,
-     "confidence": 0.4797,
+     "confidence": 0.47219999999999995,
      "eps_yoy_pct": 13.4,
      "event_risk": false,
      "factors": [
-      "Missed EPS estimates by 3.2% on Oct 13, 2026 (49d ago).",
-      "Post-earnings drift (PEAD) still leans lower (18% of its ~1-quarter window remaining).",
+      "Missed EPS estimates by 3.2% on Oct 13, 2026 (50d ago).",
+      "Post-earnings drift (PEAD) still leans lower (17% of its ~1-quarter window remaining).",
       "Reported EPS is up 13% year-over-year.",
-      "Next report in ~44d."
+      "Earnings history from a saved snapshot (2026-12-02); the live earnings feed was unavailable.",
+      "Next report in ~43d."
      ],
      "key": "earnings",
      "label": "Earnings (PEAD + growth)",
-     "next_days": 44,
-     "score": 0.06736194157764877,
+     "next_days": 43,
+     "score": 0.0715243141708542,
      "surprise_pct": -3.24,
-     "weight": 0.51
+     "weight": 0.354
     },
     {
-     "available": false,
-     "factors": [],
+     "available": true,
+     "confidence": 0.6,
+     "factors": [
+      "News tone over the last week is neutral (-0.4 on GDELT's \u221210\u2026+10 scale) and deteriorating vs its 60-day average."
+     ],
      "key": "sentiment",
      "label": "News sentiment (GDELT)",
-     "reason": "no coverage"
+     "n_points": 58,
+     "score": -0.15250746523356706,
+     "tone": -0.45,
+     "tone_momentum": -0.32,
+     "weight": 0.3
     }
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
    "distribution": {
-    "q10": -1.34,
-    "q25": -0.72,
-    "q50": 0.07,
-    "q75": 2.44,
+    "q10": -1.31,
+    "q25": -0.69,
+    "q50": 0.1,
+    "q75": 2.46,
     "q90": 4.84
    },
-   "generated_at": "2026-12-02T02:19:11.112047+00:00",
+   "generated_at": "2026-12-02T17:03:22.213006+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.97,
-    "confidence": 0.375,
+    "agreement": 0.882,
+    "confidence": 0.417,
     "confidence_label": "WEAK",
     "direction": "NEUTRAL",
-    "p_up": 0.5482,
-    "score": 0.0964,
+    "p_up": 0.5118,
+    "score": 0.0235,
     "signal": "HOLD",
-    "verdict_text": "JPM is roughly balanced over the next few days \u2014 a blended 55% chance of an up-move across price, earnings, where the signals broadly agree."
+    "verdict_text": "JPM is roughly balanced over the next few days \u2014 a blended 51% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
    },
-   "price": 322.31,
-   "snapshot_at": "2026-12-02T02:13Z",
+   "price": 324.11,
+   "snapshot_at": "2026-12-02T16:58Z",
    "ticker": "JPM"
   },
   "MSFT": {
@@ -243,45 +253,46 @@
    "components": [
     {
      "available": true,
-     "confidence": 0.27000000000000013,
+     "confidence": 0.2722000000000001,
      "distribution": {
-      "q10": -1.66,
-      "q25": -0.94,
-      "q50": 0.03,
-      "q75": 3.23,
-      "q90": 6.26
+      "q10": -1.63,
+      "q25": -0.91,
+      "q50": 0.06,
+      "q75": 3.28,
+      "q90": 6.31
      },
      "factors": [
       "ML transformer puts the odds of an up-move at 56% over the next 5 trading days.",
-      "Model's median forecast return: +0.0% (q10 -1.7% \u2026 q90 +6.3%)."
+      "Model's median forecast return: +0.1% (q10 -1.6% \u2026 q90 +6.3%)."
      ],
      "key": "price",
      "label": "Price / Technical (ML transformer)",
-     "p_up": 0.56,
-     "price": 487.2,
-     "score": 0.1200000000000001,
+     "p_up": 0.5611,
+     "price": 475.46,
+     "score": 0.12220000000000009,
      "signal": "BUY",
      "source": "ml",
-     "vol": 33.5,
-     "weight": 0.427
+     "vol": 33.74,
+     "weight": 0.433
     },
     {
      "available": true,
-     "confidence": 0.6027,
+     "confidence": 0.5952000000000001,
      "eps_yoy_pct": 18.4,
      "event_risk": false,
      "factors": [
-      "Beat EPS estimates by 3.6% on Oct 28, 2026 (34d ago).",
-      "Post-earnings drift (PEAD) still leans higher (43% of its ~1-quarter window remaining).",
+      "Beat EPS estimates by 3.6% on Oct 28, 2026 (35d ago).",
+      "Post-earnings drift (PEAD) still leans higher (42% of its ~1-quarter window remaining).",
       "Reported EPS is up 18% year-over-year.",
-      "Next report in ~57d."
+      "Earnings history from a saved snapshot (2026-12-02); the live earnings feed was unavailable.",
+      "Next report in ~56d."
      ],
      "key": "earnings",
      "label": "Earnings (PEAD + growth)",
-     "next_days": 57,
-     "score": 0.26908860871709395,
+     "next_days": 56,
+     "score": 0.2645291732944983,
      "surprise_pct": 3.59,
-     "weight": 0.573
+     "weight": 0.567
     },
     {
      "available": false,
@@ -293,26 +304,26 @@
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
    "distribution": {
-    "q10": -1.66,
-    "q25": -0.94,
-    "q50": 0.03,
-    "q75": 3.23,
-    "q90": 6.26
+    "q10": -1.63,
+    "q25": -0.91,
+    "q50": 0.06,
+    "q75": 3.28,
+    "q90": 6.31
    },
-   "generated_at": "2026-12-02T02:16:08.096181+00:00",
+   "generated_at": "2026-12-02T17:01:33.227125+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.926,
-    "confidence": 0.444,
+    "agreement": 0.929,
+    "confidence": 0.439,
     "confidence_label": "WEAK",
     "direction": "BULLISH",
-    "p_up": 0.6027,
-    "score": 0.2054,
+    "p_up": 0.6015,
+    "score": 0.2029,
     "signal": "BUY",
     "verdict_text": "MSFT leans bullish over the next few days \u2014 a blended 60% chance of an up-move across price, earnings, where the signals broadly agree."
    },
-   "price": 487.2,
-   "snapshot_at": "2026-12-02T02:13Z",
+   "price": 475.46,
+   "snapshot_at": "2026-12-02T16:58Z",
    "ticker": "MSFT"
   },
   "NVDA": {
@@ -320,129 +331,46 @@
    "components": [
     {
      "available": true,
-     "confidence": 0.3046000000000001,
+     "confidence": 0.3074,
      "distribution": {
-      "q10": -2.72,
-      "q25": -1.85,
-      "q50": -0.54,
-      "q75": 4.25,
-      "q90": 8.11
+      "q10": -2.63,
+      "q25": -1.76,
+      "q50": -0.46,
+      "q75": 4.34,
+      "q90": 8.19
      },
      "factors": [
       "ML transformer puts the odds of an up-move at 58% over the next 5 trading days.",
-      "Model's median forecast return: -0.5% (q10 -2.7% \u2026 q90 +8.1%)."
+      "Model's median forecast return: -0.5% (q10 -2.6% \u2026 q90 +8.2%)."
      ],
      "key": "price",
      "label": "Price / Technical (ML transformer)",
-     "p_up": 0.5773,
-     "price": 152.55,
-     "score": 0.15460000000000007,
+     "p_up": 0.5787,
+     "price": 156.67,
+     "score": 0.15739999999999998,
      "signal": "HOLD",
      "source": "ml",
-     "vol": 52.61,
-     "weight": 0.281
+     "vol": 52.48,
+     "weight": 0.366
     },
     {
      "available": true,
-     "confidence": 0.8957999999999999,
+     "confidence": 0.8883000000000001,
      "eps_yoy_pct": 106.2,
      "event_risk": false,
      "factors": [
-      "Beat EPS estimates by 8.4% on Nov 17, 2026 (14d ago).",
-      "Post-earnings drift (PEAD) still leans higher (77% of its ~1-quarter window remaining).",
+      "Beat EPS estimates by 8.4% on Nov 17, 2026 (15d ago).",
+      "Post-earnings drift (PEAD) still leans higher (75% of its ~1-quarter window remaining).",
       "Reported EPS is up 106% year-over-year.",
-      "Next report in ~85d."
+      "Earnings history from a saved snapshot (2026-12-02); the live earnings feed was unavailable.",
+      "Next report in ~84d."
      ],
      "key": "earnings",
      "label": "Earnings (PEAD + growth)",
-     "next_days": 85,
-     "score": 0.7351774167989151,
+     "next_days": 84,
+     "score": 0.7267289892434361,
      "surprise_pct": 8.36,
-     "weight": 0.497
-    },
-    {
-     "available": true,
-     "confidence": 0.6,
-     "factors": [
-      "News tone over the last week is negative (-1.1 on GDELT's \u221210\u2026+10 scale) and deteriorating vs its 60-day average."
-     ],
-     "key": "sentiment",
-     "label": "News sentiment (GDELT)",
-     "n_points": 61,
-     "score": -0.3493540003679003,
-     "tone": -1.1,
-     "tone_momentum": -0.72,
-     "weight": 0.222
-    }
-   ],
-   "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
-   "distribution": {
-    "q10": -2.72,
-    "q25": -1.85,
-    "q50": -0.54,
-    "q75": 4.25,
-    "q90": 8.11
-   },
-   "generated_at": "2026-12-02T02:14:05.717908+00:00",
-   "horizon": 5,
-   "prediction": {
-    "agreement": 0.561,
-    "confidence": 0.518,
-    "confidence_label": "WEAK",
-    "direction": "BULLISH",
-    "p_up": 0.6656,
-    "score": 0.3313,
-    "signal": "BUY",
-    "verdict_text": "NVDA leans bullish over the next few days \u2014 a blended 67% chance of an up-move across price, earnings, sentiment, where the signals are mixed."
-   },
-   "price": 152.55,
-   "snapshot_at": "2026-12-02T02:13Z",
-   "ticker": "NVDA"
-  },
-  "TSLA": {
-   "available": true,
-   "components": [
-    {
-     "available": true,
-     "confidence": 0.23519999999999994,
-     "distribution": {
-      "q10": -2.0,
-      "q25": -1.27,
-      "q50": -0.26,
-      "q75": 3.21,
-      "q90": 6.52
-     },
-     "factors": [
-      "ML transformer puts the odds of an up-move at 54% over the next 5 trading days.",
-      "Model's median forecast return: -0.3% (q10 -2.0% \u2026 q90 +6.5%)."
-     ],
-     "key": "price",
-     "label": "Price / Technical (ML transformer)",
-     "p_up": 0.5426,
-     "price": 413.73,
-     "score": 0.08519999999999994,
-     "signal": "HOLD",
-     "source": "ml",
-     "vol": 34.86,
-     "weight": 0.382
-    },
-    {
-     "available": true,
-     "confidence": 0.6345000000000001,
-     "eps_yoy_pct": -4.0,
-     "event_risk": false,
-     "factors": [
-      "Beat EPS estimates by 6.4% on Oct 21, 2026 (41d ago).",
-      "Post-earnings drift (PEAD) still leans higher (32% of its ~1-quarter window remaining).",
-      "Reported EPS is down 4% year-over-year.",
-      "Next report in ~57d."
-     ],
-     "key": "earnings",
-     "label": "Earnings (PEAD + growth)",
-     "next_days": 57,
-     "score": 0.10179710376139767,
-     "surprise_pct": 6.4,
-     "weight": 0.618
+     "weight": 0.634
     },
     {
      "available": false,
@@ -454,26 +382,104 @@
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
    "distribution": {
-    "q10": -2.0,
-    "q25": -1.27,
-    "q50": -0.26,
-    "q75": 3.21,
-    "q90": 6.52
+    "q10": -2.63,
+    "q25": -1.76,
+    "q50": -0.46,
+    "q75": 4.34,
+    "q90": 8.19
    },
-   "generated_at": "2026-12-02T02:17:08.106204+00:00",
+   "generated_at": "2026-12-02T16:59:43.109561+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.992,
-    "confidence": 0.48,
+    "agreement": 0.726,
+    "confidence": 0.583,
+    "confidence_label": "WEAK",
+    "direction": "BULLISH",
+    "p_up": 0.7592,
+    "score": 0.5184,
+    "signal": "BUY",
+    "verdict_text": "NVDA leans bullish over the next few days \u2014 a blended 76% chance of an up-move across price, earnings, where the signals broadly agree."
+   },
+   "price": 156.67,
+   "snapshot_at": "2026-12-02T16:58Z",
+   "ticker": "NVDA"
+  },
+  "TSLA": {
+   "available": true,
+   "components": [
+    {
+     "available": true,
+     "confidence": 0.23420000000000005,
+     "distribution": {
+      "q10": -1.9,
+      "q25": -1.17,
+      "q50": -0.18,
+      "q75": 3.22,
+      "q90": 6.5
+     },
+     "factors": [
+      "ML transformer puts the odds of an up-move at 54% over the next 5 trading days.",
+      "Model's median forecast return: -0.2% (q10 -1.9% \u2026 q90 +6.5%)."
+     ],
+     "key": "price",
+     "label": "Price / Technical (ML transformer)",
+     "p_up": 0.5421,
+     "price": 424.46,
+     "score": 0.08420000000000005,
+     "signal": "HOLD",
+     "source": "ml",
+     "vol": 33.77,
+     "weight": 0.384
+    },
+    {
+     "available": true,
+     "confidence": 0.627,
+     "eps_yoy_pct": -4.0,
+     "event_risk": false,
+     "factors": [
+      "Beat EPS estimates by 6.4% on Oct 21, 2026 (42d ago).",
+      "Post-earnings drift (PEAD) still leans higher (30% of its ~1-quarter window remaining).",
+      "Reported EPS is down 4% year-over-year.",
+      "Earnings history from a saved snapshot (2026-12-02); the live earnings feed was unavailable.",
+      "Next report in ~56d."
+     ],
+     "key": "earnings",
+     "label": "Earnings (PEAD + growth)",
+     "next_days": 56,
+     "score": 0.09460337208349603,
+     "surprise_pct": 6.4,
+     "weight": 0.616
+    },
+    {
+     "available": false,
+     "factors": [],
+     "key": "sentiment",
+     "label": "News sentiment (GDELT)",
+     "reason": "no coverage"
+    }
+   ],
+   "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
+   "distribution": {
+    "q10": -1.9,
+    "q25": -1.17,
+    "q50": -0.18,
+    "q75": 3.22,
+    "q90": 6.5
+   },
+   "generated_at": "2026-12-02T17:02:18.353975+00:00",
+   "horizon": 5,
+   "prediction": {
+    "agreement": 0.995,
+    "confidence": 0.475,
     "confidence_label": "WEAK",
     "direction": "NEUTRAL",
-    "p_up": 0.5477,
-    "score": 0.0955,
+    "p_up": 0.5453,
+    "score": 0.0906,
     "signal": "HOLD",
     "verdict_text": "TSLA is roughly balanced over the next few days \u2014 a blended 55% chance of an up-move across price, earnings, where the signals broadly agree."
    },
-   "price": 413.73,
-   "snapshot_at": "2026-12-02T02:13Z",
+   "price": 424.46,
+   "snapshot_at": "2026-12-02T16:58Z",
    "ticker": "TSLA"
   }
  }
