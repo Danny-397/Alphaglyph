@@ -5,13 +5,13 @@
    "components": [
     {
      "available": true,
-     "confidence": 0.2478000000000001,
+     "confidence": 0.24840000000000004,
      "distribution": {
-      "q10": -1.4,
-      "q25": -0.77,
-      "q50": 0.0,
-      "q75": 2.33,
-      "q90": 4.69
+      "q10": -1.37,
+      "q25": -0.74,
+      "q50": 0.04,
+      "q75": 2.36,
+      "q90": 4.72
      },
      "factors": [
       "ML transformer puts the odds of an up-move at 55% over the next 5 trading days.",
@@ -19,13 +19,13 @@
      ],
      "key": "price",
      "label": "Price / Technical (ML transformer)",
-     "p_up": 0.5489,
-     "price": 351.19,
-     "score": 0.09780000000000011,
+     "p_up": 0.5492,
+     "price": 350.95,
+     "score": 0.09840000000000004,
      "signal": "HOLD",
      "source": "ml",
-     "vol": 21.22,
-     "weight": 0.273
+     "vol": 21.14,
+     "weight": 0.372
     },
     {
      "available": true,
@@ -44,45 +44,38 @@
      "next_days": 57,
      "score": 0.3154399915535362,
      "surprise_pct": 5.8,
-     "weight": 0.462
+     "weight": 0.628
     },
     {
-     "available": true,
-     "confidence": 0.6,
-     "factors": [
-      "News tone over the last week is positive (+0.5 on GDELT's \u221210\u2026+10 scale) and steady vs its 60-day average."
-     ],
+     "available": false,
+     "factors": [],
      "key": "sentiment",
      "label": "News sentiment (GDELT)",
-     "n_points": 58,
-     "score": 0.12198886923533311,
-     "tone": 0.53,
-     "tone_momentum": 0.08,
-     "weight": 0.265
+     "reason": "no coverage"
     }
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
    "distribution": {
-    "q10": -1.4,
-    "q25": -0.77,
-    "q50": 0.0,
-    "q75": 2.33,
-    "q90": 4.69
+    "q10": -1.37,
+    "q25": -0.74,
+    "q50": 0.04,
+    "q75": 2.36,
+    "q90": 4.72
    },
-   "generated_at": "2026-12-02T17:00:29.746988+00:00",
+   "generated_at": "2026-12-02T23:02:25.403062+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.897,
-    "confidence": 0.521,
+    "agreement": 0.895,
+    "confidence": 0.504,
     "confidence_label": "WEAK",
     "direction": "BULLISH",
-    "p_up": 0.6024,
-    "score": 0.2048,
+    "p_up": 0.6174,
+    "score": 0.2347,
     "signal": "BUY",
-    "verdict_text": "AAPL leans bullish over the next few days \u2014 a blended 60% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
+    "verdict_text": "AAPL leans bullish over the next few days \u2014 a blended 62% chance of an up-move across price, earnings, where the signals broadly agree."
    },
-   "price": 351.19,
-   "snapshot_at": "2026-12-02T16:58Z",
+   "price": 350.95,
+   "snapshot_at": "2026-12-02T23:00Z",
    "ticker": "AAPL"
   },
   "AMZN": {
@@ -90,13 +83,13 @@
    "components": [
     {
      "available": true,
-     "confidence": 0.27480000000000004,
+     "confidence": 0.27359999999999995,
      "distribution": {
-      "q10": -1.4,
-      "q25": -0.75,
-      "q50": 0.12,
-      "q75": 2.88,
-      "q90": 5.49
+      "q10": -1.43,
+      "q25": -0.78,
+      "q50": 0.09,
+      "q75": 2.85,
+      "q90": 5.47
      },
      "factors": [
       "ML transformer puts the odds of an up-move at 56% over the next 5 trading days.",
@@ -104,13 +97,13 @@
      ],
      "key": "price",
      "label": "Price / Technical (ML transformer)",
-     "p_up": 0.5624,
-     "price": 262.48,
-     "score": 0.12480000000000002,
+     "p_up": 0.5618,
+     "price": 262.47,
+     "score": 0.12359999999999993,
      "signal": "BUY",
      "source": "ml",
-     "vol": 26.44,
-     "weight": 0.433
+     "vol": 26.4,
+     "weight": 0.313
     },
     {
      "available": true,
@@ -129,38 +122,45 @@
      "next_days": 64,
      "score": -0.14191698133740815,
      "surprise_pct": -3.47,
-     "weight": 0.567
+     "weight": 0.412
     },
     {
-     "available": false,
-     "factors": [],
+     "available": true,
+     "confidence": 0.6,
+     "factors": [
+      "News tone over the last week is neutral (+0.4 on GDELT's \u221210\u2026+10 scale) and steady vs its 60-day average."
+     ],
      "key": "sentiment",
      "label": "News sentiment (GDELT)",
-     "reason": "no coverage"
+     "n_points": 58,
+     "score": 0.10241727055800842,
+     "tone": 0.37,
+     "tone_momentum": 0.14,
+     "weight": 0.275
     }
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
    "distribution": {
-    "q10": -1.4,
-    "q25": -0.75,
-    "q50": 0.12,
-    "q75": 2.88,
-    "q90": 5.49
+    "q10": -1.43,
+    "q25": -0.78,
+    "q50": 0.09,
+    "q75": 2.85,
+    "q90": 5.47
    },
-   "generated_at": "2026-12-02T17:03:03.356806+00:00",
+   "generated_at": "2026-12-02T23:04:33.574437+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.868,
-    "confidence": 0.428,
+    "agreement": 0.874,
+    "confidence": 0.466,
     "confidence_label": "WEAK",
     "direction": "NEUTRAL",
-    "p_up": 0.4868,
-    "score": -0.0264,
+    "p_up": 0.5042,
+    "score": 0.0084,
     "signal": "HOLD",
-    "verdict_text": "AMZN is roughly balanced over the next few days \u2014 a blended 49% chance of an up-move across price, earnings, where the signals broadly agree."
+    "verdict_text": "AMZN is roughly balanced over the next few days \u2014 a blended 50% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
    },
-   "price": 262.48,
-   "snapshot_at": "2026-12-02T16:58Z",
+   "price": 262.47,
+   "snapshot_at": "2026-12-02T23:00Z",
    "ticker": "AMZN"
   },
   "JPM": {
@@ -168,13 +168,13 @@
    "components": [
     {
      "available": true,
-     "confidence": 0.277,
+     "confidence": 0.2759999999999999,
      "distribution": {
-      "q10": -1.31,
-      "q25": -0.69,
-      "q50": 0.1,
+      "q10": -1.28,
+      "q25": -0.66,
+      "q50": 0.13,
       "q75": 2.46,
-      "q90": 4.84
+      "q90": 4.83
      },
      "factors": [
       "ML transformer puts the odds of an up-move at 56% over the next 5 trading days.",
@@ -182,13 +182,13 @@
      ],
      "key": "price",
      "label": "Price / Technical (ML transformer)",
-     "p_up": 0.5635,
-     "price": 324.11,
-     "score": 0.127,
+     "p_up": 0.563,
+     "price": 325.1,
+     "score": 0.1259999999999999,
      "signal": "BUY",
      "source": "ml",
-     "vol": 20.57,
-     "weight": 0.346
+     "vol": 20.18,
+     "weight": 0.345
     },
     {
      "available": true,
@@ -226,26 +226,26 @@
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
    "distribution": {
-    "q10": -1.31,
-    "q25": -0.69,
-    "q50": 0.1,
+    "q10": -1.28,
+    "q25": -0.66,
+    "q50": 0.13,
     "q75": 2.46,
-    "q90": 4.84
+    "q90": 4.83
    },
-   "generated_at": "2026-12-02T17:03:22.213006+00:00",
+   "generated_at": "2026-12-02T23:05:16.088206+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.882,
-    "confidence": 0.417,
+    "agreement": 0.883,
+    "confidence": 0.416,
     "confidence_label": "WEAK",
     "direction": "NEUTRAL",
-    "p_up": 0.5118,
-    "score": 0.0235,
+    "p_up": 0.5115,
+    "score": 0.023,
     "signal": "HOLD",
     "verdict_text": "JPM is roughly balanced over the next few days \u2014 a blended 51% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
    },
-   "price": 324.11,
-   "snapshot_at": "2026-12-02T16:58Z",
+   "price": 325.1,
+   "snapshot_at": "2026-12-02T23:00Z",
    "ticker": "JPM"
   },
   "MSFT": {
@@ -253,26 +253,26 @@
    "components": [
     {
      "available": true,
-     "confidence": 0.2722000000000001,
+     "confidence": 0.27260000000000006,
      "distribution": {
-      "q10": -1.63,
-      "q25": -0.91,
-      "q50": 0.06,
-      "q75": 3.28,
-      "q90": 6.31
+      "q10": -1.65,
+      "q25": -0.94,
+      "q50": 0.03,
+      "q75": 3.23,
+      "q90": 6.26
      },
      "factors": [
       "ML transformer puts the odds of an up-move at 56% over the next 5 trading days.",
-      "Model's median forecast return: +0.1% (q10 -1.6% \u2026 q90 +6.3%)."
+      "Model's median forecast return: +0.0% (q10 -1.6% \u2026 q90 +6.3%)."
      ],
      "key": "price",
      "label": "Price / Technical (ML transformer)",
-     "p_up": 0.5611,
-     "price": 475.46,
-     "score": 0.12220000000000009,
+     "p_up": 0.5613,
+     "price": 476.54,
+     "score": 0.12260000000000004,
      "signal": "BUY",
      "source": "ml",
-     "vol": 33.74,
+     "vol": 33.56,
      "weight": 0.433
     },
     {
@@ -304,26 +304,26 @@
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
    "distribution": {
-    "q10": -1.63,
-    "q25": -0.91,
-    "q50": 0.06,
-    "q75": 3.28,
-    "q90": 6.31
+    "q10": -1.65,
+    "q25": -0.94,
+    "q50": 0.03,
+    "q75": 3.23,
+    "q90": 6.26
    },
-   "generated_at": "2026-12-02T17:01:33.227125+00:00",
+   "generated_at": "2026-12-02T23:03:09.135967+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.929,
+    "agreement": 0.93,
     "confidence": 0.439,
     "confidence_label": "WEAK",
     "direction": "BULLISH",
     "p_up": 0.6015,
-    "score": 0.2029,
+    "score": 0.2031,
     "signal": "BUY",
     "verdict_text": "MSFT leans bullish over the next few days \u2014 a blended 60% chance of an up-move across price, earnings, where the signals broadly agree."
    },
-   "price": 475.46,
-   "snapshot_at": "2026-12-02T16:58Z",
+   "price": 476.54,
+   "snapshot_at": "2026-12-02T23:00Z",
    "ticker": "MSFT"
   },
   "NVDA": {
@@ -331,27 +331,27 @@
    "components": [
     {
      "available": true,
-     "confidence": 0.3074,
+     "confidence": 0.30720000000000003,
      "distribution": {
-      "q10": -2.63,
-      "q25": -1.76,
-      "q50": -0.46,
-      "q75": 4.34,
-      "q90": 8.19
+      "q10": -2.62,
+      "q25": -1.77,
+      "q50": -0.49,
+      "q75": 4.18,
+      "q90": 7.94
      },
      "factors": [
       "ML transformer puts the odds of an up-move at 58% over the next 5 trading days.",
-      "Model's median forecast return: -0.5% (q10 -2.6% \u2026 q90 +8.2%)."
+      "Model's median forecast return: -0.5% (q10 -2.6% \u2026 q90 +7.9%)."
      ],
      "key": "price",
      "label": "Price / Technical (ML transformer)",
-     "p_up": 0.5787,
-     "price": 156.67,
-     "score": 0.15739999999999998,
+     "p_up": 0.5786,
+     "price": 151.72,
+     "score": 0.1572,
      "signal": "HOLD",
      "source": "ml",
-     "vol": 52.48,
-     "weight": 0.366
+     "vol": 51.15,
+     "weight": 0.284
     },
     {
      "available": true,
@@ -370,38 +370,45 @@
      "next_days": 84,
      "score": 0.7267289892434361,
      "surprise_pct": 8.36,
-     "weight": 0.634
+     "weight": 0.493
     },
     {
-     "available": false,
-     "factors": [],
+     "available": true,
+     "confidence": 0.6,
+     "factors": [
+      "News tone over the last week is negative (-1.1 on GDELT's \u221210\u2026+10 scale) and deteriorating vs its 60-day average."
+     ],
      "key": "sentiment",
      "label": "News sentiment (GDELT)",
-     "reason": "no coverage"
+     "n_points": 58,
+     "score": -0.3133566346436212,
+     "tone": -1.06,
+     "tone_momentum": -0.56,
+     "weight": 0.222
     }
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
    "distribution": {
-    "q10": -2.63,
-    "q25": -1.76,
-    "q50": -0.46,
-    "q75": 4.34,
-    "q90": 8.19
+    "q10": -2.62,
+    "q25": -1.77,
+    "q50": -0.49,
+    "q75": 4.18,
+    "q90": 7.94
    },
-   "generated_at": "2026-12-02T16:59:43.109561+00:00",
+   "generated_at": "2026-12-02T23:01:33.090560+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.726,
-    "confidence": 0.583,
+    "agreement": 0.578,
+    "confidence": 0.52,
     "confidence_label": "WEAK",
     "direction": "BULLISH",
-    "p_up": 0.7592,
-    "score": 0.5184,
+    "p_up": 0.6667,
+    "score": 0.3334,
     "signal": "BUY",
-    "verdict_text": "NVDA leans bullish over the next few days \u2014 a blended 76% chance of an up-move across price, earnings, where the signals broadly agree."
+    "verdict_text": "NVDA leans bullish over the next few days \u2014 a blended 67% chance of an up-move across price, earnings, sentiment, where the signals are mixed."
    },
-   "price": 156.67,
-   "snapshot_at": "2026-12-02T16:58Z",
+   "price": 151.72,
+   "snapshot_at": "2026-12-02T23:00Z",
    "ticker": "NVDA"
   },
   "TSLA": {
@@ -409,27 +416,27 @@
    "components": [
     {
      "available": true,
-     "confidence": 0.23420000000000005,
+     "confidence": 0.2326,
      "distribution": {
-      "q10": -1.9,
+      "q10": -1.89,
       "q25": -1.17,
       "q50": -0.18,
-      "q75": 3.22,
-      "q90": 6.5
+      "q75": 3.18,
+      "q90": 6.44
      },
      "factors": [
       "ML transformer puts the odds of an up-move at 54% over the next 5 trading days.",
-      "Model's median forecast return: -0.2% (q10 -1.9% \u2026 q90 +6.5%)."
+      "Model's median forecast return: -0.2% (q10 -1.9% \u2026 q90 +6.4%)."
      ],
      "key": "price",
      "label": "Price / Technical (ML transformer)",
-     "p_up": 0.5421,
-     "price": 424.46,
-     "score": 0.08420000000000005,
+     "p_up": 0.5413,
+     "price": 424.59,
+     "score": 0.0826,
      "signal": "HOLD",
      "source": "ml",
-     "vol": 33.77,
-     "weight": 0.384
+     "vol": 33.22,
+     "weight": 0.382
     },
     {
      "available": true,
@@ -448,7 +455,7 @@
      "next_days": 56,
      "score": 0.09460337208349603,
      "surprise_pct": 6.4,
-     "weight": 0.616
+     "weight": 0.618
     },
     {
      "available": false,
@@ -460,26 +467,26 @@
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
    "distribution": {
-    "q10": -1.9,
+    "q10": -1.89,
     "q25": -1.17,
     "q50": -0.18,
-    "q75": 3.22,
-    "q90": 6.5
+    "q75": 3.18,
+    "q90": 6.44
    },
-   "generated_at": "2026-12-02T17:02:18.353975+00:00",
+   "generated_at": "2026-12-02T23:03:48.558866+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.995,
+    "agreement": 0.994,
     "confidence": 0.475,
     "confidence_label": "WEAK",
     "direction": "NEUTRAL",
-    "p_up": 0.5453,
-    "score": 0.0906,
+    "p_up": 0.545,
+    "score": 0.09,
     "signal": "HOLD",
     "verdict_text": "TSLA is roughly balanced over the next few days \u2014 a blended 55% chance of an up-move across price, earnings, where the signals broadly agree."
    },
-   "price": 424.46,
-   "snapshot_at": "2026-12-02T16:58Z",
+   "price": 424.59,
+   "snapshot_at": "2026-12-02T23:00Z",
    "ticker": "TSLA"
   }
  }

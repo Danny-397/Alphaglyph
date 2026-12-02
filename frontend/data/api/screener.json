@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-02T16:58Z",
+ "generated_at": "2026-12-02T23:00Z",
  "regime": {
-  "adx": 24.92,
-  "bb_width": 0.1016,
+  "adx": 24.65,
+  "bb_width": 0.0992,
   "description": "Elevated volatility (30d vol > 25.0%, unstable)",
   "label": "High Volatility",
-  "minus_di": 35.1,
-  "plus_di": 22.25,
+  "minus_di": 34.26,
+  "plus_di": 22.28,
   "regime": "HIGH_VOLATILITY",
   "strategy": "rsi",
-  "vol_30d": 27.07
+  "vol_30d": 27.04
  },
  "scan": {
   "count": 7,
@@ -17,9 +17,9 @@
   "scanned": [
    {
     "buys": 2,
-    "p_up": 0.5489,
-    "price": 351.19,
-    "q50": 0.0,
+    "p_up": 0.5492,
+    "price": 350.95,
+    "q50": 0.04,
     "sells": 0,
     "signals": {
      "ma_crossover": "BUY",
@@ -31,9 +31,9 @@
    },
    {
     "buys": 1,
-    "p_up": 0.5611,
-    "price": 475.46,
-    "q50": 0.06,
+    "p_up": 0.5613,
+    "price": 476.54,
+    "q50": 0.03,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -45,9 +45,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5787,
-    "price": 156.67,
-    "q50": -0.46,
+    "p_up": 0.5786,
+    "price": 151.72,
+    "q50": -0.49,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -59,9 +59,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5706,
-    "price": 299.98,
-    "q50": -0.16,
+    "p_up": 0.5696,
+    "price": 291.63,
+    "q50": -0.2,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -73,8 +73,8 @@
    },
    {
     "buys": 2,
-    "p_up": 0.5421,
-    "price": 424.46,
+    "p_up": 0.5413,
+    "price": 424.59,
     "q50": -0.18,
     "sells": 0,
     "signals": {
@@ -87,9 +87,9 @@
    },
    {
     "buys": 1,
-    "p_up": 0.5635,
-    "price": 324.11,
-    "q50": 0.1,
+    "p_up": 0.563,
+    "price": 325.1,
+    "q50": 0.13,
     "sells": 2,
     "signals": {
      "ma_crossover": "HOLD",
@@ -101,9 +101,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5661,
-    "price": 739.05,
-    "q50": -0.03,
+    "p_up": 0.5652,
+    "price": 738.86,
+    "q50": -0.01,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",

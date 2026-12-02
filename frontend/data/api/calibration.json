@@ -6,75 +6,75 @@
   {
    "bin_hi": 0.5405,
    "bin_lo": 0.5187,
-   "count": 1013,
-   "frac_up": 0.5558,
+   "count": 1014,
+   "frac_up": 0.5562,
    "mean_pred": 0.5352
   },
   {
    "bin_hi": 0.545,
    "bin_lo": 0.5405,
-   "count": 1013,
-   "frac_up": 0.5321,
+   "count": 1014,
+   "frac_up": 0.5325,
    "mean_pred": 0.5428
   },
   {
    "bin_hi": 0.5485,
    "bin_lo": 0.545,
    "count": 1013,
-   "frac_up": 0.5597,
+   "frac_up": 0.5587,
    "mean_pred": 0.5468
   },
   {
-   "bin_hi": 0.5512,
+   "bin_hi": 0.5513,
    "bin_lo": 0.5485,
-   "count": 1012,
-   "frac_up": 0.5247,
+   "count": 1015,
+   "frac_up": 0.5232,
    "mean_pred": 0.5498
   },
   {
    "bin_hi": 0.5537,
-   "bin_lo": 0.5512,
-   "count": 1013,
-   "frac_up": 0.5637,
+   "bin_lo": 0.5513,
+   "count": 1014,
+   "frac_up": 0.5671,
    "mean_pred": 0.5525
   },
   {
    "bin_hi": 0.5557,
    "bin_lo": 0.5537,
-   "count": 1013,
-   "frac_up": 0.5262,
+   "count": 1014,
+   "frac_up": 0.5256,
    "mean_pred": 0.5547
   },
   {
    "bin_hi": 0.5577,
    "bin_lo": 0.5557,
-   "count": 1012,
-   "frac_up": 0.5761,
+   "count": 1014,
+   "frac_up": 0.5759,
    "mean_pred": 0.5567
   },
   {
-   "bin_hi": 0.5605,
+   "bin_hi": 0.5606,
    "bin_lo": 0.5577,
-   "count": 1013,
-   "frac_up": 0.5814,
-   "mean_pred": 0.559
+   "count": 1014,
+   "frac_up": 0.5809,
+   "mean_pred": 0.5591
   },
   {
    "bin_hi": 0.5644,
-   "bin_lo": 0.5605,
-   "count": 1013,
-   "frac_up": 0.5834,
+   "bin_lo": 0.5606,
+   "count": 1014,
+   "frac_up": 0.5828,
    "mean_pred": 0.5623
   },
   {
    "bin_hi": 0.5862,
    "bin_lo": 0.5644,
-   "count": 1013,
-   "frac_up": 0.613,
-   "mean_pred": 0.5693
+   "count": 1014,
+   "frac_up": 0.6134,
+   "mean_pred": 0.5694
   }
  ],
- "eval_end": "2026-11-23",
+ "eval_end": "2026-11-24",
  "eval_start": "2023-07-17",
  "horizon": 5,
  "metrics": {
@@ -86,11 +86,11 @@
   "log_loss_base": 0.6855,
   "model_test_auc": 0.5118
  },
- "n_predictions": 10128,
+ "n_predictions": 10140,
  "n_tickers": 12,
  "note": "Out-of-sample reliability of the ML price forecaster on data after the validation cutoff. Points on the diagonal = perfectly calibrated. The model lives near a coin flip by design \u2014 a humble, honest forecaster is the goal, not an over-confident one.",
  "oos_only": true,
- "snapshot_at": "2026-12-02T16:58Z",
+ "snapshot_at": "2026-12-02T23:00Z",
  "tickers": [
   "AAPL",
   "MSFT",
