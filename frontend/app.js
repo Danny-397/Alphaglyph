@@ -1587,6 +1587,7 @@ function initPredictor() {
   const run   = el('pred-run')
   const errBox = el('pred-error')
   const QUICK = ['NVDA', 'AAPL', 'MSFT', 'TSLA', 'AMZN', 'JPM']
+  const asked = new Set()   // a quick pick's first ask shows the copy saved after the close; asking again goes live
 
   const DIR = {
     BULLISH: { cls: 'dir-bull',    text: 'LEANS BULLISH' },
@@ -1714,10 +1715,14 @@ function initPredictor() {
     run.disabled = true; run.textContent = '…'
     el('pred-loading').hidden = false
     el('pred-result').hidden = true
-    const data = await api('/api/predict?ticker=' + encodeURIComponent(sym))
+    const all = QUICK.includes(sym) && !asked.has(sym) ? await savedApi('predict.json') : null
+    const saved = all && all.predictions && all.predictions[sym]
+    asked.add(sym)
+    const data = saved || await api('/api/predict?ticker=' + encodeURIComponent(sym))
     el('pred-loading').hidden = true
     run.disabled = false; run.textContent = 'Predict'
     render(data)
+    if (saved) savedNote(el('pred-result'), saved.snapshot_at, 'Predict again')
   }
 
   // ── Track record / calibration ─────────────────────────────────────────────

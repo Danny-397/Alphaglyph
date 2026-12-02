@@ -15,7 +15,7 @@ Two groups, because they change at different rates:
           committed copy no longer matches, so a PR that changes either has to
           rerun this script.
   daily   the Screener's regime and default scan, the Predictor's track record
-          (calibration) and the PEAD study. They depend on market data, so
+          (calibration), its six quick-pick predictions and the PEAD study. They depend on market data, so
           .github/workflows/static-api.yml reruns them after each close, on the
           GitHub runner (not Render, so it costs no free-tier hours).
 
@@ -39,6 +39,9 @@ sys.path.insert(0, str(ROOT / 'backend'))
 
 # The default Screener list. frontend/app.js uses the same seven.
 SCREENER_TICKERS = ['AAPL', 'MSFT', 'NVDA', 'GOOGL', 'TSLA', 'JPM', 'SPY']
+
+# The Predictor's quick picks. frontend/app.js uses the same six.
+QUICK_TICKERS = ['NVDA', 'AAPL', 'MSFT', 'TSLA', 'AMZN', 'JPM']
 
 FIXED = {
     'ml_info.json': '/api/ml/info',
@@ -88,6 +91,25 @@ def daily(c) -> None:
             write(name, data)
         else:
             print(f'{path} failed ({r.status_code}); kept the old copy')
+    predictions(c, stamp)
+
+
+def predictions(c, stamp: str) -> None:
+    """One file for the six quick picks. A ticker that fails keeps its last copy."""
+    path = OUT / 'predict.json'
+    old = json.loads(path.read_text(encoding='utf-8'))['predictions'] if path.exists() else {}
+    out = {}
+    for t in QUICK_TICKERS:
+        r = c.get('/api/predict?ticker=' + t)
+        data = r.get_json(silent=True) or {}
+        if r.status_code == 200 and not data.get('error'):
+            out[t] = dict(data, snapshot_at=stamp)
+        else:
+            print(f'/api/predict?ticker={t} failed ({r.status_code}); kept the old copy')
+            if t in old:
+                out[t] = old[t]
+    if out:
+        write('predict.json', {'predictions': out})
 
 
 def main() -> None:

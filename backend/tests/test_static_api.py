@@ -33,3 +33,26 @@ def test_screener_tickers_match_frontend_default():
     js = (ROOT / 'frontend' / 'app.js').read_text(encoding='utf-8')
     default = "[" + ", ".join(f"'{t}'" for t in static_api.SCREENER_TICKERS) + "]"
     assert default in js
+
+
+def test_quick_tickers_match_frontend():
+    js = (ROOT / 'frontend' / 'app.js').read_text(encoding='utf-8')
+    assert "const QUICK = [" + ", ".join(f"'{t}'" for t in static_api.QUICK_TICKERS) + "]" in js
+
+
+def test_failed_prediction_keeps_the_old_copy(tmp_path, monkeypatch):
+    monkeypatch.setattr(static_api, 'OUT', tmp_path)
+    monkeypatch.setattr(static_api, 'ROOT', tmp_path)
+    (tmp_path / 'predict.json').write_text(json.dumps({'predictions': {'NVDA': {'old': 1}}}))
+
+    class Resp:
+        def __init__(self, ok): self.status_code, self.ok = (200 if ok else 503), ok
+        def get_json(self, silent=False): return {'ticker': 'x'} if self.ok else {'error': 'down'}
+
+    class Client:
+        def get(self, path): return Resp('NVDA' not in path)
+
+    static_api.predictions(Client(), '2026-12-02T21:30Z')
+    saved = json.loads((tmp_path / 'predict.json').read_text())['predictions']
+    assert saved['NVDA'] == {'old': 1}
+    assert saved['AAPL']['snapshot_at'] == '2026-12-02T21:30Z' and set(saved) == set(static_api.QUICK_TICKERS)
