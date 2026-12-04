@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-04T02:16Z",
+ "generated_at": "2026-12-04T10:45Z",
  "regime": {
   "adx": 24.61,
   "bb_width": 0.0912,
   "description": "Elevated volatility (30d vol > 25.0%, unstable)",
   "label": "High Volatility",
-  "minus_di": 34.87,
+  "minus_di": 34.86,
   "plus_di": 21.35,
   "regime": "HIGH_VOLATILITY",
   "strategy": "rsi",
@@ -87,7 +87,7 @@
    },
    {
     "buys": 1,
-    "p_up": 0.5625,
+    "p_up": 0.5626,
     "price": 320.91,
     "q50": 0.12,
     "sells": 3,
@@ -101,7 +101,7 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5654,
+    "p_up": 0.5655,
     "price": 739.18,
     "q50": -0.02,
     "sells": 3,
