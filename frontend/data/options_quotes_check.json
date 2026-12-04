@@ -46,7 +46,7 @@
   {
    "label": "puts, at the money (40-60 delta)",
    "n": 3576,
-   "iv_bias": 0.86,
+   "iv_bias": 0.87,
    "iv_mae": 3.51,
    "price_bias": 3.9,
    "price_mae": 12.3,
@@ -68,7 +68,7 @@
    "iv_mae": 3.27,
    "price_bias": 4.0,
    "price_mae": 17.9,
-   "inside_spread": 9.7
+   "inside_spread": 9.8
   },
   {
    "label": "calls, 15-40 delta",
@@ -83,7 +83,7 @@
    "label": "puts, under 15 delta",
    "n": 19884,
    "iv_bias": -1.16,
-   "iv_mae": 3.83,
+   "iv_mae": 3.82,
    "price_bias": -13.8,
    "price_mae": 40.3,
    "inside_spread": 7.3
@@ -104,7 +104,7 @@
    "n": 31862,
    "iv_bias": -1.11,
    "iv_mae": 3.85,
-   "price_bias": -11.0,
+   "price_bias": -10.9,
    "price_mae": 34.4,
    "inside_spread": 7.3
   },
@@ -322,13 +322,13 @@
    "n": 19866,
    "iv_bias": -0.32,
    "iv_mae": 1.45,
-   "price_bias": -3.8,
+   "price_bias": -3.7,
    "price_mae": 22.6,
    "inside_spread": 4.4,
    "atm": {
     "day": "2026-12-03",
     "expiry": "2026-12-31",
-    "model": 15.7,
+    "model": 15.8,
     "market": 13.2
    },
    "note": null
@@ -1485,7 +1485,7 @@
    {
     "day": "2026-12-03",
     "expiry": "2026-12-31",
-    "model": 15.7,
+    "model": 15.8,
     "market": 13.2
    }
   ],
