@@ -92,7 +92,7 @@
  "n_events": 299,
  "n_tickers": 15,
  "note": "Pooled, market-adjusted CAR by earnings-surprise tercile. A positive beat-minus-miss spread that clears its t-test is PEAD showing up. With only a few hundred free-data events, treat this as a demonstration of the method \u2014 the drift is real in the literature but the sample here is small, the timing coarse, and the basket survivorship-biased. Earnings dates come from a saved snapshot (2026-12-02) because the live feed was unavailable.",
- "snapshot_at": "2026-12-05T02:59Z",
+ "snapshot_at": "2026-12-05T09:28Z",
  "spread": {
   "beat_minus_miss_pct": 3.83,
   "p_value": 0.011,
