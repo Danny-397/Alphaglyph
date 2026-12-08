@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-08",
  "days": [
   "2026-11-06",
   "2026-12-04"
@@ -7,7 +7,7 @@
  "n_days": 18,
  "tickers": {
   "AAPL": {
-   "factor": 1.048,
+   "factor": 1.047,
    "contracts": 687
   },
   "AMZN": {
@@ -19,7 +19,7 @@
    "contracts": 824
   },
   "JPM": {
-   "factor": 1.003,
+   "factor": 1.002,
    "contracts": 565
   },
   "META": {
@@ -27,7 +27,7 @@
    "contracts": 1884
   },
   "MSFT": {
-   "factor": 0.984,
+   "factor": 0.983,
    "contracts": 1295
   },
   "NVDA": {
@@ -43,7 +43,7 @@
    "contracts": 490
   },
   "TSLA": {
-   "factor": 0.89,
+   "factor": 0.889,
    "contracts": 1438
   }
  },
@@ -57,67 +57,67 @@
    "2026-12-04"
   ],
   "before": 6.19,
-  "after": 6.36,
+  "after": 6.38,
   "improved": 5,
   "by_symbol": {
    "AAPL": {
     "fit_factor": 1.034,
-    "before": 2.52,
-    "after": 2.27,
+    "before": 2.5,
+    "after": 2.26,
     "contracts": 1703
    },
    "AMZN": {
     "fit_factor": 0.969,
     "before": 4.26,
-    "after": 4.36,
+    "after": 4.33,
     "contracts": 1723
    },
    "GOOGL": {
     "fit_factor": 1.481,
-    "before": 7.64,
-    "after": 9.44,
+    "before": 7.62,
+    "after": 9.48,
     "contracts": 1743
    },
    "JPM": {
     "fit_factor": 1.002,
-    "before": 2.61,
-    "after": 2.6,
+    "before": 2.62,
+    "after": 2.61,
     "contracts": 870
    },
    "META": {
     "fit_factor": 1.381,
-    "before": 6.31,
-    "after": 9.87,
+    "before": 6.29,
+    "after": 9.98,
     "contracts": 3882
    },
    "MSFT": {
     "fit_factor": 0.94,
-    "before": 4.75,
-    "after": 5.8,
+    "before": 4.72,
+    "after": 5.77,
     "contracts": 2701
    },
    "NVDA": {
     "fit_factor": 1.035,
-    "before": 28.44,
-    "after": 31.8,
+    "before": 28.5,
+    "after": 31.91,
     "contracts": 2278
    },
    "RDW": {
     "fit_factor": 0.815,
-    "before": 33.35,
+    "before": 33.37,
     "after": 12.2,
     "contracts": 150
    },
    "SOFI": {
     "fit_factor": 1.143,
-    "before": 10.26,
+    "before": 10.25,
     "after": 7.11,
     "contracts": 504
    },
    "TSLA": {
     "fit_factor": 0.919,
-    "before": 9.11,
-    "after": 5.96,
+    "before": 9.13,
+    "after": 5.99,
     "contracts": 2990
    }
   }
