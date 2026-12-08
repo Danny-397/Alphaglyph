@@ -25,7 +25,7 @@
      "signal": "HOLD",
      "source": "ml",
      "vol": 20.23,
-     "weight": 0.386
+     "weight": 0.28
     },
     {
      "available": true,
@@ -44,14 +44,21 @@
      "next_days": 51,
      "score": 0.2751401951355269,
      "surprise_pct": 5.8,
-     "weight": 0.614
+     "weight": 0.447
     },
     {
-     "available": false,
-     "factors": [],
+     "available": true,
+     "confidence": 0.6,
+     "factors": [
+      "News tone over the last week is neutral (+0.4 on GDELT's \u221210\u2026+10 scale) and steady vs its 60-day average."
+     ],
      "key": "sentiment",
      "label": "News sentiment (GDELT)",
-     "reason": "no coverage"
+     "n_points": 58,
+     "score": 0.08742038295055156,
+     "tone": 0.42,
+     "tone_momentum": 0.02,
+     "weight": 0.273
     }
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
@@ -62,20 +69,20 @@
     "q75": 2.23,
     "q90": 4.58
    },
-   "generated_at": "2026-12-08T07:15:23.122473+00:00",
+   "generated_at": "2026-12-08T12:05:21.095142+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.913,
-    "confidence": 0.475,
+    "agreement": 0.909,
+    "confidence": 0.501,
     "confidence_label": "WEAK",
     "direction": "BULLISH",
-    "p_up": 0.603,
-    "score": 0.2061,
+    "p_up": 0.5869,
+    "score": 0.1738,
     "signal": "BUY",
-    "verdict_text": "AAPL leans bullish over the next few days \u2014 a blended 60% chance of an up-move across price, earnings, where the signals broadly agree."
+    "verdict_text": "AAPL leans bullish over the next few days \u2014 a blended 59% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
    },
    "price": 349.46,
-   "snapshot_at": "2026-12-08T07:13Z",
+   "snapshot_at": "2026-12-08T12:03Z",
    "ticker": "AAPL"
   },
   "AMZN": {
@@ -140,7 +147,7 @@
     "q75": 2.83,
     "q90": 5.45
    },
-   "generated_at": "2026-12-08T07:17:04.689503+00:00",
+   "generated_at": "2026-12-08T12:07:03.872698+00:00",
    "horizon": 5,
    "prediction": {
     "agreement": 0.884,
@@ -153,7 +160,7 @@
     "verdict_text": "AMZN is roughly balanced over the next few days \u2014 a blended 49% chance of an up-move across price, earnings, where the signals broadly agree."
    },
    "price": 255.26,
-   "snapshot_at": "2026-12-08T07:13Z",
+   "snapshot_at": "2026-12-08T12:03Z",
    "ticker": "AMZN"
   },
   "JPM": {
@@ -181,7 +188,7 @@
      "signal": "BUY",
      "source": "ml",
      "vol": 20.29,
-     "weight": 0.357
+     "weight": 0.518
     },
     {
      "available": true,
@@ -200,21 +207,14 @@
      "next_days": 37,
      "score": 0.09649854973008665,
      "surprise_pct": -3.24,
-     "weight": 0.332
+     "weight": 0.482
     },
     {
-     "available": true,
-     "confidence": 0.6,
-     "factors": [
-      "News tone over the last week is neutral (+0.2 on GDELT's \u221210\u2026+10 scale) and steady vs its 60-day average."
-     ],
+     "available": false,
+     "factors": [],
      "key": "sentiment",
      "label": "News sentiment (GDELT)",
-     "n_points": 58,
-     "score": 0.08348000783878098,
-     "tone": 0.15,
-     "tone_momentum": 0.27,
-     "weight": 0.311
+     "reason": "no coverage"
     }
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
@@ -225,20 +225,20 @@
     "q75": 2.47,
     "q90": 4.85
    },
-   "generated_at": "2026-12-08T07:17:19.367298+00:00",
+   "generated_at": "2026-12-08T12:07:44.866277+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.982,
-    "confidence": 0.423,
-    "confidence_label": "WEAK",
+    "agreement": 0.985,
+    "confidence": 0.346,
+    "confidence_label": "LOW",
     "direction": "BULLISH",
-    "p_up": 0.5515,
-    "score": 0.1029,
+    "p_up": 0.5558,
+    "score": 0.1117,
     "signal": "BUY",
-    "verdict_text": "JPM leans bullish over the next few days \u2014 a blended 55% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
+    "verdict_text": "JPM leans bullish over the next few days \u2014 a blended 56% chance of an up-move across price, earnings, where the signals broadly agree."
    },
    "price": 314.78,
-   "snapshot_at": "2026-12-08T07:13Z",
+   "snapshot_at": "2026-12-08T12:03Z",
    "ticker": "JPM"
   },
   "MSFT": {
@@ -266,7 +266,7 @@
      "signal": "HOLD",
      "source": "ml",
      "vol": 34.96,
-     "weight": 0.455
+     "weight": 0.326
     },
     {
      "available": true,
@@ -285,14 +285,21 @@
      "next_days": 50,
      "score": 0.23717256075892457,
      "surprise_pct": 3.59,
-     "weight": 0.545
+     "weight": 0.39
     },
     {
-     "available": false,
-     "factors": [],
+     "available": true,
+     "confidence": 0.6,
+     "factors": [
+      "News tone over the last week is neutral (-0.0 on GDELT's \u221210\u2026+10 scale) and improving vs its 60-day average."
+     ],
      "key": "sentiment",
      "label": "News sentiment (GDELT)",
-     "reason": "no coverage"
+     "n_points": 58,
+     "score": 0.08295077777991844,
+     "tone": -0.05,
+     "tone_momentum": 0.47,
+     "weight": 0.284
     }
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
@@ -303,20 +310,20 @@
     "q75": 3.14,
     "q90": 6.23
    },
-   "generated_at": "2026-12-08T07:16:08.247556+00:00",
+   "generated_at": "2026-12-08T12:05:39.808557+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.945,
-    "confidence": 0.414,
+    "agreement": 0.934,
+    "confidence": 0.459,
     "confidence_label": "WEAK",
     "direction": "BULLISH",
-    "p_up": 0.5932,
-    "score": 0.1865,
+    "p_up": 0.5785,
+    "score": 0.1571,
     "signal": "BUY",
-    "verdict_text": "MSFT leans bullish over the next few days \u2014 a blended 59% chance of an up-move across price, earnings, where the signals broadly agree."
+    "verdict_text": "MSFT leans bullish over the next few days \u2014 a blended 58% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
    },
    "price": 458.57,
-   "snapshot_at": "2026-12-08T07:13Z",
+   "snapshot_at": "2026-12-08T12:03Z",
    "ticker": "MSFT"
   },
   "NVDA": {
@@ -381,7 +388,7 @@
     "q75": 4.22,
     "q90": 7.95
    },
-   "generated_at": "2026-12-08T07:14:43.830160+00:00",
+   "generated_at": "2026-12-08T12:05:03.626295+00:00",
    "horizon": 5,
    "prediction": {
     "agreement": 0.751,
@@ -394,7 +401,7 @@
     "verdict_text": "NVDA leans bullish over the next few days \u2014 a blended 74% chance of an up-move across price, earnings, where the signals broadly agree."
    },
    "price": 130.87,
-   "snapshot_at": "2026-12-08T07:13Z",
+   "snapshot_at": "2026-12-08T12:03Z",
    "ticker": "NVDA"
   },
   "TSLA": {
@@ -422,7 +429,7 @@
      "signal": "HOLD",
      "source": "ml",
      "vol": 35.46,
-     "weight": 0.284
+     "weight": 0.401
     },
     {
      "available": true,
@@ -441,21 +448,14 @@
      "next_days": 50,
      "score": 0.051440982016085816,
      "surprise_pct": 6.4,
-     "weight": 0.424
+     "weight": 0.599
     },
     {
-     "available": true,
-     "confidence": 0.6,
-     "factors": [
-      "News tone over the last week is neutral (+0.4 on GDELT's \u221210\u2026+10 scale) and improving vs its 60-day average."
-     ],
+     "available": false,
+     "factors": [],
      "key": "sentiment",
      "label": "News sentiment (GDELT)",
-     "n_points": 58,
-     "score": 0.23526826967890213,
-     "tone": 0.44,
-     "tone_momentum": 0.77,
-     "weight": 0.292
+     "reason": "no coverage"
     }
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
@@ -466,20 +466,20 @@
     "q75": 3.18,
     "q90": 6.57
    },
-   "generated_at": "2026-12-08T07:16:23.350601+00:00",
+   "generated_at": "2026-12-08T12:06:21.972561+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.921,
-    "confidence": 0.469,
+    "agreement": 0.984,
+    "confidence": 0.439,
     "confidence_label": "WEAK",
-    "direction": "BULLISH",
-    "p_up": 0.5572,
-    "score": 0.1143,
-    "signal": "BUY",
-    "verdict_text": "TSLA leans bullish over the next few days \u2014 a blended 56% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
+    "direction": "NEUTRAL",
+    "p_up": 0.5322,
+    "score": 0.0644,
+    "signal": "HOLD",
+    "verdict_text": "TSLA is roughly balanced over the next few days \u2014 a blended 53% chance of an up-move across price, earnings, where the signals broadly agree."
    },
    "price": 368.12,
-   "snapshot_at": "2026-12-08T07:13Z",
+   "snapshot_at": "2026-12-08T12:03Z",
    "ticker": "TSLA"
   }
  }
