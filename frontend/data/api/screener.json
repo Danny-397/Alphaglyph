@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-08T12:03Z",
+ "generated_at": "2026-12-09T06:00Z",
  "regime": {
-  "adx": 25.6,
-  "bb_width": 0.093,
+  "adx": 26.19,
+  "bb_width": 0.0903,
   "description": "Strong downtrend (ADX > 25, momentum is bearish)",
   "label": "Trending Down",
-  "minus_di": 38.17,
-  "plus_di": 18.78,
+  "minus_di": 36.76,
+  "plus_di": 18.18,
   "regime": "TRENDING_DOWN",
   "strategy": "ma_crossover",
-  "vol_30d": 27.18
+  "vol_30d": 27.12
  },
  "scan": {
   "count": 7,
@@ -17,9 +17,9 @@
   "scanned": [
    {
     "buys": 2,
-    "p_up": 0.5481,
-    "price": 349.46,
-    "q50": -0.03,
+    "p_up": 0.5484,
+    "price": 354.05,
+    "q50": -0.04,
     "sells": 0,
     "signals": {
      "ma_crossover": "BUY",
@@ -31,9 +31,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5629,
-    "price": 458.57,
-    "q50": -0.14,
+    "p_up": 0.563,
+    "price": 476.88,
+    "q50": -0.21,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -45,9 +45,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5822,
-    "price": 130.87,
-    "q50": -0.56,
+    "p_up": 0.5826,
+    "price": 129.86,
+    "q50": -0.58,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -60,8 +60,8 @@
    {
     "buys": 0,
     "p_up": 0.5664,
-    "price": 287.75,
-    "q50": -0.19,
+    "price": 284.55,
+    "q50": -0.17,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -73,9 +73,9 @@
    },
    {
     "buys": 2,
-    "p_up": 0.5419,
-    "price": 368.12,
-    "q50": -0.35,
+    "p_up": 0.5441,
+    "price": 364.7,
+    "q50": -0.36,
     "sells": 0,
     "signals": {
      "ma_crossover": "BUY",
@@ -87,9 +87,9 @@
    },
    {
     "buys": 1,
-    "p_up": 0.5629,
-    "price": 314.78,
-    "q50": 0.13,
+    "p_up": 0.5627,
+    "price": 311.53,
+    "q50": 0.16,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -101,9 +101,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5638,
-    "price": 721.14,
-    "q50": -0.05,
+    "p_up": 0.5633,
+    "price": 724.36,
+    "q50": -0.03,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
