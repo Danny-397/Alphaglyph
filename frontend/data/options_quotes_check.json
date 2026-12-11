@@ -1808,11 +1808,11 @@
   "method": "Median ratio of market to model implied volatility, near-the-money contracts (25-60 delta) 11-60 days out that do not span a report; single stocks only."
  },
  "earnings_moves": {
-  "n": 20,
-  "median_ratio": 1.1,
+  "n": 26,
+  "median_ratio": 1.11,
   "iqr": [
-   0.91,
-   1.33
+   0.95,
+   1.3
   ],
   "rows": [
    {
@@ -1921,6 +1921,13 @@
     "ratio": 0.938
    },
    {
+    "symbol": "JNJ",
+    "report": "2027-01-26",
+    "market": 3.71,
+    "model": 3.23,
+    "ratio": 1.148
+   },
+   {
     "symbol": "JPM",
     "report": "2027-01-14",
     "market": 3.98,
@@ -1928,11 +1935,46 @@
     "ratio": 1.603
    },
    {
+    "symbol": "KO",
+    "report": "2027-02-09",
+    "market": 3.24,
+    "model": 3.19,
+    "ratio": 1.017
+   },
+   {
+    "symbol": "LLY",
+    "report": "2027-02-03",
+    "market": 7.87,
+    "model": 9.07,
+    "ratio": 0.867
+   },
+   {
+    "symbol": "MA",
+    "report": "2027-01-28",
+    "market": 3.44,
+    "model": 2.97,
+    "ratio": 1.158
+   },
+   {
+    "symbol": "MCD",
+    "report": "2027-02-11",
+    "market": 3.61,
+    "model": 3.31,
+    "ratio": 1.092
+   },
+   {
     "symbol": "META",
     "report": "2027-01-27",
     "market": 8.86,
     "model": 8.49,
     "ratio": 1.043
+   },
+   {
+    "symbol": "MRNA",
+    "report": "2027-02-12",
+    "market": 13.47,
+    "model": 4.77,
+    "ratio": 2.822
    },
    {
     "symbol": "MSFT",
