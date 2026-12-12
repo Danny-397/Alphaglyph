@@ -300,7 +300,7 @@
     "model": 115.9,
     "market": 85.2
    },
-   "note": null
+   "note": "no earnings dates: priced without an earnings premium"
   },
   {
    "symbol": "SOFI",
@@ -1669,18 +1669,30 @@
  },
  "skipped": [
   "AAPL 2026-11-26: no close in the price data yet",
+  "AAPL 2026-12-12: no close in the price data yet",
   "AMZN 2026-11-26: no close in the price data yet",
+  "AMZN 2026-12-12: no close in the price data yet",
   "GOOGL 2026-11-26: no close in the price data yet",
+  "GOOGL 2026-12-12: no close in the price data yet",
   "JPM 2026-11-26: no close in the price data yet",
+  "JPM 2026-12-12: no close in the price data yet",
   "META 2026-11-26: no close in the price data yet",
+  "META 2026-12-12: no close in the price data yet",
   "MSFT 2026-11-26: no close in the price data yet",
+  "MSFT 2026-12-12: no close in the price data yet",
   "NVDA 2026-11-26: no close in the price data yet",
+  "NVDA 2026-12-12: no close in the price data yet",
   "QQQ 2026-11-26: no close in the price data yet",
+  "QQQ 2026-12-12: no close in the price data yet",
   "RDW 2026-11-26: no close in the price data yet",
   "RDW 2026-12-02: archive spot 6.93 vs close 7.10",
+  "RDW 2026-12-12: no close in the price data yet",
   "SOFI 2026-11-26: no close in the price data yet",
+  "SOFI 2026-12-12: no close in the price data yet",
   "SPY 2026-11-26: no close in the price data yet",
-  "TSLA 2026-11-26: no close in the price data yet"
+  "SPY 2026-12-12: no close in the price data yet",
+  "TSLA 2026-11-26: no close in the price data yet",
+  "TSLA 2026-12-12: no close in the price data yet"
  ],
  "calibration": {
   "days": [
@@ -1808,10 +1820,10 @@
   "method": "Median ratio of market to model implied volatility, near-the-money contracts (25-60 delta) 11-60 days out that do not span a report; single stocks only."
  },
  "earnings_moves": {
-  "n": 29,
+  "n": 15,
   "median_ratio": 1.17,
   "iqr": [
-   0.81,
+   0.76,
    1.41
   ],
   "rows": [
@@ -1914,109 +1926,11 @@
     "ratio": 0.723
    },
    {
-    "symbol": "MA",
-    "report": "2027-01-28",
-    "market": 3.23,
-    "model": 2.97,
-    "ratio": 1.088
-   },
-   {
-    "symbol": "MCD",
-    "report": "2027-02-11",
-    "market": 2.69,
-    "model": 3.31,
-    "ratio": 0.815
-   },
-   {
-    "symbol": "MRNA",
-    "report": "2027-02-12",
-    "market": 10.42,
-    "model": 4.77,
-    "ratio": 2.182
-   },
-   {
-    "symbol": "MS",
-    "report": "2027-01-14",
-    "market": 4.49,
-    "model": 3.53,
-    "ratio": 1.274
-   },
-   {
-    "symbol": "NFLX",
-    "report": "2027-01-19",
-    "market": 10.28,
-    "model": 7.28,
-    "ratio": 1.412
-   },
-   {
-    "symbol": "PEP",
-    "report": "2027-02-02",
-    "market": 8.74,
-    "model": 4.58,
-    "ratio": 1.908
-   },
-   {
-    "symbol": "PLTR",
-    "report": "2027-02-01",
-    "market": 12.98,
-    "model": 13.77,
-    "ratio": 0.942
-   },
-   {
-    "symbol": "QCOM",
-    "report": "2027-02-03",
-    "market": 6.82,
-    "model": 8.39,
-    "ratio": 0.813
-   },
-   {
-    "symbol": "SBUX",
-    "report": "2027-01-27",
-    "market": 8.86,
-    "model": 4.59,
-    "ratio": 1.931
-   },
-   {
-    "symbol": "SCHW",
-    "report": "2027-01-21",
-    "market": 4.0,
-    "model": 3.31,
-    "ratio": 1.21
-   },
-   {
-    "symbol": "SHOP",
-    "report": "2027-02-10",
-    "market": 15.1,
-    "model": 11.84,
-    "ratio": 1.275
-   },
-   {
-    "symbol": "SMCI",
-    "report": "2027-02-02",
-    "market": 10.02,
-    "model": 14.46,
-    "ratio": 0.693
-   },
-   {
     "symbol": "SOFI",
     "report": "2027-01-29",
     "market": 8.2,
     "model": 7.75,
     "ratio": 1.058
-   },
-   {
-    "symbol": "UNH",
-    "report": "2027-01-12",
-    "market": 4.9,
-    "model": 12.57,
-    "ratio": 0.39
-   },
-   {
-    "symbol": "V",
-    "report": "2027-01-26",
-    "market": 3.16,
-    "model": 3.1,
-    "ratio": 1.019
    }
   ]
  },
