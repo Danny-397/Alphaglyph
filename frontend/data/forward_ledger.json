@@ -1,7 +1,7 @@
 {
  "available": true,
  "source": "git",
- "generated_at": "2026-12-11T09:52:53+00:00",
+ "generated_at": "2026-12-12T10:18:46+00:00",
  "since": "2026-11-06",
  "basket": [
   "SPY",
@@ -16,18 +16,18 @@
   "JPM"
  ],
  "n_total": 180,
- "n_pending": 20,
+ "n_pending": 10,
  "n_void": 10,
  "summary": {
-  "n_graded": 150,
-  "n_scored": 117,
-  "hit_rate": 42.7,
-  "base_up_rate": 43.6,
-  "brier": 0.2708,
-  "brier_skill": -0.1014,
-  "avg_realized_pct": -0.508,
-  "avg_when_bullish": -0.735,
-  "avg_when_bearish": 0.664
+  "n_graded": 160,
+  "n_scored": 123,
+  "hit_rate": 41.5,
+  "base_up_rate": 42.3,
+  "brier": 0.2751,
+  "brier_skill": -0.1272,
+  "avg_realized_pct": -0.569,
+  "avg_when_bullish": -0.849,
+  "avg_when_bearish": 0.794
  },
  "rows": [
   {
@@ -232,11 +232,11 @@
    "price_at_pred": 410.65,
    "due_date": "2026-12-11",
    "model_version": "20260612-1643",
-   "status": "pending",
-   "graded_at": "",
-   "price_at_grade": null,
-   "realized_pct": null,
-   "realized_up": null,
+   "status": "graded",
+   "graded_at": "2026-12-12T10:18:46+00:00",
+   "price_at_grade": 349.17,
+   "realized_pct": -14.9714,
+   "realized_up": 0,
    "correct": null
   },
   {
@@ -251,11 +251,11 @@
    "price_at_pred": 728.08,
    "due_date": "2026-12-11",
    "model_version": "20260612-1643",
-   "status": "pending",
-   "graded_at": "",
-   "price_at_grade": null,
-   "realized_pct": null,
-   "realized_up": null,
+   "status": "graded",
+   "graded_at": "2026-12-12T10:18:46+00:00",
+   "price_at_grade": 705.29,
+   "realized_pct": -3.1302,
+   "realized_up": 0,
    "correct": null
   },
   {
@@ -270,12 +270,12 @@
    "price_at_pred": 654.41,
    "due_date": "2026-12-11",
    "model_version": "20260612-1643",
-   "status": "pending",
-   "graded_at": "",
-   "price_at_grade": null,
-   "realized_pct": null,
-   "realized_up": null,
-   "correct": null
+   "status": "graded",
+   "graded_at": "2026-12-12T10:18:46+00:00",
+   "price_at_grade": 640.57,
+   "realized_pct": -2.1149,
+   "realized_up": 0,
+   "correct": 0
   },
   {
    "created_at": "2026-12-05T02:04:51+00:00",
@@ -289,12 +289,12 @@
    "price_at_pred": 138.81,
    "due_date": "2026-12-11",
    "model_version": "20260612-1643",
-   "status": "pending",
-   "graded_at": "",
-   "price_at_grade": null,
-   "realized_pct": null,
-   "realized_up": null,
-   "correct": null
+   "status": "graded",
+   "graded_at": "2026-12-12T10:18:46+00:00",
+   "price_at_grade": 127.53,
+   "realized_pct": -8.1262,
+   "realized_up": 0,
+   "correct": 0
   },
   {
    "created_at": "2026-12-05T02:04:51+00:00",
@@ -308,12 +308,12 @@
    "price_at_pred": 450.0,
    "due_date": "2026-12-11",
    "model_version": "20260612-1643",
-   "status": "pending",
-   "graded_at": "",
-   "price_at_grade": null,
-   "realized_pct": null,
-   "realized_up": null,
-   "correct": null
+   "status": "graded",
+   "graded_at": "2026-12-12T10:18:46+00:00",
+   "price_at_grade": 439.91,
+   "realized_pct": -2.2422,
+   "realized_up": 0,
+   "correct": 0
   },
   {
    "created_at": "2026-12-05T02:04:51+00:00",
@@ -327,12 +327,12 @@
    "price_at_pred": 625.7,
    "due_date": "2026-12-11",
    "model_version": "20260612-1643",
-   "status": "pending",
-   "graded_at": "",
-   "price_at_grade": null,
-   "realized_pct": null,
-   "realized_up": null,
-   "correct": null
+   "status": "graded",
+   "graded_at": "2026-12-12T10:18:46+00:00",
+   "price_at_grade": 687.34,
+   "realized_pct": 9.8514,
+   "realized_up": 1,
+   "correct": 0
   },
   {
    "created_at": "2026-12-05T02:04:51+00:00",
@@ -346,11 +346,11 @@
    "price_at_pred": 317.85,
    "due_date": "2026-12-11",
    "model_version": "20260612-1643",
-   "status": "pending",
-   "graded_at": "",
-   "price_at_grade": null,
-   "realized_pct": null,
-   "realized_up": null,
+   "status": "graded",
+   "graded_at": "2026-12-12T10:18:46+00:00",
+   "price_at_grade": 302.9,
+   "realized_pct": -4.7035,
+   "realized_up": 0,
    "correct": null
   },
   {
@@ -365,12 +365,12 @@
    "price_at_pred": 285.39,
    "due_date": "2026-12-11",
    "model_version": "20260612-1643",
-   "status": "pending",
-   "graded_at": "",
-   "price_at_grade": null,
-   "realized_pct": null,
-   "realized_up": null,
-   "correct": null
+   "status": "graded",
+   "graded_at": "2026-12-12T10:18:46+00:00",
+   "price_at_grade": 268.85,
+   "realized_pct": -5.7956,
+   "realized_up": 0,
+   "correct": 1
   },
   {
    "created_at": "2026-12-05T02:04:51+00:00",
@@ -384,11 +384,11 @@
    "price_at_pred": 254.52,
    "due_date": "2026-12-11",
    "model_version": "20260612-1643",
-   "status": "pending",
-   "graded_at": "",
-   "price_at_grade": null,
-   "realized_pct": null,
-   "realized_up": null,
+   "status": "graded",
+   "graded_at": "2026-12-12T10:18:46+00:00",
+   "price_at_grade": 252.39,
+   "realized_pct": -0.8369,
+   "realized_up": 0,
    "correct": null
   },
   {
@@ -403,12 +403,12 @@
    "price_at_pred": 345.87,
    "due_date": "2026-12-11",
    "model_version": "20260612-1643",
-   "status": "pending",
-   "graded_at": "",
-   "price_at_grade": null,
-   "realized_pct": null,
-   "realized_up": null,
-   "correct": null
+   "status": "graded",
+   "graded_at": "2026-12-12T10:18:46+00:00",
+   "price_at_grade": 338.65,
+   "realized_pct": -2.0875,
+   "realized_up": 0,
+   "correct": 0
   },
   {
    "created_at": "2026-12-03T20:18:43+00:00",
