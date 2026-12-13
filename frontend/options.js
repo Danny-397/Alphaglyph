@@ -410,7 +410,7 @@ function obDrawHist(r) {
   obState.charts.hist = new Chart(el('ob-hist'), {
     type: 'bar',
     data: { labels: bins.map(b => obMoney0((b.from + b.to) / 2)), datasets: [{ data: bins.map(b => b.n),
-      backgroundColor: bins.map(b => (b.from + b.to) / 2 >= 0 ? 'rgba(48,209,88,0.7)' : 'rgba(255,69,58,0.7)'),
+      backgroundColor: bins.map(b => (b.from + b.to) / 2 >= 0 ? 'rgba(14,122,59,0.7)' : 'rgba(194,52,43,0.7)'),
       barPercentage: 1, categoryPercentage: 0.95 }] },
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false },
       tooltip: { callbacks: { title: c => `${obMoney0(bins[c[0].dataIndex].from)} to ${obMoney0(bins[c[0].dataIndex].to)}`,
@@ -437,7 +437,7 @@ function obRenderWhy(r) {
   obState.charts.attr = new Chart(el('ob-attr-chart'), {
     type: 'bar',
     data: { labels: rows.map(([, l]) => l), datasets: [{ data: rows.map(([k]) => a[k]),
-      backgroundColor: rows.map(([k]) => a[k] >= 0 ? 'rgba(48,209,88,0.75)' : 'rgba(255,69,58,0.75)'), borderRadius: 4 }] },
+      backgroundColor: rows.map(([k]) => a[k] >= 0 ? 'rgba(14,122,59,0.75)' : 'rgba(194,52,43,0.75)'), borderRadius: 4 }] },
     options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       scales: { x: { ticks: { callback: v => (v < 0 ? '−$' : '$') + Math.abs(v / 1000).toFixed(0) + 'k' } } },
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => obSigned(c.parsed.x) } } } },
@@ -453,8 +453,8 @@ function obDrawGreek(r, g) {
   if (r.equity[0][g] == null) return
   obState.charts.greek = new Chart(el('ob-greek-chart'), {
     type: 'line',
-    data: { labels: r.equity.map(e => e.date), datasets: [{ label: g, data: r.equity.map(e => e[g]), borderColor: '#a371f7',
-      backgroundColor: 'rgba(163,113,247,0.10)', borderWidth: 1.5, pointRadius: 0, fill: 'origin', stepped: false }] },
+    data: { labels: r.equity.map(e => e.date), datasets: [{ label: g, data: r.equity.map(e => e[g]), borderColor: '#7a3fb8',
+      backgroundColor: 'rgba(122,63,184,0.10)', borderWidth: 1.5, pointRadius: 0, fill: 'origin', stepped: false }] },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
       scales: { x: { ticks: { maxTicksLimit: 8 } }, y: { ticks: { callback: v => (v < 0 ? '−$' : '$') + Math.abs(v).toLocaleString() } } },
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => obSigned(c.parsed.y) } } } },
@@ -495,8 +495,8 @@ function obRenderSweep(d) {
   const sh = d.cells.map(c => c.sharpe)
   const lo = Math.min(...sh), hi = Math.max(...sh)
   const tint = v => {
-    if (v >= 0) return `rgba(48,209,88,${(0.12 + 0.6 * (hi > 0 ? v / hi : 0)).toFixed(2)})`
-    return `rgba(255,69,58,${(0.12 + 0.6 * (lo < 0 ? v / lo : 0)).toFixed(2)})`
+    if (v >= 0) return `rgba(14,122,59,${(0.12 + 0.6 * (hi > 0 ? v / hi : 0)).toFixed(2)})`
+    return `rgba(194,52,43,${(0.12 + 0.6 * (lo < 0 ? v / lo : 0)).toFixed(2)})`
   }
   const head = `<thead><tr><th>Days to expiry</th>${d.exits.map(x => `<th>${x.label}</th>`).join('')}</tr></thead>`
   const body = d.dte.map(dte => `<tr><th scope="row">${dte === d.current_dte ? '▸ ' : ''}${dte} days</th>${d.exits.map(x => {
@@ -515,9 +515,9 @@ function obDrawEquity(r) {
   obState.charts.eq = new Chart(el('ob-chart'), {
     type: 'line',
     data: { labels, datasets: [
-      { label: r.strategy.name, data: r.equity.map(e => e.value), borderColor: '#30d158', backgroundColor: 'rgba(48,209,88,0.10)',
+      { label: r.strategy.name, data: r.equity.map(e => e.value), borderColor: '#0e7a3b', backgroundColor: 'rgba(14,122,59,0.10)',
         borderWidth: 2, pointRadius: 0, fill: true, tension: 0.15 },
-      { label: r.benchmark.label, data: r.equity.map(e => e.benchmark), borderColor: '#86868b', borderDash: [5, 4],
+      { label: r.benchmark.label, data: r.equity.map(e => e.benchmark), borderColor: '#5e6a63', borderDash: [5, 4],
         borderWidth: 1.5, pointRadius: 0, fill: false, tension: 0.15 },
     ] },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
@@ -533,8 +533,8 @@ function obDrawPayoff(ex) {
     type: 'line',
     data: { labels: pts.map(p => p.x), datasets: [{
       data: pts.map(p => p.pnl), borderWidth: 2, pointRadius: 0, tension: 0,
-      segment: { borderColor: c => (c.p0.parsed.y + c.p1.parsed.y) / 2 >= 0 ? '#30d158' : '#ff453a' },
-      fill: { target: 'origin', above: 'rgba(48,209,88,0.12)', below: 'rgba(255,69,58,0.12)' },
+      segment: { borderColor: c => (c.p0.parsed.y + c.p1.parsed.y) / 2 >= 0 ? '#0e7a3b' : '#c2342b' },
+      fill: { target: 'origin', above: 'rgba(14,122,59,0.12)', below: 'rgba(194,52,43,0.12)' },
     }] },
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false },
       tooltip: { callbacks: { title: c => `${obState.result.ticker} at ${fmt$(Number(c[0].label))}`, label: c => obMoney0(c.parsed.y) } } },
@@ -569,7 +569,7 @@ async function obCompare() {
     : ''
   obState.charts.cmp = destroyChart(obState.charts.cmp)
   const top = obCmpSorted().slice(0, 5)
-  const palette = ['#30d158', '#bf5af2', '#ffd60a', '#0a84ff', '#ff9f0a']
+  const palette = ['#0e7a3b', '#7a3fb8', '#8f5c00', '#1f5fbf', '#a85200']
   const n = Math.max(...top.map(r => r.equity.length))
   obState.charts.cmp = new Chart(el('ob-cmp-chart'), {
     type: 'line',
@@ -741,8 +741,8 @@ async function obLoadCheck() {
     obState.charts.check = new Chart(el('ob-check-chart'), {
       type: 'line',
       data: { labels: d.chart.months.slice(0, r.chart.model.length), datasets: [
-        { label: `Model replica (SPY)`, data: r.chart.model, borderColor: '#a371f7', borderWidth: 2, pointRadius: 0, tension: 0.15 },
-        { label: `Real Cboe ${r.code} index`, data: r.chart.real, borderColor: '#86868b', borderDash: [5, 4], borderWidth: 1.5,
+        { label: `Model replica (SPY)`, data: r.chart.model, borderColor: '#7a3fb8', borderWidth: 2, pointRadius: 0, tension: 0.15 },
+        { label: `Real Cboe ${r.code} index`, data: r.chart.real, borderColor: '#5e6a63', borderDash: [5, 4], borderWidth: 1.5,
           pointRadius: 0, tension: 0.15 },
       ] },
       options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
