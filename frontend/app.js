@@ -12,7 +12,7 @@ if (!_isLocal && !window.RENDER_URL) {
   console.error(
     '%cAlphaGlyph: RENDER_URL is not set in config.js.\n' +
     'All API calls will fail. Edit frontend/config.js and set your Render backend URL.',
-    'color:#f85149;font-size:14px;font-weight:bold'
+    'color:#c2342b;font-size:14px;font-weight:bold'
   )
 }
 
@@ -52,10 +52,10 @@ async function enableMlOption(selectEl) {
 }
 
 const REGIME_COLORS = {
-  TRENDING_UP:     '#30d158',
-  TRENDING_DOWN:   '#ff453a',
-  RANGING:         '#ffd60a',
-  HIGH_VOLATILITY: '#ff9f0a',
+  TRENDING_UP:     '#0e7a3b',
+  TRENDING_DOWN:   '#c2342b',
+  RANGING:         '#8f5c00',
+  HIGH_VOLATILITY: '#a85200',
 }
 
 // ── Connection state (free-tier cold-start UX) ───────────────────────────────
@@ -283,16 +283,16 @@ function weightBars(weights) {
 // globals. An unguarded reference here threw at module scope and took the whole
 // of app.js down with it, which on that page meant the watchlist never wired up.
 if (typeof Chart !== 'undefined') {
-  Chart.defaults.color       = '#86868b'
-  Chart.defaults.borderColor = 'rgba(255,255,255,0.08)'
-  Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif"
+  Chart.defaults.color       = '#5e6a63'
+  Chart.defaults.borderColor = 'rgba(22,32,27,0.08)'
+  Chart.defaults.font.family = "'Geist', 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif"
   Chart.defaults.font.size   = 11
   Chart.defaults.plugins.legend.labels.boxWidth  = 10
   Chart.defaults.plugins.legend.labels.boxHeight = 10
   Chart.defaults.plugins.legend.labels.usePointStyle = true
   Object.assign(Chart.defaults.plugins.tooltip, {
-    backgroundColor: 'rgba(44,44,46,0.94)', borderColor: 'rgba(255,255,255,0.14)', borderWidth: 1,
-    titleColor: '#f5f5f7', bodyColor: '#d1d1d6', padding: 10, cornerRadius: 8,
+    backgroundColor: 'rgba(255,255,255,0.97)', borderColor: 'rgba(22,32,27,0.14)', borderWidth: 1,
+    titleColor: '#16201b', bodyColor: '#4e5a53', padding: 10, cornerRadius: 8,
     titleFont: { weight: '600' }, displayColors: true, boxPadding: 4,
   })
 }
@@ -648,8 +648,8 @@ function initBacktest() {
 
   // ── Strategy leaderboard (compare all strategies) ──────────────────────────
   const CMP_COLORS = {
-    adaptive: '#30d158', ma_crossover: '#0a84ff', rsi: '#bf5af2',
-    macd: '#ff9f0a', ml: '#ff375f',
+    adaptive: '#0e7a3b', ma_crossover: '#1f5fbf', rsi: '#7a3fb8',
+    macd: '#a85200', ml: '#b8325e',
   }
   const cmpBtn = el('compare-btn')
   if (cmpBtn) cmpBtn.addEventListener('click', runCompare)
@@ -738,14 +738,14 @@ function initBacktest() {
       return {
         label: r.label,
         data: labels.map(d => (m[d] != null ? m[d] : null)),
-        borderColor: CMP_COLORS[r.strategy] || '#86868b',
+        borderColor: CMP_COLORS[r.strategy] || '#5e6a63',
         borderWidth: 2, fill: false, tension: 0.2, pointRadius: 0, spanGaps: true,
       }
     })
     const spyMap = byDate(data.spy_curve)
     datasets.push({
       label: 'SPY Benchmark', data: labels.map(d => (spyMap[d] != null ? spyMap[d] : null)),
-      borderColor: '#86868b', borderWidth: 1.5, borderDash: [4, 4],
+      borderColor: '#5e6a63', borderWidth: 1.5, borderDash: [4, 4],
       fill: false, tension: 0.2, pointRadius: 0, spanGaps: true,
     })
 
@@ -761,7 +761,7 @@ function initBacktest() {
         },
         scales: {
           x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0 } },
-          y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' } },
+          y: { grid: { color: 'rgba(22,32,27,0.06)' }, ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' } },
         },
       },
     })
@@ -930,18 +930,18 @@ function initBacktest() {
     const datasets = [
       {
         label: 'Strategy', data: curve.map(p => p.value),
-        borderColor: '#30d158', borderWidth: 2,
-        backgroundColor: 'rgba(48,209,88,0.10)', fill: true, tension: 0.2, pointRadius: 0,
+        borderColor: '#0e7a3b', borderWidth: 2,
+        backgroundColor: 'rgba(14,122,59,0.10)', fill: true, tension: 0.2, pointRadius: 0,
       },
     ]
     if (spy.length) datasets.push({
       label: 'SPY Benchmark', data: spy.map(p => p.value),
-      borderColor: '#86868b', borderWidth: 1.5, borderDash: [4, 4],
+      borderColor: '#5e6a63', borderWidth: 1.5, borderDash: [4, 4],
       fill: false, tension: 0.2, pointRadius: 0,
     })
     datasets.push({
       label: 'Initial Capital', data: curve.map(() => capital),
-      borderColor: '#2a352f', borderWidth: 1, borderDash: [2, 4],
+      borderColor: '#c9d0cb', borderWidth: 1, borderDash: [2, 4],
       fill: false, pointRadius: 0,
     })
 
@@ -957,7 +957,7 @@ function initBacktest() {
         },
         scales: {
           x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0 } },
-          y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' } },
+          y: { grid: { color: 'rgba(22,32,27,0.06)' }, ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' } },
         },
       },
     })
@@ -999,7 +999,7 @@ function initBacktest() {
             <th>Regime</th><th>% of Time</th><th>Strategy</th><th>SPY</th><th>Excess</th><th>Sharpe</th>
           </tr></thead>
           <tbody>${cond.map(([r, v]) => `<tr>
-            <td><span style="color:${REGIME_COLORS[r] || '#86868b'};font-weight:700;">${v.label || r}</span></td>
+            <td><span style="color:${REGIME_COLORS[r] || '#5e6a63'};font-weight:700;">${v.label || r}</span></td>
             <td>${v.pct_of_time}%</td>
             <td class="${clr(v.strat_return)}">${fmtPct(v.strat_return)}</td>
             <td>${v.spy_return == null ? '—' : fmtPct(v.spy_return)}</td>
@@ -1019,7 +1019,7 @@ function initBacktest() {
             <th>Total P&L</th><th>Avg P&L</th><th>Best</th><th>Worst</th>
           </tr></thead>
           <tbody>${entries.map(([r, v]) => `<tr>
-            <td><span style="color:${REGIME_COLORS[r] || '#86868b'};font-weight:700;">${v.label || r}</span></td>
+            <td><span style="color:${REGIME_COLORS[r] || '#5e6a63'};font-weight:700;">${v.label || r}</span></td>
             <td>${v.trade_count}</td>
             <td>${v.win_rate}%</td>
             <td class="${clr(v.total_pnl)}">${fmt$(v.total_pnl)}</td>
@@ -1047,15 +1047,15 @@ function initBacktest() {
       data: {
         labels: fc.dates,
         datasets: [
-          { label: 'P95',          data: fc.p95, borderColor: 'transparent', backgroundColor: 'rgba(48,209,88,0.10)', fill: '+1', pointRadius: 0 },
-          { label: 'P75',          data: fc.p75, borderColor: 'transparent', backgroundColor: 'rgba(48,209,88,0.20)', fill: '+1', pointRadius: 0 },
-          { label: 'P50 (Median)', data: fc.p50, borderColor: 'rgba(48,209,88,0.9)', borderWidth: 1.5, borderDash: [4, 3], backgroundColor: 'rgba(48,209,88,0.20)', fill: '+1', pointRadius: 0 },
-          { label: 'P25',          data: fc.p25, borderColor: 'transparent', backgroundColor: 'rgba(48,209,88,0.10)', fill: '+1', pointRadius: 0 },
+          { label: 'P95',          data: fc.p95, borderColor: 'transparent', backgroundColor: 'rgba(14,122,59,0.10)', fill: '+1', pointRadius: 0 },
+          { label: 'P75',          data: fc.p75, borderColor: 'transparent', backgroundColor: 'rgba(14,122,59,0.20)', fill: '+1', pointRadius: 0 },
+          { label: 'P50 (Median)', data: fc.p50, borderColor: 'rgba(14,122,59,0.9)', borderWidth: 1.5, borderDash: [4, 3], backgroundColor: 'rgba(14,122,59,0.20)', fill: '+1', pointRadius: 0 },
+          { label: 'P25',          data: fc.p25, borderColor: 'transparent', backgroundColor: 'rgba(14,122,59,0.10)', fill: '+1', pointRadius: 0 },
           { label: 'P5',           data: fc.p5,  borderColor: 'transparent', backgroundColor: 'transparent', fill: false, pointRadius: 0 },
           {
             label: 'Actual Strategy',
             data:  fc.dates.map((d, i) => actualValues[i + 1] ?? null),
-            borderColor: '#f0f6f0', borderWidth: 2.5, fill: false, pointRadius: 0,
+            borderColor: '#16201b', borderWidth: 2.5, fill: false, pointRadius: 0,
           },
         ],
       },
@@ -1067,7 +1067,7 @@ function initBacktest() {
         },
         scales: {
           x: { grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0 } },
-          y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' } },
+          y: { grid: { color: 'rgba(22,32,27,0.06)' }, ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' } },
         },
       },
     })
@@ -1220,8 +1220,8 @@ function initBacktest() {
             labels: ['β Market', 'β SMB (Size)', 'β HML (Value)'],
             datasets: [{
               data:            [ff3.beta_market, ff3.beta_smb, ff3.beta_hml],
-              backgroundColor: ['rgba(48,209,88,0.55)', 'rgba(191,90,242,0.55)', 'rgba(255,214,10,0.55)'],
-              borderColor:     ['#30d158', '#bf5af2', '#ffd60a'],
+              backgroundColor: ['rgba(14,122,59,0.55)', 'rgba(122,63,184,0.55)', 'rgba(143,92,0,0.55)'],
+              borderColor:     ['#0e7a3b', '#7a3fb8', '#8f5c00'],
               borderWidth:     1, borderRadius: 4,
             }],
           },
@@ -1229,7 +1229,7 @@ function initBacktest() {
             indexAxis: 'y', responsive: true,
             plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' β = ' + fmtN(c.parsed.x, 4) } } },
             scales: {
-              x: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { callback: v => v.toFixed(2) } },
+              x: { grid: { color: 'rgba(22,32,27,0.06)' }, ticks: { callback: v => v.toFixed(2) } },
               y: { grid: { display: false } },
             },
           },
@@ -1371,25 +1371,25 @@ function initPortfolio() {
           {
             label: 'Efficient Frontier',
             data:  frontier.map(p => ({ x: p.volatility, y: p.return })),
-            borderColor: '#30d158', backgroundColor: 'rgba(48,209,88,0.12)',
+            borderColor: '#0e7a3b', backgroundColor: 'rgba(14,122,59,0.12)',
             showLine: true, tension: 0.3, pointRadius: 2.5, borderWidth: 2,
           },
           {
             label: '★ Max-Sharpe',
             data:  [{ x: ms.volatility, y: ms.expected_return }],
-            borderColor: '#ffd60a', backgroundColor: '#ffd60a',
+            borderColor: '#8f5c00', backgroundColor: '#8f5c00',
             pointRadius: 10, pointStyle: 'star', pointHoverRadius: 13,
           },
           {
             label: '◆ Min-Variance',
             data:  [{ x: mv.volatility, y: mv.expected_return }],
-            borderColor: '#e6edf3', backgroundColor: '#e6edf3',
+            borderColor: '#16201b', backgroundColor: '#16201b',
             pointRadius: 7, pointStyle: 'rectRot', pointHoverRadius: 9,
           },
           {
             label: 'Individual Assets',
             data:  Object.entries(assets).map(([t, a]) => ({ x: a.volatility, y: a.expected_return, label: t })),
-            borderColor: '#86868b', backgroundColor: 'rgba(134,134,139,0.5)',
+            borderColor: '#5e6a63', backgroundColor: 'rgba(94,106,99,0.5)',
             pointRadius: 5, pointHoverRadius: 7,
           },
         ],
@@ -1405,8 +1405,8 @@ function initPortfolio() {
           }}},
         },
         scales: {
-          x: { title: { display: true, text: 'Annualised Volatility (%)', color: '#86868b' }, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { callback: v => v.toFixed(1) + '%' } },
-          y: { title: { display: true, text: 'Annualised Return (%)',    color: '#86868b' }, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { callback: v => v.toFixed(1) + '%' } },
+          x: { title: { display: true, text: 'Annualised Volatility (%)', color: '#5e6a63' }, grid: { color: 'rgba(22,32,27,0.06)' }, ticks: { callback: v => v.toFixed(1) + '%' } },
+          y: { title: { display: true, text: 'Annualised Return (%)',    color: '#5e6a63' }, grid: { color: 'rgba(22,32,27,0.06)' }, ticks: { callback: v => v.toFixed(1) + '%' } },
         },
       },
     })
@@ -1439,8 +1439,8 @@ function initPortfolio() {
     )
 
     const cellColor = v => v >= 0
-      ? `rgba(48,209,88,${0.08 + Math.abs(v) * 0.65})`
-      : `rgba(255,69,58,${0.08 + Math.abs(v) * 0.65})`
+      ? `rgba(14,122,59,${0.08 + Math.abs(v) * 0.65})`
+      : `rgba(194,52,43,${0.08 + Math.abs(v) * 0.65})`
 
     const textColor = v => Math.abs(v) > 0.45 ? 'var(--text)' : 'var(--muted)'
 
@@ -1767,24 +1767,24 @@ function initPredictor() {
         datasets: [
           { label: 'Perfect calibration', type: 'line',
             data: [{ x: axLo, y: axLo }, { x: axHi, y: axHi }],
-            borderColor: 'rgba(134,134,139,0.6)', borderDash: [6, 5], borderWidth: 1.5,
+            borderColor: 'rgba(94,106,99,0.6)', borderDash: [6, 5], borderWidth: 1.5,
             pointRadius: 0, fill: false },
           { label: 'Predicted vs actual',
             data: pts,
-            backgroundColor: 'rgba(48,209,88,0.75)', borderColor: '#30d158', borderWidth: 1,
+            backgroundColor: 'rgba(14,122,59,0.75)', borderColor: '#0e7a3b', borderWidth: 1,
             pointRadius: c => 4 + 8 * (c.raw.n / maxN), pointHoverRadius: c => 6 + 8 * (c.raw.n / maxN) },
         ],
       },
       options: {
         responsive: true, maintainAspectRatio: false,
         scales: {
-          x: { min: axLo, max: axHi, title: { display: true, text: 'Predicted P(up)', color: '#86868b' },
-               ticks: { color: '#86868b', callback: v => Math.round(v * 100) + '%' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-          y: { min: axLo, max: axHi, title: { display: true, text: 'Actual frequency of up-moves', color: '#86868b' },
-               ticks: { color: '#86868b', callback: v => Math.round(v * 100) + '%' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+          x: { min: axLo, max: axHi, title: { display: true, text: 'Predicted P(up)', color: '#5e6a63' },
+               ticks: { color: '#5e6a63', callback: v => Math.round(v * 100) + '%' }, grid: { color: 'rgba(22,32,27,0.06)' } },
+          y: { min: axLo, max: axHi, title: { display: true, text: 'Actual frequency of up-moves', color: '#5e6a63' },
+               ticks: { color: '#5e6a63', callback: v => Math.round(v * 100) + '%' }, grid: { color: 'rgba(22,32,27,0.06)' } },
         },
         plugins: {
-          legend: { labels: { color: '#86868b', usePointStyle: true, filter: i => i.text !== 'Perfect calibration' } },
+          legend: { labels: { color: '#5e6a63', usePointStyle: true, filter: i => i.text !== 'Perfect calibration' } },
           tooltip: { callbacks: { label: c => `pred ${Math.round(c.raw.x * 100)}% → actual ${Math.round(c.raw.y * 100)}% (n=${c.raw.n})` } },
         },
       },
@@ -1890,7 +1890,7 @@ function initResearch() {
   let peadChart = null, dmChart = null
 
   // ── PEAD event study ───────────────────────────────────────────────────────
-  const CURVE_COLOR = { beat: '#30d158', inline: '#86868b', miss: '#ff453a' }
+  const CURVE_COLOR = { beat: '#0e7a3b', inline: '#5e6a63', miss: '#c2342b' }
 
   function renderPead(data) {
     const box = el('pead-result'); box.hidden = false
@@ -1928,12 +1928,12 @@ function initResearch() {
       options: {
         responsive: true, maintainAspectRatio: false,
         scales: {
-          x: { title: { display: true, text: 'Trading days after report', color: '#86868b' },
-               ticks: { color: '#86868b' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-          y: { title: { display: true, text: 'Cumulative abnormal return (%)', color: '#86868b' },
-               ticks: { color: '#86868b', callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+          x: { title: { display: true, text: 'Trading days after report', color: '#5e6a63' },
+               ticks: { color: '#5e6a63' }, grid: { color: 'rgba(22,32,27,0.06)' } },
+          y: { title: { display: true, text: 'Cumulative abnormal return (%)', color: '#5e6a63' },
+               ticks: { color: '#5e6a63', callback: v => v + '%' }, grid: { color: 'rgba(22,32,27,0.06)' } },
         },
-        plugins: { legend: { labels: { color: '#c9d3cd', usePointStyle: true, boxWidth: 8 } } },
+        plugins: { legend: { labels: { color: '#4e5a53', usePointStyle: true, boxWidth: 8 } } },
       },
     })
   }
@@ -1983,25 +1983,25 @@ function initResearch() {
     const vline = (x, color, text) => ({
       type: 'line', xMin: x, xMax: x, borderColor: color, borderWidth: 2, borderDash: [5, 4],
       label: { display: true, content: text, color: color, position: 'start',
-               font: { size: 10 }, backgroundColor: 'rgba(44,44,46,0.94)' },
+               font: { size: 10 }, backgroundColor: 'rgba(255,255,255,0.97)' },
     })
     if (dmChart) dmChart.destroy()
     dmChart = new Chart(el('dm-chart'), {
       type: 'bar',
       data: { labels, datasets: [{ label: 'Random strategies', data: counts,
-              backgroundColor: 'rgba(134,134,139,0.55)', borderWidth: 0, barPercentage: 1, categoryPercentage: 1 }] },
+              backgroundColor: 'rgba(94,106,99,0.55)', borderWidth: 0, barPercentage: 1, categoryPercentage: 1 }] },
       options: {
         responsive: true, maintainAspectRatio: false,
         scales: {
-          x: { type: 'linear', offset: false, title: { display: true, text: 'Backtested Sharpe ratio', color: '#86868b' },
-               ticks: { color: '#86868b', maxTicksLimit: 10 }, grid: { display: false } },
-          y: { title: { display: true, text: 'Count', color: '#86868b' }, ticks: { color: '#86868b' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+          x: { type: 'linear', offset: false, title: { display: true, text: 'Backtested Sharpe ratio', color: '#5e6a63' },
+               ticks: { color: '#5e6a63', maxTicksLimit: 10 }, grid: { display: false } },
+          y: { title: { display: true, text: 'Count', color: '#5e6a63' }, ticks: { color: '#5e6a63' }, grid: { color: 'rgba(22,32,27,0.06)' } },
         },
         plugins: {
           legend: { display: false },
           annotation: { annotations: {
-            best: vline(data.best_sharpe, '#ffd60a', `best ${data.best_sharpe}`),
-            emax: data.expected_max_sharpe != null ? vline(data.expected_max_sharpe, '#86868b', `E[max] ${data.expected_max_sharpe}`) : {},
+            best: vline(data.best_sharpe, '#8f5c00', `best ${data.best_sharpe}`),
+            emax: data.expected_max_sharpe != null ? vline(data.expected_max_sharpe, '#5e6a63', `E[max] ${data.expected_max_sharpe}`) : {},
           } },
         },
       },
@@ -2061,7 +2061,7 @@ function initResearch() {
     // λ histogram
     const labels = data.logit_hist.map(h => h.x)
     const counts = data.logit_hist.map(h => h.count)
-    const bars = data.logit_hist.map(h => h.x < 0 ? 'rgba(255,69,58,0.55)' : 'rgba(48,209,88,0.55)')
+    const bars = data.logit_hist.map(h => h.x < 0 ? 'rgba(194,52,43,0.55)' : 'rgba(14,122,59,0.55)')
     if (cpcvHist) cpcvHist.destroy()
     cpcvHist = new Chart(el('cpcv-hist'), {
       type: 'bar',
@@ -2069,15 +2069,15 @@ function initResearch() {
       options: {
         responsive: true, maintainAspectRatio: false,
         scales: {
-          x: { type: 'linear', offset: false, title: { display: true, text: 'λ = logit(OOS rank)', color: '#86868b' },
-               ticks: { color: '#86868b', maxTicksLimit: 8 }, grid: { display: false } },
-          y: { title: { display: true, text: 'Splits', color: '#86868b' }, ticks: { color: '#86868b' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+          x: { type: 'linear', offset: false, title: { display: true, text: 'λ = logit(OOS rank)', color: '#5e6a63' },
+               ticks: { color: '#5e6a63', maxTicksLimit: 8 }, grid: { display: false } },
+          y: { title: { display: true, text: 'Splits', color: '#5e6a63' }, ticks: { color: '#5e6a63' }, grid: { color: 'rgba(22,32,27,0.06)' } },
         },
         plugins: {
           legend: { display: false },
           annotation: { annotations: { zero: {
-            type: 'line', xMin: 0, xMax: 0, borderColor: '#ffd60a', borderWidth: 2, borderDash: [5, 4],
-            label: { display: true, content: 'overfit ◄ │ ► holds up', color: '#ffd60a', position: 'end', font: { size: 10 }, backgroundColor: 'rgba(44,44,46,0.94)' } } } },
+            type: 'line', xMin: 0, xMax: 0, borderColor: '#8f5c00', borderWidth: 2, borderDash: [5, 4],
+            label: { display: true, content: 'overfit ◄ │ ► holds up', color: '#8f5c00', position: 'end', font: { size: 10 }, backgroundColor: 'rgba(255,255,255,0.97)' } } } },
         },
       },
     })
@@ -2092,17 +2092,17 @@ function initResearch() {
       type: 'scatter',
       data: { datasets: [
         { label: 'y = x (no decay)', type: 'line', data: [{ x: xLo, y: xLo }, { x: xHi, y: xHi }],
-          borderColor: 'rgba(134,134,139,0.6)', borderDash: [6, 5], borderWidth: 1.5, pointRadius: 0, fill: false },
-        { label: 'IS→OOS fit', type: 'line', data: reg, borderColor: '#0a84ff', borderWidth: 2, pointRadius: 0, fill: false },
-        { label: 'Selected champion', data: pts, backgroundColor: 'rgba(48,209,88,0.55)', borderColor: '#30d158', borderWidth: 1, pointRadius: 3 },
+          borderColor: 'rgba(94,106,99,0.6)', borderDash: [6, 5], borderWidth: 1.5, pointRadius: 0, fill: false },
+        { label: 'IS→OOS fit', type: 'line', data: reg, borderColor: '#1f5fbf', borderWidth: 2, pointRadius: 0, fill: false },
+        { label: 'Selected champion', data: pts, backgroundColor: 'rgba(14,122,59,0.55)', borderColor: '#0e7a3b', borderWidth: 1, pointRadius: 3 },
       ] },
       options: {
         responsive: true, maintainAspectRatio: false,
         scales: {
-          x: { title: { display: true, text: 'In-sample Sharpe', color: '#86868b' }, ticks: { color: '#86868b' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-          y: { title: { display: true, text: 'Out-of-sample Sharpe', color: '#86868b' }, ticks: { color: '#86868b' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+          x: { title: { display: true, text: 'In-sample Sharpe', color: '#5e6a63' }, ticks: { color: '#5e6a63' }, grid: { color: 'rgba(22,32,27,0.06)' } },
+          y: { title: { display: true, text: 'Out-of-sample Sharpe', color: '#5e6a63' }, ticks: { color: '#5e6a63' }, grid: { color: 'rgba(22,32,27,0.06)' } },
         },
-        plugins: { legend: { labels: { color: '#86868b', usePointStyle: true, boxWidth: 8, filter: i => i.text !== 'y = x (no decay)' } } },
+        plugins: { legend: { labels: { color: '#5e6a63', usePointStyle: true, boxWidth: 8, filter: i => i.text !== 'y = x (no decay)' } } },
       },
     })
   }
@@ -2142,24 +2142,24 @@ function initResearch() {
     const pts = data.points
     const labels = pts.map(p => p.cost_bps)
     const anns = {}
-    if (beBench != null) anns.beB = { type: 'line', xMin: beBench, xMax: beBench, borderColor: '#ffd60a', borderWidth: 2, borderDash: [5, 4],
-      label: { display: true, content: `edge dies @ ${beBench}bp`, color: '#ffd60a', position: 'start', font: { size: 10 }, backgroundColor: 'rgba(44,44,46,0.94)' } }
+    if (beBench != null) anns.beB = { type: 'line', xMin: beBench, xMax: beBench, borderColor: '#8f5c00', borderWidth: 2, borderDash: [5, 4],
+      label: { display: true, content: `edge dies @ ${beBench}bp`, color: '#8f5c00', position: 'start', font: { size: 10 }, backgroundColor: 'rgba(255,255,255,0.97)' } }
     if (costChart) costChart.destroy()
     costChart = new Chart(el('cost-chart'), {
       type: 'line',
       data: { labels, datasets: [
-        { label: 'Strategy net return', data: pts.map(p => p.net_return), borderColor: '#30d158', backgroundColor: 'rgba(48,209,88,0.10)', borderWidth: 2, fill: true, tension: 0.2, pointRadius: 3 },
-        { label: 'Buy & hold (SPY)', data: pts.map(() => data.benchmark_return), borderColor: '#86868b', borderWidth: 1.5, borderDash: [5, 4], fill: false, pointRadius: 0 },
+        { label: 'Strategy net return', data: pts.map(p => p.net_return), borderColor: '#0e7a3b', backgroundColor: 'rgba(14,122,59,0.10)', borderWidth: 2, fill: true, tension: 0.2, pointRadius: 3 },
+        { label: 'Buy & hold (SPY)', data: pts.map(() => data.benchmark_return), borderColor: '#5e6a63', borderWidth: 1.5, borderDash: [5, 4], fill: false, pointRadius: 0 },
       ] },
       options: {
         responsive: true, maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
         scales: {
-          x: { title: { display: true, text: 'Transaction cost per side (basis points)', color: '#86868b' }, ticks: { color: '#86868b' }, grid: { display: false } },
-          y: { title: { display: true, text: 'Total return (%)', color: '#86868b' }, ticks: { color: '#86868b', callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+          x: { title: { display: true, text: 'Transaction cost per side (basis points)', color: '#5e6a63' }, ticks: { color: '#5e6a63' }, grid: { display: false } },
+          y: { title: { display: true, text: 'Total return (%)', color: '#5e6a63' }, ticks: { color: '#5e6a63', callback: v => v + '%' }, grid: { color: 'rgba(22,32,27,0.06)' } },
         },
         plugins: {
-          legend: { labels: { color: '#86868b', usePointStyle: true, boxWidth: 10 } },
+          legend: { labels: { color: '#5e6a63', usePointStyle: true, boxWidth: 10 } },
           tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmtPct(c.parsed.y)}` } },
           annotation: { annotations: anns },
         },

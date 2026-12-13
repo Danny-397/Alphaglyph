@@ -76,8 +76,8 @@
   // ── drawing ──
   var css = getComputedStyle(document.documentElement)
   function v(name, fb) { return (css.getPropertyValue(name) || '').trim() || fb }
-  var GREEN = v('--accent', '#30d158'), GREY = v('--faint', '#7f8d85'), TEXT = v('--text', '#e6ece8'),
-      GRID = 'rgba(214,236,224,0.07)', BG = v('--surface', '#141c18')
+  var GREEN = v('--accent', '#0e7a3b'), GREY = v('--faint', '#5e6a63'), TEXT = v('--text', '#16201b'),
+      GRID = 'rgba(22,32,27,0.07)', BG = v('--surface', '#ffffff')
 
   function draw(t) {
     var dpr = Math.min(window.devicePixelRatio || 1, 2)
