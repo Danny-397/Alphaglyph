@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "source": "Tradeski data/options-archive (closing chains saved after each US close)",
  "days": [
   "2026-11-06",
@@ -93,7 +93,7 @@
   {
    "label": "calls, under 15 delta",
    "n": 19675,
-   "iv_bias": -0.26,
+   "iv_bias": -0.27,
    "iv_mae": 2.65,
    "price_bias": -6.1,
    "price_mae": 61.0,
@@ -155,7 +155,7 @@
    "iv_mae": 2.21,
    "price_bias": 6.2,
    "price_mae": 28.9,
-   "inside_spread": 5.1
+   "inside_spread": 5.2
   }
  ],
  "by_symbol": [
@@ -323,7 +323,7 @@
    "symbol": "SPY",
    "n": 21860,
    "iv_bias": -0.39,
-   "iv_mae": 1.51,
+   "iv_mae": 1.5,
    "price_bias": -4.7,
    "price_mae": 23.6,
    "inside_spread": 4.3,
@@ -1853,11 +1853,11 @@
   "method": "Median ratio of market to model implied volatility, near-the-money contracts (25-60 delta) 11-60 days out that do not span a report; single stocks only."
  },
  "earnings_moves": {
-  "n": 19,
-  "median_ratio": 1.04,
+  "n": 20,
+  "median_ratio": 1.05,
   "iqr": [
    0.94,
-   1.14
+   1.19
   ],
   "rows": [
    {
@@ -1992,6 +1992,13 @@
     "market": 7.65,
     "model": 7.03,
     "ratio": 1.089
+   },
+   {
+    "symbol": "XOM",
+    "report": "2027-01-29",
+    "market": 4.43,
+    "model": 1.45,
+    "ratio": 3.046
    }
   ]
  },
