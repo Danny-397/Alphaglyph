@@ -38,9 +38,9 @@
  ],
  "overall": {
   "n": 83269,
-  "iv_bias": -0.21,
-  "iv_mae": 3.58,
-  "price_bias": -1.9,
+  "iv_bias": -0.19,
+  "iv_mae": 3.57,
+  "price_bias": -1.7,
   "price_mae": 32.3,
   "inside_spread": 7.3
  },
@@ -57,45 +57,45 @@
   {
    "label": "calls, at the money (40-60 delta)",
    "n": 6592,
-   "iv_bias": 0.7,
-   "iv_mae": 4.03,
-   "price_bias": 3.0,
-   "price_mae": 15.5,
-   "inside_spread": 7.9
+   "iv_bias": 0.74,
+   "iv_mae": 3.98,
+   "price_bias": 3.3,
+   "price_mae": 15.4,
+   "inside_spread": 7.8
   },
   {
    "label": "puts, 15-40 delta",
    "n": 16591,
-   "iv_bias": 0.7,
+   "iv_bias": 0.71,
    "iv_mae": 3.44,
    "price_bias": 4.6,
-   "price_mae": 18.8,
+   "price_mae": 18.9,
    "inside_spread": 9.5
   },
   {
    "label": "calls, 15-40 delta",
    "n": 14954,
-   "iv_bias": -1.54,
+   "iv_bias": -1.51,
    "iv_mae": 4.32,
-   "price_bias": -11.6,
-   "price_mae": 31.2,
-   "inside_spread": 6.3
+   "price_bias": -11.5,
+   "price_mae": 31.1,
+   "inside_spread": 6.1
   },
   {
    "label": "puts, under 15 delta",
    "n": 21535,
-   "iv_bias": -1.07,
+   "iv_bias": -1.06,
    "iv_mae": 3.96,
-   "price_bias": -12.8,
+   "price_bias": -12.6,
    "price_mae": 41.5,
    "inside_spread": 7.0
   },
   {
    "label": "calls, under 15 delta",
    "n": 19675,
-   "iv_bias": -0.27,
-   "iv_mae": 2.65,
-   "price_bias": -6.1,
+   "iv_bias": -0.22,
+   "iv_mae": 2.64,
+   "price_bias": -5.1,
    "price_mae": 61.0,
    "inside_spread": 5.8
   }
@@ -104,29 +104,29 @@
   {
    "label": "2-10 days",
    "n": 34710,
-   "iv_bias": -1.05,
+   "iv_bias": -1.04,
    "iv_mae": 4.16,
-   "price_bias": -10.2,
+   "price_bias": -10.1,
    "price_mae": 36.8,
    "inside_spread": 7.0
   },
   {
    "label": "11-35 days",
    "n": 35835,
-   "iv_bias": 0.34,
-   "iv_mae": 3.13,
-   "price_bias": 3.4,
-   "price_mae": 29.8,
+   "iv_bias": 0.35,
+   "iv_mae": 3.12,
+   "price_bias": 3.5,
+   "price_mae": 29.7,
    "inside_spread": 7.7
   },
   {
    "label": "36-75 days",
    "n": 12724,
-   "iv_bias": 0.41,
+   "iv_bias": 0.54,
    "iv_mae": 3.58,
-   "price_bias": 3.4,
-   "price_mae": 29.8,
-   "inside_spread": 7.1
+   "price_bias": 4.1,
+   "price_mae": 30.0,
+   "inside_spread": 6.9
   }
  ],
  "by_report": [
@@ -142,8 +142,8 @@
   {
    "label": "single stocks, holding through a report",
    "n": 1731,
-   "iv_bias": -12.86,
-   "iv_mae": 12.86,
+   "iv_bias": -12.81,
+   "iv_mae": 12.81,
    "price_bias": -40.6,
    "price_mae": 40.6,
    "inside_spread": 5.8
@@ -151,11 +151,11 @@
   {
    "label": "index ETFs (no reports)",
    "n": 45907,
-   "iv_bias": 0.56,
-   "iv_mae": 2.21,
-   "price_bias": 6.2,
+   "iv_bias": 0.59,
+   "iv_mae": 2.2,
+   "price_bias": 6.4,
    "price_mae": 28.9,
-   "inside_spread": 5.2
+   "inside_spread": 5.1
   }
  ],
  "by_symbol": [
@@ -170,7 +170,7 @@
    "atm": {
     "day": "2026-12-15",
     "expiry": "2027-01-15",
-    "model": 14.3,
+    "model": 14.6,
     "market": 28.5
    },
    "note": null
@@ -218,7 +218,7 @@
    "atm": {
     "day": "2026-12-15",
     "expiry": "2027-01-15",
-    "model": 19.7,
+    "model": 20.0,
     "market": 32.3
    },
    "note": null
@@ -274,15 +274,15 @@
   {
    "symbol": "QQQ",
    "n": 24047,
-   "iv_bias": 2.21,
-   "iv_mae": 3.43,
-   "price_bias": 22.0,
-   "price_mae": 34.1,
-   "inside_spread": 5.9,
+   "iv_bias": 2.24,
+   "iv_mae": 3.42,
+   "price_bias": 22.2,
+   "price_mae": 34.6,
+   "inside_spread": 5.8,
    "atm": {
     "day": "2026-12-15",
     "expiry": "2027-01-15",
-    "model": 31.6,
+    "model": 32.3,
     "market": 32.5
    },
    "note": null
@@ -322,15 +322,15 @@
   {
    "symbol": "SPY",
    "n": 21860,
-   "iv_bias": -0.39,
+   "iv_bias": -0.37,
    "iv_mae": 1.5,
-   "price_bias": -4.7,
-   "price_mae": 23.6,
+   "price_bias": -4.4,
+   "price_mae": 23.4,
    "inside_spread": 4.3,
    "atm": {
     "day": "2026-12-15",
     "expiry": "2027-01-15",
-    "model": 20.9,
+    "model": 21.6,
     "market": 25.3
    },
    "note": null
@@ -465,7 +465,7 @@
    {
     "day": "2026-12-15",
     "expiry": "2027-01-15",
-    "model": 14.3,
+    "model": 14.6,
     "market": 28.5
    }
   ],
@@ -801,7 +801,7 @@
    {
     "day": "2026-12-15",
     "expiry": "2027-01-15",
-    "model": 19.7,
+    "model": 20.0,
     "market": 32.3
    }
   ],
@@ -1247,7 +1247,7 @@
    {
     "day": "2026-12-15",
     "expiry": "2027-01-15",
-    "model": 31.6,
+    "model": 32.3,
     "market": 32.5
    }
   ],
@@ -1577,7 +1577,7 @@
    {
     "day": "2026-12-15",
     "expiry": "2027-01-15",
-    "model": 20.9,
+    "model": 21.6,
     "market": 25.3
    }
   ],
@@ -1853,11 +1853,11 @@
   "method": "Median ratio of market to model implied volatility, near-the-money contracts (25-60 delta) 11-60 days out that do not span a report; single stocks only."
  },
  "earnings_moves": {
-  "n": 20,
-  "median_ratio": 1.05,
+  "n": 19,
+  "median_ratio": 1.04,
   "iqr": [
    0.94,
-   1.19
+   1.14
   ],
   "rows": [
    {
@@ -1992,13 +1992,6 @@
     "market": 7.65,
     "model": 7.03,
     "ratio": 1.089
-   },
-   {
-    "symbol": "XOM",
-    "report": "2027-01-29",
-    "market": 4.43,
-    "model": 1.45,
-    "ratio": 3.046
    }
   ]
  },
