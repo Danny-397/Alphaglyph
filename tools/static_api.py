@@ -97,12 +97,17 @@ def daily(c) -> None:
 def predictions(c, stamp: str) -> None:
     """One file for the six quick picks. A ticker that fails keeps its last copy."""
     path = OUT / 'predict.json'
-    old = json.loads(path.read_text(encoding='utf-8'))['predictions'] if path.exists() else {}
+    try:
+        old = json.loads(path.read_text(encoding='utf-8'))['predictions']
+    except (OSError, ValueError, KeyError, TypeError):
+        old = {}   # no file yet, or an unreadable one: nothing to keep
     out = {}
     for t in QUICK_TICKERS:
         r = c.get('/api/predict?ticker=' + t)
         data = r.get_json(silent=True) or {}
-        if r.status_code == 200 and not data.get('error'):
+        # 200 with available: false is a thin-data night (e.g. Yahoo rate-limiting
+        # the runner): keep yesterday's real prediction rather than "No signal".
+        if r.status_code == 200 and not data.get('error') and data.get('available', True):
             out[t] = dict(data, snapshot_at=stamp)
         else:
             print(f'/api/predict?ticker={t} failed ({r.status_code}); kept the old copy')

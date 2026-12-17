@@ -56,3 +56,35 @@ def test_failed_prediction_keeps_the_old_copy(tmp_path, monkeypatch):
     saved = json.loads((tmp_path / 'predict.json').read_text())['predictions']
     assert saved['NVDA'] == {'old': 1}
     assert saved['AAPL']['snapshot_at'] == '2026-12-02T21:30Z' and set(saved) == set(static_api.QUICK_TICKERS)
+
+
+class _Client:
+    """/api/predict answers: 200 for every ticker, `unavailable` for the ones given."""
+    def __init__(self, thin=()):
+        self.thin = thin
+
+    def get(self, path):
+        t = path.rsplit('=', 1)[1]
+        body = {'ticker': t, 'available': False, 'reason': 'thin data'} if t in self.thin else {'ticker': t}
+        return type('R', (), {'status_code': 200, 'get_json': lambda self, silent=False: body})()
+
+
+def test_unavailable_prediction_keeps_the_old_copy(tmp_path, monkeypatch):
+    # A thin-data night answers 200 with available: false; yesterday's real prediction stays.
+    monkeypatch.setattr(static_api, 'OUT', tmp_path)
+    monkeypatch.setattr(static_api, 'ROOT', tmp_path)
+    (tmp_path / 'predict.json').write_text(json.dumps({'predictions': {'NVDA': {'old': 1}}}))
+    static_api.predictions(_Client(thin=('NVDA',)), '2026-12-02T21:30Z')
+    saved = json.loads((tmp_path / 'predict.json').read_text())['predictions']
+    assert saved['NVDA'] == {'old': 1}
+    assert saved['AAPL']['snapshot_at'] == '2026-12-02T21:30Z'
+
+
+@pytest.mark.parametrize('text', ['{not json', '{"other": {}}', '[]'])
+def test_unreadable_predict_file_does_not_stop_the_run(tmp_path, monkeypatch, text):
+    monkeypatch.setattr(static_api, 'OUT', tmp_path)
+    monkeypatch.setattr(static_api, 'ROOT', tmp_path)
+    (tmp_path / 'predict.json').write_text(text)
+    static_api.predictions(_Client(), '2026-12-02T21:30Z')
+    saved = json.loads((tmp_path / 'predict.json').read_text())['predictions']
+    assert set(saved) == set(static_api.QUICK_TICKERS)

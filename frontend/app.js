@@ -69,13 +69,16 @@ const REGIME_COLORS = {
 let _connFails = 0
 let _offline = false
 // Render suspends free backends when the month's shared free hours run out, and
-// resumes them on the 1st. Only shown while the backend can't be reached.
+// resumes them on the 1st (UTC). Only shown while the backend can't be reached,
+// and only as one possible cause: a restarting deploy, a Render outage or the
+// reader's own connection look the same from here.
 function pausedUntil() {
   const now = new Date()
-  if (now.getDate() === 1) return 'This month’s free hosting hours ran out; it comes back on its own later today.'
-  const first = new Date(now.getFullYear(), now.getMonth() + 1, 1)
-  return 'This month’s free hosting hours have run out; it comes back on its own on ' +
-    first.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '.'
+  const when = now.getUTCDate() === 1 ? 'later today'
+    : 'on ' + new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1))
+      .toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })
+  return 'It may be restarting, so try again in a few minutes. If this month’s free hosting hours ' +
+    'have run out, it comes back on its own ' + when + '.'
 }
 const RETRY_BUDGET_MS = 20000
 
@@ -1716,7 +1719,10 @@ function initPredictor() {
     el('pred-loading').hidden = false
     el('pred-result').hidden = true
     const all = QUICK.includes(sym) && !asked.has(sym) ? await savedApi('predict.json') : null
-    const saved = all && all.predictions && all.predictions[sym]
+    // A copy from the last few days only: an older one (a ticker that kept failing
+    // in the nightly job) may be past its 5-day horizon, so ask the backend instead.
+    const s = all && all.predictions && all.predictions[sym]
+    const saved = s && Date.now() - Date.parse(s.snapshot_at) < 4 * 864e5 ? s : null
     asked.add(sym)
     const data = saved || await api('/api/predict?ticker=' + encodeURIComponent(sym))
     el('pred-loading').hidden = true
