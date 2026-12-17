@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-16T12:41Z",
+ "generated_at": "2026-12-17T01:53Z",
  "regime": {
-  "adx": 32.37,
-  "bb_width": 0.0867,
+  "adx": 33.87,
+  "bb_width": 0.09,
   "description": "Strong downtrend (ADX > 25, momentum is bearish)",
   "label": "Trending Down",
-  "minus_di": 38.77,
-  "plus_di": 11.92,
+  "minus_di": 36.83,
+  "plus_di": 11.21,
   "regime": "TRENDING_DOWN",
   "strategy": "ma_crossover",
-  "vol_30d": 28.08
+  "vol_30d": 28.32
  },
  "scan": {
   "count": 7,
@@ -17,9 +17,9 @@
   "scanned": [
    {
     "buys": 1,
-    "p_up": 0.5508,
-    "price": 327.68,
-    "q50": -0.04,
+    "p_up": 0.5518,
+    "price": 326.57,
+    "q50": -0.12,
     "sells": 1,
     "signals": {
      "ma_crossover": "HOLD",
@@ -31,9 +31,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5673,
-    "price": 422.28,
-    "q50": -0.08,
+    "p_up": 0.5682,
+    "price": 422.29,
+    "q50": -0.14,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -45,9 +45,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5881,
-    "price": 119.22,
-    "q50": -0.61,
+    "p_up": 0.5905,
+    "price": 123.28,
+    "q50": -0.56,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -59,8 +59,8 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5711,
-    "price": 262.57,
+    "p_up": 0.5724,
+    "price": 266.0,
     "q50": -0.09,
     "sells": 3,
     "signals": {
@@ -73,23 +73,23 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5512,
-    "price": 366.18,
-    "q50": -0.46,
-    "sells": 1,
+    "p_up": 0.5527,
+    "price": 363.56,
+    "q50": -0.37,
+    "sells": 2,
     "signals": {
      "ma_crossover": "HOLD",
      "macd": "SELL",
      "ml": "HOLD",
-     "rsi": "HOLD"
+     "rsi": "SELL"
     },
     "ticker": "TSLA"
    },
    {
     "buys": 1,
-    "p_up": 0.5648,
-    "price": 290.41,
-    "q50": 0.2,
+    "p_up": 0.5651,
+    "price": 292.01,
+    "q50": 0.17,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -101,8 +101,8 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5624,
-    "price": 688.57,
+    "p_up": 0.5633,
+    "price": 696.15,
     "q50": -0.01,
     "sells": 3,
     "signals": {
