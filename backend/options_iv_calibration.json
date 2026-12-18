@@ -1,50 +1,50 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "days": [
   "2026-11-06",
-  "2026-12-16"
+  "2026-12-17"
  ],
- "n_days": 19,
+ "n_days": 20,
  "tickers": {
   "AAPL": {
-   "factor": 1.051,
-   "contracts": 712
+   "factor": 1.059,
+   "contracts": 733
   },
   "AMZN": {
-   "factor": 0.993,
-   "contracts": 804
+   "factor": 0.999,
+   "contracts": 836
   },
   "GOOGL": {
-   "factor": 1.297,
-   "contracts": 865
+   "factor": 1.289,
+   "contracts": 901
   },
   "JPM": {
-   "factor": 1.006,
-   "contracts": 574
+   "factor": 1.009,
+   "contracts": 583
   },
   "META": {
-   "factor": 1.248,
-   "contracts": 1968
+   "factor": 1.24,
+   "contracts": 2045
   },
   "MSFT": {
-   "factor": 0.991,
-   "contracts": 1341
+   "factor": 0.996,
+   "contracts": 1384
   },
   "NVDA": {
-   "factor": 0.726,
-   "contracts": 664
+   "factor": 0.721,
+   "contracts": 688
   },
   "RDW": {
-   "factor": 0.763,
-   "contracts": 271
+   "factor": 0.769,
+   "contracts": 281
   },
   "SOFI": {
    "factor": 1.182,
-   "contracts": 506
+   "contracts": 523
   },
   "TSLA": {
-   "factor": 0.889,
-   "contracts": 1488
+   "factor": 0.886,
+   "contracts": 1534
   }
  },
  "validation": {
@@ -54,71 +54,71 @@
   ],
   "test_days": [
    "2026-11-20",
-   "2026-12-16"
+   "2026-12-17"
   ],
-  "before": 6.73,
-  "after": 7.1,
+  "before": 6.71,
+  "after": 7.34,
   "improved": 4,
   "by_symbol": {
    "AAPL": {
     "fit_factor": 1.023,
-    "before": 2.88,
-    "after": 2.57,
-    "contracts": 1718
+    "before": 3.16,
+    "after": 2.86,
+    "contracts": 1886
    },
    "AMZN": {
     "fit_factor": 0.958,
-    "before": 4.5,
-    "after": 4.82,
-    "contracts": 1717
+    "before": 4.39,
+    "after": 4.73,
+    "contracts": 1881
    },
    "GOOGL": {
     "fit_factor": 1.44,
-    "before": 7.61,
-    "after": 8.43,
-    "contracts": 1780
+    "before": 7.18,
+    "after": 8.93,
+    "contracts": 1949
    },
    "JPM": {
     "fit_factor": 0.991,
-    "before": 2.96,
-    "after": 2.98,
-    "contracts": 910
+    "before": 3.41,
+    "after": 3.55,
+    "contracts": 1039
    },
    "META": {
     "fit_factor": 1.363,
-    "before": 6.18,
-    "after": 9.96,
-    "contracts": 4028
+    "before": 6.02,
+    "after": 10.52,
+    "contracts": 4466
    },
    "MSFT": {
     "fit_factor": 0.933,
-    "before": 5.31,
-    "after": 7.05,
-    "contracts": 2705
+    "before": 5.34,
+    "after": 7.1,
+    "contracts": 2984
    },
    "NVDA": {
     "fit_factor": 1.011,
-    "before": 29.71,
-    "after": 30.75,
-    "contracts": 2362
+    "before": 30.41,
+    "after": 31.45,
+    "contracts": 2533
    },
    "RDW": {
     "fit_factor": 0.793,
-    "before": 29.57,
-    "after": 9.74,
-    "contracts": 140
+    "before": 27.72,
+    "after": 10.51,
+    "contracts": 157
    },
    "SOFI": {
     "fit_factor": 1.136,
-    "before": 11.2,
-    "after": 7.18,
-    "contracts": 490
+    "before": 11.16,
+    "after": 7.02,
+    "contracts": 537
    },
    "TSLA": {
     "fit_factor": 0.912,
-    "before": 8.78,
-    "after": 5.87,
-    "contracts": 3022
+    "before": 9.09,
+    "after": 6.04,
+    "contracts": 3314
    }
   }
  },

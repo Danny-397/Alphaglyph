@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "source": "Tradeski data/options-archive (closing chains saved after each US close)",
  "days": [
   "2026-11-06",
@@ -20,7 +20,8 @@
   "2026-12-02",
   "2026-12-03",
   "2026-12-04",
-  "2026-12-16"
+  "2026-12-16",
+  "2026-12-17"
  ],
  "symbols": [
   "AAPL",
@@ -37,317 +38,317 @@
   "TSLA"
  ],
  "overall": {
-  "n": 85003,
-  "iv_bias": -0.2,
-  "iv_mae": 3.62,
-  "price_bias": -1.8,
-  "price_mae": 32.2,
-  "inside_spread": 7.4
+  "n": 88834,
+  "iv_bias": -0.11,
+  "iv_mae": 3.71,
+  "price_bias": -1.0,
+  "price_mae": 33.0,
+  "inside_spread": 7.3
  },
  "by_moneyness": [
   {
    "label": "puts, at the money (40-60 delta)",
-   "n": 4055,
-   "iv_bias": 0.83,
-   "iv_mae": 3.68,
-   "price_bias": 3.7,
-   "price_mae": 13.2,
-   "inside_spread": 10.2
+   "n": 4241,
+   "iv_bias": 0.89,
+   "iv_mae": 3.73,
+   "price_bias": 4.0,
+   "price_mae": 13.5,
+   "inside_spread": 10.1
   },
   {
    "label": "calls, at the money (40-60 delta)",
-   "n": 6724,
-   "iv_bias": 0.9,
-   "iv_mae": 4.14,
-   "price_bias": 4.2,
-   "price_mae": 15.6,
+   "n": 7029,
+   "iv_bias": 0.97,
+   "iv_mae": 4.28,
+   "price_bias": 4.4,
+   "price_mae": 15.9,
    "inside_spread": 7.8
   },
   {
    "label": "puts, 15-40 delta",
-   "n": 17104,
-   "iv_bias": 0.63,
-   "iv_mae": 3.49,
-   "price_bias": 4.1,
-   "price_mae": 18.9,
+   "n": 17948,
+   "iv_bias": 0.76,
+   "iv_mae": 3.57,
+   "price_bias": 4.8,
+   "price_mae": 19.5,
    "inside_spread": 9.6
   },
   {
    "label": "calls, 15-40 delta",
-   "n": 15292,
-   "iv_bias": -1.38,
-   "iv_mae": 4.35,
-   "price_bias": -10.7,
-   "price_mae": 31.0,
-   "inside_spread": 6.3
+   "n": 15968,
+   "iv_bias": -1.32,
+   "iv_mae": 4.52,
+   "price_bias": -10.1,
+   "price_mae": 32.0,
+   "inside_spread": 6.1
   },
   {
    "label": "puts, under 15 delta",
-   "n": 21863,
-   "iv_bias": -1.05,
-   "iv_mae": 3.99,
-   "price_bias": -12.5,
-   "price_mae": 41.9,
-   "inside_spread": 7.1
+   "n": 22804,
+   "iv_bias": -0.91,
+   "iv_mae": 4.03,
+   "price_bias": -10.9,
+   "price_mae": 42.3,
+   "inside_spread": 7.2
   },
   {
    "label": "calls, under 15 delta",
-   "n": 19965,
-   "iv_bias": -0.29,
-   "iv_mae": 2.68,
-   "price_bias": -6.5,
-   "price_mae": 61.3,
-   "inside_spread": 5.8
+   "n": 20844,
+   "iv_bias": -0.19,
+   "iv_mae": 2.75,
+   "price_bias": -4.7,
+   "price_mae": 63.2,
+   "inside_spread": 5.6
   }
  ],
  "by_dte": [
   {
    "label": "2-10 days",
-   "n": 35387,
-   "iv_bias": -1.04,
-   "iv_mae": 4.14,
-   "price_bias": -10.1,
-   "price_mae": 36.5,
-   "inside_spread": 7.1
+   "n": 36598,
+   "iv_bias": -0.94,
+   "iv_mae": 4.21,
+   "price_bias": -9.0,
+   "price_mae": 37.0,
+   "inside_spread": 7.2
   },
   {
    "label": "11-35 days",
-   "n": 36358,
-   "iv_bias": 0.33,
-   "iv_mae": 3.16,
-   "price_bias": 3.4,
-   "price_mae": 29.7,
-   "inside_spread": 7.8
+   "n": 37690,
+   "iv_bias": 0.38,
+   "iv_mae": 3.23,
+   "price_bias": 3.8,
+   "price_mae": 30.4,
+   "inside_spread": 7.6
   },
   {
    "label": "36-75 days",
-   "n": 13258,
-   "iv_bias": 0.5,
-   "iv_mae": 3.74,
-   "price_bias": 4.0,
-   "price_mae": 30.2,
-   "inside_spread": 7.0
+   "n": 14546,
+   "iv_bias": 0.73,
+   "iv_mae": 3.88,
+   "price_bias": 5.8,
+   "price_mae": 31.4,
+   "inside_spread": 6.9
   }
  ],
  "by_report": [
   {
    "label": "single stocks, expiring before the next report",
-   "n": 37155,
-   "iv_bias": -2.83,
-   "iv_mae": 6.33,
-   "price_bias": -16.4,
-   "price_mae": 36.3,
+   "n": 38617,
+   "iv_bias": -2.76,
+   "iv_mae": 6.35,
+   "price_bias": -15.9,
+   "price_mae": 36.7,
    "inside_spread": 10.1
   },
   {
    "label": "single stocks, holding through a report",
-   "n": 2016,
-   "iv_bias": -11.17,
-   "iv_mae": 11.45,
-   "price_bias": -37.5,
-   "price_mae": 38.0,
+   "n": 2428,
+   "iv_bias": -9.45,
+   "iv_mae": 10.07,
+   "price_bias": -34.9,
+   "price_mae": 37.6,
    "inside_spread": 6.0
   },
   {
    "label": "index ETFs (no reports)",
-   "n": 45832,
-   "iv_bias": 0.62,
-   "iv_mae": 2.17,
-   "price_bias": 6.8,
-   "price_mae": 28.4,
+   "n": 47789,
+   "iv_bias": 0.72,
+   "iv_mae": 2.23,
+   "price_bias": 8.0,
+   "price_mae": 29.4,
    "inside_spread": 5.2
   }
  ],
  "by_symbol": [
   {
    "symbol": "AAPL",
-   "n": 3652,
-   "iv_bias": -2.19,
-   "iv_mae": 2.49,
-   "price_bias": -20.9,
-   "price_mae": 24.6,
-   "inside_spread": 19.6,
+   "n": 3820,
+   "iv_bias": -2.33,
+   "iv_mae": 2.61,
+   "price_bias": -22.9,
+   "price_mae": 26.6,
+   "inside_spread": 18.7,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 15.4,
-    "market": 26.1
+    "model": 15.3,
+    "market": 24.2
    },
    "note": null
   },
   {
    "symbol": "AMZN",
-   "n": 3606,
-   "iv_bias": -1.09,
-   "iv_mae": 4.33,
-   "price_bias": -5.1,
-   "price_mae": 27.4,
-   "inside_spread": 13.1,
+   "n": 3770,
+   "iv_bias": -1.1,
+   "iv_mae": 4.26,
+   "price_bias": -5.3,
+   "price_mae": 26.8,
+   "inside_spread": 14.0,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 28.7,
-    "market": 36.6
+    "model": 30.1,
+    "market": 33.0
    },
    "note": null
   },
   {
    "symbol": "GOOGL",
-   "n": 3588,
-   "iv_bias": -9.4,
-   "iv_mae": 9.49,
-   "price_bias": -48.5,
-   "price_mae": 52.2,
-   "inside_spread": 4.0,
+   "n": 3757,
+   "iv_bias": -9.06,
+   "iv_mae": 9.13,
+   "price_bias": -47.0,
+   "price_mae": 50.9,
+   "inside_spread": 4.4,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 34.4,
-    "market": 39.2
+    "model": 37.0,
+    "market": 34.9
    },
    "note": null
   },
   {
    "symbol": "JPM",
-   "n": 1943,
-   "iv_bias": -1.02,
-   "iv_mae": 2.5,
-   "price_bias": -7.3,
-   "price_mae": 21.2,
-   "inside_spread": 24.4,
+   "n": 2072,
+   "iv_bias": -1.43,
+   "iv_mae": 2.73,
+   "price_bias": -9.8,
+   "price_mae": 23.1,
+   "inside_spread": 22.9,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 20.1,
-    "market": 31.5
+    "model": 21.5,
+    "market": 29.6
    },
    "note": null
   },
   {
    "symbol": "META",
-   "n": 8406,
-   "iv_bias": -8.86,
-   "iv_mae": 8.91,
-   "price_bias": -40.6,
-   "price_mae": 42.3,
-   "inside_spread": 5.2,
+   "n": 8844,
+   "iv_bias": -8.42,
+   "iv_mae": 8.53,
+   "price_bias": -39.3,
+   "price_mae": 42.0,
+   "inside_spread": 5.3,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 38.8,
-    "market": 43.0
+    "model": 39.7,
+    "market": 38.9
    },
    "note": null
   },
   {
    "symbol": "MSFT",
-   "n": 5689,
-   "iv_bias": -1.87,
-   "iv_mae": 3.97,
-   "price_bias": -12.7,
-   "price_mae": 28.2,
-   "inside_spread": 15.1,
+   "n": 5968,
+   "iv_bias": -2.04,
+   "iv_mae": 4.02,
+   "price_bias": -13.9,
+   "price_mae": 28.1,
+   "inside_spread": 15.0,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 24.8,
-    "market": 37.6
+    "model": 28.3,
+    "market": 34.7
    },
    "note": null
   },
   {
    "symbol": "NVDA",
-   "n": 4353,
-   "iv_bias": 0.09,
-   "iv_mae": 23.46,
-   "price_bias": 0.3,
-   "price_mae": 61.5,
-   "inside_spread": 2.4,
+   "n": 4524,
+   "iv_bias": 2.03,
+   "iv_mae": 23.96,
+   "price_bias": 6.1,
+   "price_mae": 63.4,
+   "inside_spread": 2.3,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 97.7,
-    "market": 61.5
+    "model": 106.8,
+    "market": 56.6
    },
    "note": null
   },
   {
    "symbol": "QQQ",
-   "n": 24053,
-   "iv_bias": 2.35,
-   "iv_mae": 3.42,
-   "price_bias": 22.5,
-   "price_mae": 34.0,
-   "inside_spread": 5.9,
+   "n": 25058,
+   "iv_bias": 2.59,
+   "iv_mae": 3.58,
+   "price_bias": 24.7,
+   "price_mae": 36.1,
+   "inside_spread": 5.7,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 31.9,
-    "market": 26.8
+    "model": 33.9,
+    "market": 21.1
    },
    "note": null
   },
   {
    "symbol": "RDW",
-   "n": 373,
-   "iv_bias": 26.04,
-   "iv_mae": 26.04,
-   "price_bias": 44.6,
-   "price_mae": 45.0,
-   "inside_spread": 15.0,
+   "n": 390,
+   "iv_bias": 25.11,
+   "iv_mae": 25.11,
+   "price_bias": 43.2,
+   "price_mae": 43.8,
+   "inside_spread": 16.2,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 70.5,
-    "market": 86.9
+    "model": 75.4,
+    "market": 77.4
    },
-   "note": "no earnings dates: priced without an earnings premium"
+   "note": null
   },
   {
    "symbol": "SOFI",
-   "n": 1208,
-   "iv_bias": -8.68,
-   "iv_mae": 9.53,
-   "price_bias": -24.2,
-   "price_mae": 26.9,
-   "inside_spread": 11.8,
+   "n": 1255,
+   "iv_bias": -8.7,
+   "iv_mae": 9.56,
+   "price_bias": -24.4,
+   "price_mae": 26.8,
+   "inside_spread": 11.5,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 35.7,
-    "market": 54.9
+    "model": 42.6,
+    "market": 52.4
    },
    "note": null
   },
   {
    "symbol": "SPY",
-   "n": 21779,
-   "iv_bias": -0.34,
-   "iv_mae": 1.45,
-   "price_bias": -4.0,
-   "price_mae": 22.9,
-   "inside_spread": 4.5,
+   "n": 22731,
+   "iv_bias": -0.26,
+   "iv_mae": 1.47,
+   "price_bias": -3.2,
+   "price_mae": 23.3,
+   "inside_spread": 4.6,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 20.5,
-    "market": 20.1
+    "model": 20.2,
+    "market": 15.1
    },
    "note": null
   },
   {
    "symbol": "TSLA",
-   "n": 6353,
-   "iv_bias": 4.71,
-   "iv_mae": 6.82,
-   "price_bias": 18.9,
-   "price_mae": 31.7,
-   "inside_spread": 7.4,
+   "n": 6645,
+   "iv_bias": 4.91,
+   "iv_mae": 6.98,
+   "price_bias": 20.1,
+   "price_mae": 32.5,
+   "inside_spread": 7.2,
    "atm": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "expiry": "2027-01-15",
-    "model": 55.5,
-    "market": 48.5
+    "model": 55.6,
+    "market": 43.1
    },
    "note": null
   }
@@ -467,6 +468,12 @@
     "expiry": "2027-01-15",
     "model": 15.4,
     "market": 26.1
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 15.3,
+    "market": 24.2
    }
   ],
   "AMZN": [
@@ -583,6 +590,12 @@
     "expiry": "2027-01-15",
     "model": 28.7,
     "market": 36.6
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 30.1,
+    "market": 33.0
    }
   ],
   "GOOGL": [
@@ -699,6 +712,12 @@
     "expiry": "2027-01-15",
     "model": 34.4,
     "market": 39.2
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 37.0,
+    "market": 34.9
    }
   ],
   "JPM": [
@@ -815,6 +834,12 @@
     "expiry": "2027-01-15",
     "model": 20.1,
     "market": 31.5
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 21.5,
+    "market": 29.6
    }
   ],
   "META": [
@@ -931,6 +956,12 @@
     "expiry": "2027-01-15",
     "model": 38.8,
     "market": 43.0
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 39.7,
+    "market": 38.9
    }
   ],
   "MSFT": [
@@ -1047,6 +1078,12 @@
     "expiry": "2027-01-15",
     "model": 24.8,
     "market": 37.6
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 28.3,
+    "market": 34.7
    }
   ],
   "NVDA": [
@@ -1163,6 +1200,12 @@
     "expiry": "2027-01-15",
     "model": 97.7,
     "market": 61.5
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 106.8,
+    "market": 56.6
    }
   ],
   "QQQ": [
@@ -1279,6 +1322,12 @@
     "expiry": "2027-01-15",
     "model": 31.9,
     "market": 26.8
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 33.9,
+    "market": 21.1
    }
   ],
   "RDW": [
@@ -1389,6 +1438,12 @@
     "expiry": "2027-01-15",
     "model": 70.5,
     "market": 86.9
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 75.4,
+    "market": 77.4
    }
   ],
   "SOFI": [
@@ -1505,6 +1560,12 @@
     "expiry": "2027-01-15",
     "model": 35.7,
     "market": 54.9
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 42.6,
+    "market": 52.4
    }
   ],
   "SPY": [
@@ -1621,6 +1682,12 @@
     "expiry": "2027-01-15",
     "model": 20.5,
     "market": 20.1
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 20.2,
+    "market": 15.1
    }
   ],
   "TSLA": [
@@ -1737,6 +1804,12 @@
     "expiry": "2027-01-15",
     "model": 55.5,
     "market": 48.5
+   },
+   {
+    "day": "2026-12-17",
+    "expiry": "2027-01-15",
+    "model": 55.6,
+    "market": 43.1
    }
   ]
  },
@@ -1770,49 +1843,49 @@
  "calibration": {
   "days": [
    "2026-11-06",
-   "2026-12-16"
+   "2026-12-17"
   ],
-  "n_days": 19,
+  "n_days": 20,
   "tickers": {
    "AAPL": {
-    "factor": 1.051,
-    "contracts": 712
+    "factor": 1.059,
+    "contracts": 733
    },
    "AMZN": {
-    "factor": 0.993,
-    "contracts": 804
+    "factor": 0.999,
+    "contracts": 836
    },
    "GOOGL": {
-    "factor": 1.297,
-    "contracts": 865
+    "factor": 1.289,
+    "contracts": 901
    },
    "JPM": {
-    "factor": 1.006,
-    "contracts": 574
+    "factor": 1.009,
+    "contracts": 583
    },
    "META": {
-    "factor": 1.248,
-    "contracts": 1968
+    "factor": 1.24,
+    "contracts": 2045
    },
    "MSFT": {
-    "factor": 0.991,
-    "contracts": 1341
+    "factor": 0.996,
+    "contracts": 1384
    },
    "NVDA": {
-    "factor": 0.726,
-    "contracts": 664
+    "factor": 0.721,
+    "contracts": 688
    },
    "RDW": {
-    "factor": 0.763,
-    "contracts": 271
+    "factor": 0.769,
+    "contracts": 281
    },
    "SOFI": {
     "factor": 1.182,
-    "contracts": 506
+    "contracts": 523
    },
    "TSLA": {
-    "factor": 0.889,
-    "contracts": 1488
+    "factor": 0.886,
+    "contracts": 1534
    }
   },
   "validation": {
@@ -1822,223 +1895,398 @@
    ],
    "test_days": [
     "2026-11-20",
-    "2026-12-16"
+    "2026-12-17"
    ],
-   "before": 6.73,
-   "after": 7.1,
+   "before": 6.71,
+   "after": 7.34,
    "improved": 4,
    "by_symbol": {
     "AAPL": {
      "fit_factor": 1.023,
-     "before": 2.88,
-     "after": 2.57,
-     "contracts": 1718
+     "before": 3.16,
+     "after": 2.86,
+     "contracts": 1886
     },
     "AMZN": {
      "fit_factor": 0.958,
-     "before": 4.5,
-     "after": 4.82,
-     "contracts": 1717
+     "before": 4.39,
+     "after": 4.73,
+     "contracts": 1881
     },
     "GOOGL": {
      "fit_factor": 1.44,
-     "before": 7.61,
-     "after": 8.43,
-     "contracts": 1780
+     "before": 7.18,
+     "after": 8.93,
+     "contracts": 1949
     },
     "JPM": {
      "fit_factor": 0.991,
-     "before": 2.96,
-     "after": 2.98,
-     "contracts": 910
+     "before": 3.41,
+     "after": 3.55,
+     "contracts": 1039
     },
     "META": {
      "fit_factor": 1.363,
-     "before": 6.18,
-     "after": 9.96,
-     "contracts": 4028
+     "before": 6.02,
+     "after": 10.52,
+     "contracts": 4466
     },
     "MSFT": {
      "fit_factor": 0.933,
-     "before": 5.31,
-     "after": 7.05,
-     "contracts": 2705
+     "before": 5.34,
+     "after": 7.1,
+     "contracts": 2984
     },
     "NVDA": {
      "fit_factor": 1.011,
-     "before": 29.71,
-     "after": 30.75,
-     "contracts": 2362
+     "before": 30.41,
+     "after": 31.45,
+     "contracts": 2533
     },
     "RDW": {
      "fit_factor": 0.793,
-     "before": 29.57,
-     "after": 9.74,
-     "contracts": 140
+     "before": 27.72,
+     "after": 10.51,
+     "contracts": 157
     },
     "SOFI": {
      "fit_factor": 1.136,
-     "before": 11.2,
-     "after": 7.18,
-     "contracts": 490
+     "before": 11.16,
+     "after": 7.02,
+     "contracts": 537
     },
     "TSLA": {
      "fit_factor": 0.912,
-     "before": 8.78,
-     "after": 5.87,
-     "contracts": 3022
+     "before": 9.09,
+     "after": 6.04,
+     "contracts": 3314
     }
    }
   },
   "method": "Median ratio of market to model implied volatility, near-the-money contracts (25-60 delta) 11-60 days out that do not span a report; single stocks only."
  },
  "earnings_moves": {
-  "n": 20,
-  "median_ratio": 0.98,
+  "n": 45,
+  "median_ratio": 1.06,
   "iqr": [
-   0.79,
-   1.14
+   0.91,
+   1.28
   ],
   "rows": [
    {
     "symbol": "AAPL",
     "report": "2027-01-28",
-    "market": 3.12,
+    "market": 4.0,
     "model": 3.43,
-    "ratio": 0.91
+    "ratio": 1.167
    },
    {
     "symbol": "ABBV",
     "report": "2027-02-03",
-    "market": 2.14,
+    "market": 4.72,
     "model": 3.25,
-    "ratio": 0.66
+    "ratio": 1.454
    },
    {
     "symbol": "AMD",
     "report": "2027-02-02",
-    "market": 5.77,
+    "market": 4.69,
     "model": 10.01,
-    "ratio": 0.576
+    "ratio": 0.468
    },
    {
     "symbol": "AMZN",
     "report": "2027-02-04",
-    "market": 8.43,
+    "market": 8.05,
     "model": 7.19,
-    "ratio": 1.172
+    "ratio": 1.119
    },
    {
     "symbol": "ARM",
     "report": "2027-02-03",
-    "market": 11.61,
+    "market": 9.52,
     "model": 9.38,
-    "ratio": 1.239
+    "ratio": 1.015
    },
    {
     "symbol": "BA",
     "report": "2027-01-26",
-    "market": 6.95,
+    "market": 6.39,
     "model": 5.67,
-    "ratio": 1.226
+    "ratio": 1.126
    },
    {
     "symbol": "BAC",
     "report": "2027-01-15",
-    "market": 4.86,
+    "market": 4.74,
     "model": 3.11,
-    "ratio": 1.565
+    "ratio": 1.526
    },
    {
     "symbol": "C",
     "report": "2027-01-14",
-    "market": 4.94,
+    "market": 3.8,
     "model": 4.35,
-    "ratio": 1.135
+    "ratio": 0.874
    },
    {
     "symbol": "CAT",
     "report": "2027-02-02",
-    "market": 6.6,
+    "market": 6.17,
     "model": 6.78,
-    "ratio": 0.973
+    "ratio": 0.91
    },
    {
     "symbol": "COIN",
     "report": "2027-02-11",
-    "market": 7.59,
+    "market": 10.24,
     "model": 10.82,
-    "ratio": 0.701
+    "ratio": 0.946
    },
    {
     "symbol": "CVX",
     "report": "2027-01-29",
-    "market": 2.03,
+    "market": 2.22,
     "model": 2.57,
-    "ratio": 0.791
+    "ratio": 0.862
+   },
+   {
+    "symbol": "DKNG",
+    "report": "2027-02-11",
+    "market": 10.93,
+    "model": 12.0,
+    "ratio": 0.911
    },
    {
     "symbol": "GE",
     "report": "2027-01-21",
-    "market": 5.07,
+    "market": 5.24,
     "model": 5.06,
-    "ratio": 1.002
+    "ratio": 1.035
    },
    {
     "symbol": "GM",
     "report": "2027-01-27",
-    "market": 6.38,
+    "market": 8.54,
     "model": 7.87,
-    "ratio": 0.81
+    "ratio": 1.084
    },
    {
     "symbol": "GOOGL",
     "report": "2027-02-03",
-    "market": 7.73,
+    "market": 8.83,
     "model": 7.03,
-    "ratio": 1.1
+    "ratio": 1.257
    },
    {
     "symbol": "GS",
     "report": "2027-01-19",
-    "market": 3.3,
+    "market": 3.92,
     "model": 4.2,
-    "ratio": 0.785
+    "ratio": 0.934
+   },
+   {
+    "symbol": "HOOD",
+    "report": "2027-02-10",
+    "market": 12.09,
+    "model": 9.05,
+    "ratio": 1.337
+   },
+   {
+    "symbol": "INTC",
+    "report": "2027-01-28",
+    "market": 9.89,
+    "model": 16.33,
+    "ratio": 0.605
+   },
+   {
+    "symbol": "JNJ",
+    "report": "2027-01-26",
+    "market": 3.78,
+    "model": 3.23,
+    "ratio": 1.173
    },
    {
     "symbol": "JPM",
     "report": "2027-01-14",
-    "market": 4.17,
+    "market": 4.02,
     "model": 2.48,
-    "ratio": 1.678
+    "ratio": 1.62
+   },
+   {
+    "symbol": "KO",
+    "report": "2027-02-09",
+    "market": 4.44,
+    "model": 3.19,
+    "ratio": 1.393
+   },
+   {
+    "symbol": "LLY",
+    "report": "2027-02-03",
+    "market": 5.61,
+    "model": 9.07,
+    "ratio": 0.619
+   },
+   {
+    "symbol": "MA",
+    "report": "2027-01-28",
+    "market": 4.37,
+    "model": 2.97,
+    "ratio": 1.473
+   },
+   {
+    "symbol": "MCD",
+    "report": "2027-02-11",
+    "market": 3.74,
+    "model": 3.31,
+    "ratio": 1.13
    },
    {
     "symbol": "META",
     "report": "2027-01-27",
-    "market": 7.25,
+    "market": 7.26,
     "model": 8.49,
-    "ratio": 0.854
+    "ratio": 0.855
+   },
+   {
+    "symbol": "MRNA",
+    "report": "2027-02-12",
+    "market": 12.62,
+    "model": 4.77,
+    "ratio": 2.644
+   },
+   {
+    "symbol": "MS",
+    "report": "2027-01-14",
+    "market": 4.5,
+    "model": 3.53,
+    "ratio": 1.276
    },
    {
     "symbol": "MSFT",
     "report": "2027-01-27",
-    "market": 7.68,
+    "market": 7.52,
     "model": 7.53,
-    "ratio": 1.021
+    "ratio": 0.999
+   },
+   {
+    "symbol": "NFLX",
+    "report": "2027-01-19",
+    "market": 10.75,
+    "model": 7.28,
+    "ratio": 1.476
+   },
+   {
+    "symbol": "PEP",
+    "report": "2027-02-02",
+    "market": 4.45,
+    "model": 4.58,
+    "ratio": 0.971
+   },
+   {
+    "symbol": "PLTR",
+    "report": "2027-02-01",
+    "market": 13.06,
+    "model": 13.77,
+    "ratio": 0.948
+   },
+   {
+    "symbol": "QCOM",
+    "report": "2027-02-03",
+    "market": 8.9,
+    "model": 8.39,
+    "ratio": 1.061
+   },
+   {
+    "symbol": "SBUX",
+    "report": "2027-01-27",
+    "market": 5.47,
+    "model": 4.59,
+    "ratio": 1.193
+   },
+   {
+    "symbol": "SCHW",
+    "report": "2027-01-21",
+    "market": 5.53,
+    "model": 3.31,
+    "ratio": 1.674
+   },
+   {
+    "symbol": "SHOP",
+    "report": "2027-02-10",
+    "market": 13.71,
+    "model": 11.84,
+    "ratio": 1.158
+   },
+   {
+    "symbol": "SMCI",
+    "report": "2027-02-02",
+    "market": 14.72,
+    "model": 14.46,
+    "ratio": 1.018
    },
    {
     "symbol": "SOFI",
     "report": "2027-01-29",
-    "market": 5.5,
+    "market": 1.15,
     "model": 7.75,
-    "ratio": 0.71
+    "ratio": 0.148
+   },
+   {
+    "symbol": "T",
+    "report": "2027-01-27",
+    "market": 4.6,
+    "model": 3.87,
+    "ratio": 1.189
    },
    {
     "symbol": "TSLA",
     "report": "2027-01-27",
-    "market": 6.96,
+    "market": 7.32,
     "model": 7.03,
-    "ratio": 0.99
+    "ratio": 1.042
+   },
+   {
+    "symbol": "UBER",
+    "report": "2027-02-03",
+    "market": 7.93,
+    "model": 5.51,
+    "ratio": 1.44
+   },
+   {
+    "symbol": "UNH",
+    "report": "2027-01-12",
+    "market": 4.36,
+    "model": 12.57,
+    "ratio": 0.347
+   },
+   {
+    "symbol": "V",
+    "report": "2027-01-26",
+    "market": 2.69,
+    "model": 3.1,
+    "ratio": 0.867
+   },
+   {
+    "symbol": "VZ",
+    "report": "2027-01-28",
+    "market": 4.32,
+    "model": 4.93,
+    "ratio": 0.876
+   },
+   {
+    "symbol": "WFC",
+    "report": "2027-01-14",
+    "market": 4.62,
+    "model": 4.95,
+    "ratio": 0.932
+   },
+   {
+    "symbol": "XOM",
+    "report": "2027-01-29",
+    "market": 2.62,
+    "model": 1.45,
+    "ratio": 1.802
    }
   ]
  },
