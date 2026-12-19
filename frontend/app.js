@@ -183,6 +183,7 @@ async function api(path, opts = {}) {
   for (let attempt = 0; ; attempt++) {
     try {
       const r = await fetch(API_BASE + path, {
+        signal: AbortSignal.timeout(180000),   // a hung request ends in an error, not at 98% forever
         ...opts,
         headers: {
           'Content-Type': 'application/json',

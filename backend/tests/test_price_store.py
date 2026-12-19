@@ -112,3 +112,37 @@ def test_fresh_store_is_reused_and_stale_store_is_refreshed(monkeypatch):
     feat._STORE['SPY'] = (time.time() - feat._STORE_FRESH_SECS - 1, lo, df)
     feat.fetch_ohlcv('SPY', period='1y')
     assert len(calls) == 2
+
+
+def test_yahoo_downloads_never_overlap(monkeypatch):
+    """yf.download keeps results in module-level state: overlapping calls swap tickers."""
+    from concurrent.futures import ThreadPoolExecutor
+    shared = {}
+
+    def download(ticker, **_):
+        shared.clear()
+        time.sleep(0.01)
+        shared[ticker] = float(ticker[1:])
+        time.sleep(0.01)
+        close = next(iter(shared.values()))
+        return pd.DataFrame({'Close': [close]}, index=pd.to_datetime(['2026-01-02']))
+    monkeypatch.setattr(feat.yf, 'download', download)
+
+    tickers = [f'T{n}' for n in range(8)]
+    with ThreadPoolExecutor(4) as pool:
+        got = list(pool.map(lambda t: feat._try_yfinance(t, '5d', '1d', None, None)[0]['Close'].iloc[0], tickers))
+    assert got == [float(t[1:]) for t in tickers]
+
+
+def test_a_stalled_database_connection_gives_up(monkeypatch):
+    """Without a timeout a stalled connect blocks a request thread forever."""
+    import types
+
+    import database
+    seen = {}
+    monkeypatch.setattr(database, '_USE_PG', True)
+    monkeypatch.setattr(database, 'DATABASE_URL', 'postgresql://x/y')
+    monkeypatch.setattr(database, 'psycopg2', types.SimpleNamespace(connect=lambda url, **k: seen.update(k)),
+                        raising=False)
+    database._DB()
+    assert 0 < seen['connect_timeout'] <= 30

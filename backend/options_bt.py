@@ -757,7 +757,9 @@ def dividend_data(ticker: str, lo: str, hi: str) -> tuple:
         return t
     try:
         import yfinance as yf
-        df = yf.download(ticker, start=lo, end=hi, progress=False, auto_adjust=False)
+        from features import YF_LOCK
+        with YF_LOCK:
+            df = yf.download(ticker, start=lo, end=hi, progress=False, auto_adjust=False)
         if df is None or df.empty:
             return None, None, None
         c = df['Close']

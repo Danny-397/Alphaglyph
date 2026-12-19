@@ -28,6 +28,7 @@ FEATURE_COLS
 import io
 import os
 import logging
+import threading
 import time
 from datetime import datetime, timedelta
 
@@ -45,6 +46,10 @@ except Exception:        # pragma: no cover
     _yf_shared = None
 
 logger = logging.getLogger(__name__)
+
+# yf.download collects its results in module-level state, so two requests
+# downloading at once get each other's tickers back. One download at a time.
+YF_LOCK = threading.Lock()
 
 # In-process OHLCV cache: key -> (fetched_at, DataFrame).
 # Yahoo Finance rate-limits aggressively (especially from datacenter IPs like
@@ -152,12 +157,14 @@ def _try_yfinance(ticker, period, interval, start, end):
 
     for attempt in range(_MAX_ATTEMPTS):
         try:
-            if start and end:
-                df = yf.download(ticker, start=start, end=end,
-                                 progress=False, auto_adjust=True)
-            else:
-                df = yf.download(ticker, period=period, interval=interval,
-                                 progress=False, auto_adjust=True)
+            with YF_LOCK:
+                if start and end:
+                    df = yf.download(ticker, start=start, end=end,
+                                     progress=False, auto_adjust=True)
+                else:
+                    df = yf.download(ticker, period=period, interval=interval,
+                                     progress=False, auto_adjust=True)
+                yahoo_error = _yahoo_error(ticker)
         except Exception as exc:
             if _is_rate_limit(exc):
                 if attempt < _MAX_ATTEMPTS - 1:
@@ -172,7 +179,7 @@ def _try_yfinance(ticker, period, interval, start, end):
                 df.columns = df.columns.get_level_values(0)
             return df, 'ok'
 
-        if _is_rate_limit(_yahoo_error(ticker)):
+        if _is_rate_limit(yahoo_error):
             if attempt < _MAX_ATTEMPTS - 1:
                 time.sleep(1.5 * (2 ** attempt))
                 continue
