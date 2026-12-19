@@ -2039,11 +2039,11 @@
   "method": "Median ratio of market to model implied volatility, near-the-money contracts (25-60 delta) 11-60 days out that do not span a report; single stocks only."
  },
  "earnings_moves": {
-  "n": 20,
-  "median_ratio": 1.09,
+  "n": 36,
+  "median_ratio": 1.12,
   "iqr": [
-   0.93,
-   1.16
+   0.95,
+   1.3
   ],
   "rows": [
    {
@@ -2152,11 +2152,60 @@
     "ratio": 0.875
    },
    {
+    "symbol": "HOOD",
+    "report": "2027-02-10",
+    "market": 9.72,
+    "model": 9.05,
+    "ratio": 1.074
+   },
+   {
+    "symbol": "INTC",
+    "report": "2027-01-28",
+    "market": 10.01,
+    "model": 16.33,
+    "ratio": 0.613
+   },
+   {
+    "symbol": "JNJ",
+    "report": "2027-01-26",
+    "market": 3.98,
+    "model": 3.23,
+    "ratio": 1.234
+   },
+   {
     "symbol": "JPM",
     "report": "2027-01-14",
     "market": 4.48,
     "model": 2.48,
     "ratio": 1.803
+   },
+   {
+    "symbol": "KO",
+    "report": "2027-02-09",
+    "market": 4.33,
+    "model": 3.19,
+    "ratio": 1.36
+   },
+   {
+    "symbol": "LLY",
+    "report": "2027-02-03",
+    "market": 5.8,
+    "model": 9.07,
+    "ratio": 0.64
+   },
+   {
+    "symbol": "MA",
+    "report": "2027-01-28",
+    "market": 3.64,
+    "model": 2.97,
+    "ratio": 1.227
+   },
+   {
+    "symbol": "MCD",
+    "report": "2027-02-11",
+    "market": 4.41,
+    "model": 3.31,
+    "ratio": 1.334
    },
    {
     "symbol": "META",
@@ -2166,11 +2215,74 @@
     "ratio": 0.887
    },
    {
+    "symbol": "MRNA",
+    "report": "2027-02-12",
+    "market": 12.12,
+    "model": 4.77,
+    "ratio": 2.539
+   },
+   {
+    "symbol": "MS",
+    "report": "2027-01-14",
+    "market": 4.68,
+    "model": 3.53,
+    "ratio": 1.328
+   },
+   {
     "symbol": "MSFT",
     "report": "2027-01-27",
     "market": 7.57,
     "model": 7.53,
     "ratio": 1.006
+   },
+   {
+    "symbol": "NFLX",
+    "report": "2027-01-19",
+    "market": 10.99,
+    "model": 7.28,
+    "ratio": 1.51
+   },
+   {
+    "symbol": "PLTR",
+    "report": "2027-02-01",
+    "market": 13.07,
+    "model": 13.77,
+    "ratio": 0.949
+   },
+   {
+    "symbol": "QCOM",
+    "report": "2027-02-03",
+    "market": 8.53,
+    "model": 8.39,
+    "ratio": 1.016
+   },
+   {
+    "symbol": "SBUX",
+    "report": "2027-01-27",
+    "market": 6.75,
+    "model": 4.59,
+    "ratio": 1.47
+   },
+   {
+    "symbol": "SCHW",
+    "report": "2027-01-21",
+    "market": 4.87,
+    "model": 3.31,
+    "ratio": 1.473
+   },
+   {
+    "symbol": "SHOP",
+    "report": "2027-02-10",
+    "market": 12.34,
+    "model": 11.84,
+    "ratio": 1.042
+   },
+   {
+    "symbol": "SMCI",
+    "report": "2027-02-02",
+    "market": 10.29,
+    "model": 14.46,
+    "ratio": 0.711
    },
    {
     "symbol": "SOFI",
