@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T00:50Z",
+ "generated_at": "2026-12-19T06:41Z",
  "regime": {
   "adx": 31.3,
   "bb_width": 0.0899,
@@ -103,7 +103,7 @@
     "buys": 0,
     "p_up": 0.5636,
     "price": 727.39,
-    "q50": -0.04,
+    "q50": -0.05,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
