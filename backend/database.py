@@ -54,7 +54,10 @@ class _DB:
     def __init__(self):
         if _USE_PG:
             kwargs = {} if 'sslmode' in DATABASE_URL else {'sslmode': 'require'}
-            self.conn = psycopg2.connect(DATABASE_URL, **kwargs)
+            # Without these, a connection that stalls (or is dropped silently while
+            # the database sleeps) blocks the request thread forever.
+            self.conn = psycopg2.connect(DATABASE_URL, connect_timeout=10, keepalives_idle=30,
+                                         keepalives_interval=10, keepalives_count=3, **kwargs)
         else:
             self.conn = sqlite3.connect(_resolve_db_path())
             self.conn.row_factory = sqlite3.Row
