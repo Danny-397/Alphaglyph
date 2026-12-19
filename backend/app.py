@@ -202,15 +202,19 @@ def _start_cache_warmup():
     spent by whichever visitor clicked first. Both cache their result for 12h,
     so computing them once at boot -- one after the other, to keep peak memory
     low -- and again before the cache lapses means visitors get the cached
-    answer. Production only (same RENDER_EXTERNAL_URL gate as the keepalive);
-    set WARM_CACHES=0 to disable.
+    answer. Production only (same RENDER_EXTERNAL_URL gate as the keepalive).
+
+    Off by default since 2026-12-18: the pages now open on copies saved nightly
+    (tools/static_api.py), and on the free instance's fraction of a CPU this
+    work left a visitor's backtest unanswered for minutes after every wake-up.
+    Set WARM_CACHES=1 to turn it back on (sensible only on a paid instance).
     """
     import threading
     import time
 
     if not (os.getenv('RENDER_EXTERNAL_URL') or os.getenv('RENDER_EXTERNAL_HOSTNAME')):
         return
-    if os.getenv('WARM_CACHES', '1').strip().lower() in ('0', 'false', 'no'):
+    if os.getenv('WARM_CACHES', '').strip().lower() not in ('1', 'true', 'yes'):
         return
 
     def loop():

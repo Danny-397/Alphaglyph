@@ -104,3 +104,16 @@ def test_window_costs_well_under_the_free_allowance():
 def test_defaults_to_now_when_called_with_no_argument():
     """The ping loop calls this with no argument."""
     assert isinstance(_within_keepalive_window(), bool)
+
+
+@pytest.mark.parametrize("value,starts", [(None, False), ("0", False), ("1", True)])
+def test_boot_warmup_only_runs_when_asked_for(monkeypatch, value, starts):
+    """On the free instance it left visitors' backtests unanswered for minutes after each wake-up."""
+    import app
+    monkeypatch.setenv('RENDER_EXTERNAL_URL', 'https://example.com')
+    monkeypatch.delenv('WARM_CACHES', raising=False)
+    if value is not None:
+        monkeypatch.setenv('WARM_CACHES', value)
+    with patch('threading.Thread') as thread:
+        app._start_cache_warmup()
+    assert thread.called is starts
