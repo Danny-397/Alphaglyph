@@ -1,39 +1,39 @@
 {
- "generated_at": "2026-12-18T06:55Z",
+ "generated_at": "2026-12-19T00:50Z",
  "regime": {
-  "adx": 33.03,
-  "bb_width": 0.0887,
+  "adx": 31.3,
+  "bb_width": 0.0899,
   "description": "Strong downtrend (ADX > 25, momentum is bearish)",
   "label": "Trending Down",
-  "minus_di": 32.38,
-  "plus_di": 20.64,
+  "minus_di": 30.04,
+  "plus_di": 25.19,
   "regime": "TRENDING_DOWN",
   "strategy": "ma_crossover",
-  "vol_30d": 29.66
+  "vol_30d": 27.19
  },
  "scan": {
   "count": 7,
   "ml_loaded": true,
   "scanned": [
    {
-    "buys": 1,
-    "p_up": 0.5535,
-    "price": 328.73,
-    "q50": -0.2,
-    "sells": 1,
+    "buys": 0,
+    "p_up": 0.5536,
+    "price": 337.76,
+    "q50": -0.29,
+    "sells": 2,
     "signals": {
      "ma_crossover": "HOLD",
      "macd": "SELL",
      "ml": "HOLD",
-     "rsi": "BUY"
+     "rsi": "SELL"
     },
     "ticker": "AAPL"
    },
    {
     "buys": 0,
-    "p_up": 0.5694,
-    "price": 439.2,
-    "q50": -0.23,
+    "p_up": 0.5702,
+    "price": 452.15,
+    "q50": -0.29,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -45,9 +45,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5918,
-    "price": 137.77,
-    "q50": -0.54,
+    "p_up": 0.5921,
+    "price": 141.22,
+    "q50": -0.59,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -60,8 +60,8 @@
    {
     "buys": 0,
     "p_up": 0.5723,
-    "price": 279.92,
-    "q50": -0.09,
+    "price": 282.49,
+    "q50": -0.15,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -73,23 +73,23 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5535,
-    "price": 376.03,
-    "q50": -0.38,
-    "sells": 2,
+    "p_up": 0.5543,
+    "price": 393.33,
+    "q50": -0.45,
+    "sells": 1,
     "signals": {
      "ma_crossover": "HOLD",
      "macd": "SELL",
      "ml": "HOLD",
-     "rsi": "SELL"
+     "rsi": "HOLD"
     },
     "ticker": "TSLA"
    },
    {
     "buys": 1,
-    "p_up": 0.5659,
-    "price": 300.9,
-    "q50": 0.15,
+    "p_up": 0.5662,
+    "price": 304.23,
+    "q50": 0.12,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -101,9 +101,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5634,
-    "price": 719.14,
-    "q50": -0.03,
+    "p_up": 0.5636,
+    "price": 727.39,
+    "q50": -0.04,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
