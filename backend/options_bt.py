@@ -25,7 +25,7 @@ not traded quotes. Every price comes from Black-Scholes on that day's close:
 - a volatility skew: out-of-the-money puts priced richer and calls cheaper, by
   standardized moneyness, fitted on 2007-2015 against Cboe's PPUT and BXMD
   indices and checked on 2016 on with four more (optional);
-- the risk-free rate from the 3-month Treasury bill (FRED DGS3MO);
+- the risk-free rate from the 3-month Treasury bill (Cboe's IRX index, or FRED DGS3MO);
 - dividends: options are priced on unadjusted prices with the trailing 12-month
   dividend yield (Black-Scholes-Merton), stock legs are paid each dividend in
   cash on its ex-date, and a short call is assigned early the day before an
@@ -652,16 +652,29 @@ def cboe_closes(index: str) -> pd.Series | None:
 
 
 def cboe_frame(text: str) -> pd.Series | None:
-    """Parse a Cboe DATE,OPEN,HIGH,LOW,CLOSE history file into closes by day."""
+    """Parse a Cboe DATE,OPEN,HIGH,LOW,CLOSE (or DATE,<index>) history file into closes by day."""
     df = pd.read_csv(io.StringIO(text))
     cols = {c.strip().upper(): c for c in df.columns}
-    if 'DATE' not in cols or 'CLOSE' not in cols:
+    if 'DATE' not in cols or ('CLOSE' not in cols and len(cols) != 2):
         return None
-    s = pd.Series(pd.to_numeric(df[cols['CLOSE']], errors='coerce').values,
+    s = pd.Series(pd.to_numeric(df[cols.get('CLOSE', df.columns[-1])], errors='coerce').values,
                   index=pd.to_datetime(df[cols['DATE']], format='%m/%d/%Y', errors='coerce'))
     s = s[s.index.notna()].dropna()
     s = s[s > 0]
     return s.sort_index() if len(s) else None
+
+
+def vix_and_rate(lo: str, hi: str) -> tuple[pd.Series | None, pd.Series | None]:
+    """The VIX and the 3-month T-bill yield (%) for [lo, hi], from Cboe; FRED only if Cboe is down.
+
+    FRED refuses scripted requests for days at a time, and a backtest without the VIX is badly off.
+    """
+    vix, irx = cboe_closes('VIX'), cboe_closes('IRX')
+    vix = vix[lo:hi] if vix is not None else _fred('VIXCLS', lo, hi)
+    if irx is None:
+        return vix, _fred('DGS3MO', lo, hi)
+    d = irx[lo:hi] / 1000.0             # IRX is ten times the 13-week bill's discount rate in percent
+    return vix, 100.0 * 365 * d / (360 - 91 * d)          # bond-equivalent yield, as DGS3MO quotes it
 
 
 def vix_curve(lo: str, hi: str) -> pd.DataFrame | None:
@@ -976,8 +989,7 @@ def load_market(ticker: str, start: str, end: str) -> dict:
         if sdf is not None and not sdf.empty:
             spy = sdf['Close'].astype(float).dropna()
             spy.index = pd.to_datetime(spy.index).tz_localize(None).normalize()
-    vix = _fred('VIXCLS', lo, end)
-    rate = _fred('DGS3MO', lo, end)
+    vix, rate = vix_and_rate(lo, end)
     curve = vix_curve(lo, end)
     raw, divs, splits = dividend_data(ticker, lo, end)
     return {'close': close, 'spy': spy, 'vix': vix, 'rate': rate, 'curve': curve,
