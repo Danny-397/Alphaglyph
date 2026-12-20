@@ -1652,7 +1652,8 @@ function initPredictor() {
       </div>
       <p class="text-muted" style="font-size:11px;margin-top:10px;line-height:1.6;">
         The shaded band is the interquartile range (q25–q75); the line is the median. A wide band means the model is
-        uncertain — the honest signal is the <em>range</em>, not a single number.
+        uncertain — the honest signal is the <em>range</em>, not a single number. This range comes from the price model
+        alone, while the chance above also counts earnings and news when available, so the two can point different ways.
       </p>
     </div>`
   }
@@ -1693,7 +1694,7 @@ function initPredictor() {
         <div class="prob-track"><span class="prob-mid"></span>
           <span class="prob-fill ${fillSide}" style="left:${fillLeft}%;width:${fillW}%;"></span></div>
         <div class="pred-conf">Confidence: <strong>${p.confidence_label}</strong>
-          <span class="text-muted"> · ${p.agreement > 0.6 ? 'signals broadly agree' : p.agreement < 0.35 ? 'signals disagree — read cautiously' : 'signals are mixed'}</span></div>
+          <span class="text-muted"> · ${p.agreement > 0.6 ? 'signals broadly agree' : p.agreement < 0.35 ? 'signals disagree — read cautiously' : 'signals are mixed'}. Confidence is how strong the evidence is, not how likely the move is.</span></div>
         <p class="pred-verdict-text">${p.verdict_text}</p>
       </div>
 
