@@ -127,3 +127,25 @@ def test_implied_move_recovers_the_report_variance():
     chains = {'2026-11-25': chain(7, False), '2026-12-04': chain(16, True)}
     assert qc.implied_move(chains, today, react, S, r, 0.0) == pytest.approx(move, abs=0.004)
     assert qc.implied_move({'2026-12-04': chain(16, True)}, today, react, S, r, 0.0) is None   # nothing before
+
+
+def test_a_jump_in_the_error_publishes_nothing(monkeypatch, tmp_path):
+    """On 2026-12-19 a missing VIX moved the error from -0.16 to +7.92 and it was published."""
+    out, cal = tmp_path / 'check.json', tmp_path / 'cal.json'
+    out.write_text('{"overall": {"iv_bias": -0.16}}')
+    monkeypatch.setattr(qc, 'OUT', out)
+    monkeypatch.setattr(qc, 'CALIBRATION_OUT', cal)
+    monkeypatch.setattr(qc, 'build', lambda src: {'overall': {'iv_bias': 7.92}, 'calibration': {'tickers': {}}})
+    monkeypatch.setattr(sys, 'argv', ['check'])
+    assert qc.main() == 1
+    assert '-0.16' in out.read_text() and not cal.exists()
+    assert not qc.bias_jumped({'overall': {'iv_bias': -0.16}}, {'overall': {'iv_bias': -0.07}})
+    assert not qc.bias_jumped({}, {'overall': {'iv_bias': 7.92}})       # no record yet
+
+
+def test_no_vix_stops_the_check(monkeypatch):
+    monkeypatch.setattr(qc, 'read', lambda src, name: {'days': ['2026-12-18']} if name == 'index.json'
+                        else {'symbols': {'SPY': {}}})
+    monkeypatch.setattr(ob, 'load_market', lambda *a: {'vix': None})
+    with pytest.raises(SystemExit, match='VIX'):
+        qc.build('x')

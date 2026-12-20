@@ -54,6 +54,7 @@ CALIBRATION_OUT = ROOT / 'backend' / 'options_iv_calibration.json'
 OPTIONS_DATA = 'https://raw.githubusercontent.com/Danny-397/Tradeski/options-data/options/'
 CAL_MIN_CONTRACTS = 20
 CAL_CLIP = (0.7, 2.0)
+MAX_BIAS_JUMP = 3.0      # IV points; day to day the overall error moves by well under one
 
 
 def read(source: str, name: str) -> dict:
@@ -279,6 +280,8 @@ def build(source: str) -> dict:
         if 'error' in m:
             skipped.append(f'{sym}: {m["error"]}')
             continue
+        if m['vix'] is None or m['vix'].empty:
+            raise SystemExit('The VIX is unavailable, so the model would be mispriced; files left unchanged.')
         ctx = ob.pricing_context(m, sym)
         if m.get('earnings') is None:
             notes[sym] = 'no earnings dates: priced without an earnings premium'
@@ -334,6 +337,12 @@ def build(source: str) -> dict:
     }
 
 
+def bias_jumped(old: dict, new: dict) -> bool:
+    """Whether the overall IV error moved too far since the published record to be real."""
+    before = (old.get('overall') or {}).get('iv_bias')
+    return before is not None and abs(new['overall']['iv_bias'] - before) > MAX_BIAS_JUMP
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     ap.add_argument('--source', default=ARCHIVE, help='archive folder or URL (default: Tradeski on GitHub)')
@@ -344,6 +353,14 @@ def main() -> int:
     out = build(src)
     if not out['overall']:
         print('No usable quotes; file left unchanged.')
+        return 1
+    try:
+        old = json.loads(OUT.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        old = {}
+    if bias_jumped(old, out):
+        print(f"IV error went from {old['overall']['iv_bias']:+.2f} to {out['overall']['iv_bias']:+.2f} pts: a data "
+              f'source is probably down. Files left unchanged; if the change is real, delete {OUT.name} and rerun.')
         return 1
     cal = out.get('calibration')
     try:
@@ -356,10 +373,6 @@ def main() -> int:
         v = cal['validation']
         print(f"calibration: {len(cal['tickers'])} stocks; held-out typical miss {v['before']} -> {v['after']} pts, "
               f"{v['improved']} of {len(v['by_symbol'])} improved")
-    try:
-        old = json.loads(OUT.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        old = {}
     if {**old, 'generated': None} == {**out, 'generated': None}:
         print('No new quotes; file left unchanged.')
         return 0
