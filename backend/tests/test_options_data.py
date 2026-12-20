@@ -28,6 +28,22 @@ def test_cboe_history_files_parse():
     assert ob.cboe_frame('a,b\n1,2\n') is None
 
 
+def test_vix_and_rate_come_from_cboe_when_fred_refuses(monkeypatch):
+    irx = ob.cboe_frame('DATE,IRX\n12/17/2026,42.800000\n12/18/2026,42.900000\n')
+    vix = pd.Series([20.38, 17.39], index=irx.index)
+    monkeypatch.setattr(ob, 'cboe_closes', lambda name: {'VIX': vix, 'IRX': irx}[name])
+    monkeypatch.setattr(ob, '_fred', lambda *a: pytest.fail('asked FRED'))
+    v, r = ob.vix_and_rate('2026-12-18', '2026-12-20')
+    assert list(v) == [17.39]
+    assert r.iloc[0] == pytest.approx(4.42, abs=0.04)       # the Treasury's 3-month yield that day
+
+
+def test_vix_and_rate_fall_back_to_fred(monkeypatch):
+    monkeypatch.setattr(ob, 'cboe_closes', lambda name: None)
+    monkeypatch.setattr(ob, '_fred', lambda series, lo, hi: series)
+    assert ob.vix_and_rate('2026-12-18', '2026-12-20') == ('VIXCLS', 'DGS3MO')
+
+
 def test_vix_curve_comes_from_cboe_without_the_slow_fallback(monkeypatch):
     idx = pd.bdate_range('2024-01-02', periods=5)
     levels = {'VIX': 15.0, 'VIX9D': 14.0, 'VIX3M': 16.5, 'VIX6M': 18.0}

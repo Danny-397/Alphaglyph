@@ -156,7 +156,7 @@ def test_load_market_drops_todays_row_without_a_close(monkeypatch):
     idx = pd.bdate_range('2024-01-01', periods=50)
     df = pd.DataFrame({'Close': np.r_[np.linspace(100, 110, 49), np.nan]}, index=idx)
     monkeypatch.setattr(ob.feat, 'fetch_ohlcv', lambda *a, **k: df)
-    monkeypatch.setattr(ob, '_fred', lambda *a, **k: None)
+    monkeypatch.setattr(ob, 'vix_and_rate', lambda *a, **k: (None, None))
     monkeypatch.setattr(ob, 'vix_curve', lambda *a, **k: None)
     monkeypatch.setattr(ob, 'dividend_data', lambda *a, **k: (None, None, None))
     monkeypatch.setattr(ob, 'earnings_events', lambda t: [])
