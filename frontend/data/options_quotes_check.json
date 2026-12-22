@@ -304,7 +304,7 @@
     "model": 80.5,
     "market": 76.9
    },
-   "note": null
+   "note": "no earnings dates: priced without an earnings premium"
   },
   {
    "symbol": "SOFI",
@@ -2112,11 +2112,11 @@
   "method": "Median ratio of market to model implied volatility, near-the-money contracts (25-60 delta) 11-60 days out that do not span a report; single stocks only."
  },
  "earnings_moves": {
-  "n": 51,
-  "median_ratio": 1.08,
+  "n": 31,
+  "median_ratio": 1.13,
   "iqr": [
-   0.95,
-   1.25
+   0.98,
+   1.23
   ],
   "rows": [
    {
@@ -2316,102 +2316,11 @@
     "ratio": 2.405
    },
    {
-    "symbol": "MS",
-    "report": "2027-01-14",
-    "market": 5.11,
-    "model": 3.53,
-    "ratio": 1.451
-   },
-   {
     "symbol": "MSFT",
     "report": "2027-01-27",
     "market": 7.43,
     "model": 7.53,
     "ratio": 0.988
-   },
-   {
-    "symbol": "MSTR",
-    "report": "2027-02-04",
-    "market": 4.19,
-    "model": 9.78,
-    "ratio": 0.428
-   },
-   {
-    "symbol": "NFLX",
-    "report": "2027-01-19",
-    "market": 10.39,
-    "model": 7.28,
-    "ratio": 1.427
-   },
-   {
-    "symbol": "PEP",
-    "report": "2027-02-02",
-    "market": 4.36,
-    "model": 4.58,
-    "ratio": 0.952
-   },
-   {
-    "symbol": "PFE",
-    "report": "2027-02-02",
-    "market": 0.86,
-    "model": 2.7,
-    "ratio": 0.318
-   },
-   {
-    "symbol": "PLTR",
-    "report": "2027-02-01",
-    "market": 12.02,
-    "model": 13.77,
-    "ratio": 0.873
-   },
-   {
-    "symbol": "PYPL",
-    "report": "2027-02-02",
-    "market": 2.52,
-    "model": 10.61,
-    "ratio": 0.237
-   },
-   {
-    "symbol": "QCOM",
-    "report": "2027-02-03",
-    "market": 9.46,
-    "model": 8.39,
-    "ratio": 1.128
-   },
-   {
-    "symbol": "RIVN",
-    "report": "2027-02-11",
-    "market": 5.23,
-    "model": 12.7,
-    "ratio": 0.412
-   },
-   {
-    "symbol": "SBUX",
-    "report": "2027-01-27",
-    "market": 4.73,
-    "model": 4.59,
-    "ratio": 1.03
-   },
-   {
-    "symbol": "SCHW",
-    "report": "2027-01-21",
-    "market": 4.75,
-    "model": 3.31,
-    "ratio": 1.437
-   },
-   {
-    "symbol": "SHOP",
-    "report": "2027-02-10",
-    "market": 13.02,
-    "model": 11.84,
-    "ratio": 1.1
-   },
-   {
-    "symbol": "SMCI",
-    "report": "2027-02-02",
-    "market": 17.79,
-    "model": 14.46,
-    "ratio": 1.23
    },
    {
     "symbol": "SOFI",
@@ -2421,60 +2330,11 @@
     "ratio": 1.131
    },
    {
-    "symbol": "T",
-    "report": "2027-01-27",
-    "market": 4.06,
-    "model": 3.87,
-    "ratio": 1.049
-   },
-   {
     "symbol": "TSLA",
     "report": "2027-01-27",
     "market": 7.63,
     "model": 7.03,
     "ratio": 1.085
-   },
-   {
-    "symbol": "UBER",
-    "report": "2027-02-03",
-    "market": 8.59,
-    "model": 5.51,
-    "ratio": 1.558
-   },
-   {
-    "symbol": "UNH",
-    "report": "2027-01-12",
-    "market": 4.37,
-    "model": 12.57,
-    "ratio": 0.348
-   },
-   {
-    "symbol": "V",
-    "report": "2027-01-26",
-    "market": 3.72,
-    "model": 3.1,
-    "ratio": 1.2
-   },
-   {
-    "symbol": "VZ",
-    "report": "2027-01-28",
-    "market": 2.76,
-    "model": 4.93,
-    "ratio": 0.559
-   },
-   {
-    "symbol": "WFC",
-    "report": "2027-01-14",
-    "market": 5.27,
-    "model": 4.95,
-    "ratio": 1.064
-   },
-   {
-    "symbol": "XOM",
-    "report": "2027-01-29",
-    "market": 2.07,
-    "model": 1.45,
-    "ratio": 1.424
    }
   ]
  },
