@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-19T06:41Z",
+ "generated_at": "2026-12-22T02:49Z",
  "regime": {
-  "adx": 31.3,
-  "bb_width": 0.0899,
+  "adx": 29.31,
+  "bb_width": 0.0834,
   "description": "Strong downtrend (ADX > 25, momentum is bearish)",
   "label": "Trending Down",
-  "minus_di": 30.04,
-  "plus_di": 25.19,
+  "minus_di": 29.05,
+  "plus_di": 27.09,
   "regime": "TRENDING_DOWN",
   "strategy": "ma_crossover",
-  "vol_30d": 27.19
+  "vol_30d": 27.23
  },
  "scan": {
   "count": 7,
@@ -17,8 +17,8 @@
   "scanned": [
    {
     "buys": 0,
-    "p_up": 0.5536,
-    "price": 337.76,
+    "p_up": 0.5538,
+    "price": 342.01,
     "q50": -0.29,
     "sells": 2,
     "signals": {
@@ -31,9 +31,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5702,
-    "price": 452.15,
-    "q50": -0.29,
+    "p_up": 0.5691,
+    "price": 458.76,
+    "q50": -0.31,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -45,9 +45,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5921,
-    "price": 141.22,
-    "q50": -0.59,
+    "p_up": 0.5917,
+    "price": 141.44,
+    "q50": -0.69,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -59,9 +59,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5723,
-    "price": 282.49,
-    "q50": -0.15,
+    "p_up": 0.5713,
+    "price": 290.16,
+    "q50": -0.21,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -73,9 +73,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5543,
-    "price": 393.33,
-    "q50": -0.45,
+    "p_up": 0.5536,
+    "price": 391.54,
+    "q50": -0.44,
     "sells": 1,
     "signals": {
      "ma_crossover": "HOLD",
@@ -87,8 +87,8 @@
    },
    {
     "buys": 1,
-    "p_up": 0.5662,
-    "price": 304.23,
+    "p_up": 0.5654,
+    "price": 305.93,
     "q50": 0.12,
     "sells": 3,
     "signals": {
@@ -101,9 +101,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5636,
-    "price": 727.39,
-    "q50": -0.05,
+    "p_up": 0.5635,
+    "price": 731.48,
+    "q50": -0.06,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
