@@ -305,7 +305,7 @@
     "model": 79.2,
     "market": 77.0
    },
-   "note": null
+   "note": "no earnings dates: priced without an earnings premium"
   },
   {
    "symbol": "SOFI",
@@ -2185,11 +2185,11 @@
   "method": "Median ratio of market to model implied volatility, near-the-money contracts (25-60 delta) 11-60 days out that do not span a report; single stocks only."
  },
  "earnings_moves": {
-  "n": 50,
+  "n": 20,
   "median_ratio": 1.15,
   "iqr": [
-   0.98,
-   1.3
+   1.01,
+   1.28
   ],
   "rows": [
    {
@@ -2291,53 +2291,11 @@
     "ratio": 1.445
    },
    {
-    "symbol": "GE",
-    "report": "2027-01-21",
-    "market": 5.86,
-    "model": 5.06,
-    "ratio": 1.158
-   },
-   {
-    "symbol": "GM",
-    "report": "2027-01-27",
-    "market": 7.9,
-    "model": 7.87,
-    "ratio": 1.004
-   },
-   {
     "symbol": "GOOGL",
     "report": "2027-02-03",
     "market": 8.29,
     "model": 7.03,
     "ratio": 1.179
-   },
-   {
-    "symbol": "GS",
-    "report": "2027-01-19",
-    "market": 3.63,
-    "model": 4.2,
-    "ratio": 0.865
-   },
-   {
-    "symbol": "HOOD",
-    "report": "2027-02-10",
-    "market": 9.64,
-    "model": 9.05,
-    "ratio": 1.066
-   },
-   {
-    "symbol": "INTC",
-    "report": "2027-01-28",
-    "market": 10.35,
-    "model": 16.33,
-    "ratio": 0.634
-   },
-   {
-    "symbol": "JNJ",
-    "report": "2027-01-26",
-    "market": 3.76,
-    "model": 3.23,
-    "ratio": 1.166
    },
    {
     "symbol": "JPM",
@@ -2347,53 +2305,11 @@
     "ratio": 1.765
    },
    {
-    "symbol": "KO",
-    "report": "2027-02-09",
-    "market": 4.11,
-    "model": 3.19,
-    "ratio": 1.291
-   },
-   {
-    "symbol": "LLY",
-    "report": "2027-02-03",
-    "market": 5.52,
-    "model": 9.07,
-    "ratio": 0.609
-   },
-   {
-    "symbol": "MA",
-    "report": "2027-01-28",
-    "market": 3.34,
-    "model": 2.97,
-    "ratio": 1.126
-   },
-   {
-    "symbol": "MCD",
-    "report": "2027-02-11",
-    "market": 3.96,
-    "model": 3.31,
-    "ratio": 1.198
-   },
-   {
     "symbol": "META",
     "report": "2027-01-27",
     "market": 7.83,
     "model": 8.49,
     "ratio": 0.922
-   },
-   {
-    "symbol": "MRNA",
-    "report": "2027-02-12",
-    "market": 11.19,
-    "model": 4.77,
-    "ratio": 2.343
-   },
-   {
-    "symbol": "MS",
-    "report": "2027-01-14",
-    "market": 4.94,
-    "model": 3.53,
-    "ratio": 1.401
    },
    {
     "symbol": "MSFT",
@@ -2403,83 +2319,6 @@
     "ratio": 1.015
    },
    {
-    "symbol": "NFLX",
-    "report": "2027-01-19",
-    "market": 10.42,
-    "model": 7.28,
-    "ratio": 1.431
-   },
-   {
-    "symbol": "PEP",
-    "report": "2027-02-02",
-    "market": 4.86,
-    "model": 4.58,
-    "ratio": 1.062
-   },
-   {
-    "symbol": "PFE",
-    "report": "2027-02-02",
-    "market": 3.52,
-    "model": 2.7,
-    "ratio": 1.303
-   },
-   {
-    "symbol": "PLTR",
-    "report": "2027-02-01",
-    "market": 12.49,
-    "model": 13.77,
-    "ratio": 0.907
-   },
-   {
-    "symbol": "PYPL",
-    "report": "2027-02-02",
-    "market": 8.32,
-    "model": 10.61,
-    "ratio": 0.784
-   },
-   {
-    "symbol": "QCOM",
-    "report": "2027-02-03",
-    "market": 10.11,
-    "model": 8.39,
-    "ratio": 1.206
-   },
-   {
-    "symbol": "RIVN",
-    "report": "2027-02-11",
-    "market": 6.14,
-    "model": 12.7,
-    "ratio": 0.483
-   },
-   {
-    "symbol": "SBUX",
-    "report": "2027-01-27",
-    "market": 6.48,
-    "model": 4.59,
-    "ratio": 1.412
-   },
-   {
-    "symbol": "SCHW",
-    "report": "2027-01-21",
-    "market": 5.34,
-    "model": 3.31,
-    "ratio": 1.614
-   },
-   {
-    "symbol": "SHOP",
-    "report": "2027-02-10",
-    "market": 14.43,
-    "model": 11.84,
-    "ratio": 1.218
-   },
-   {
-    "symbol": "SMCI",
-    "report": "2027-02-02",
-    "market": 14.13,
-    "model": 14.46,
-    "ratio": 0.977
-   },
-   {
     "symbol": "SOFI",
     "report": "2027-01-29",
     "market": 10.21,
@@ -2487,60 +2326,11 @@
     "ratio": 1.317
    },
    {
-    "symbol": "T",
-    "report": "2027-01-27",
-    "market": 4.31,
-    "model": 3.87,
-    "ratio": 1.115
-   },
-   {
     "symbol": "TSLA",
     "report": "2027-01-27",
     "market": 7.61,
     "model": 7.03,
     "ratio": 1.082
-   },
-   {
-    "symbol": "UBER",
-    "report": "2027-02-03",
-    "market": 9.48,
-    "model": 5.51,
-    "ratio": 1.72
-   },
-   {
-    "symbol": "UNH",
-    "report": "2027-01-12",
-    "market": 6.45,
-    "model": 12.57,
-    "ratio": 0.513
-   },
-   {
-    "symbol": "V",
-    "report": "2027-01-26",
-    "market": 4.01,
-    "model": 3.1,
-    "ratio": 1.294
-   },
-   {
-    "symbol": "VZ",
-    "report": "2027-01-28",
-    "market": 3.71,
-    "model": 4.93,
-    "ratio": 0.754
-   },
-   {
-    "symbol": "WFC",
-    "report": "2027-01-14",
-    "market": 5.46,
-    "model": 4.95,
-    "ratio": 1.102
-   },
-   {
-    "symbol": "XOM",
-    "report": "2027-01-29",
-    "market": 2.93,
-    "model": 1.45,
-    "ratio": 2.015
    }
   ]
  },
