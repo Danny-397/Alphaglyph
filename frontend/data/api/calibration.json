@@ -1,48 +1,48 @@
 {
  "available": true,
- "base_rate": 0.5575,
+ "base_rate": 0.5579,
  "bin_mode": "quantile",
  "bins": [
   {
    "bin_hi": 0.5404,
    "bin_lo": 0.5187,
-   "count": 1030,
-   "frac_up": 0.5534,
+   "count": 1031,
+   "frac_up": 0.5538,
    "mean_pred": 0.5352
   },
   {
    "bin_hi": 0.5451,
    "bin_lo": 0.5404,
-   "count": 1029,
-   "frac_up": 0.5296,
+   "count": 1031,
+   "frac_up": 0.5306,
    "mean_pred": 0.5428
   },
   {
    "bin_hi": 0.5485,
    "bin_lo": 0.5451,
-   "count": 1030,
-   "frac_up": 0.5534,
+   "count": 1031,
+   "frac_up": 0.5538,
    "mean_pred": 0.5469
   },
   {
    "bin_hi": 0.5513,
    "bin_lo": 0.5485,
-   "count": 1029,
-   "frac_up": 0.5248,
+   "count": 1030,
+   "frac_up": 0.5243,
    "mean_pred": 0.5499
   },
   {
    "bin_hi": 0.5538,
    "bin_lo": 0.5513,
-   "count": 1030,
-   "frac_up": 0.5641,
+   "count": 1031,
+   "frac_up": 0.5645,
    "mean_pred": 0.5526
   },
   {
    "bin_hi": 0.5558,
    "bin_lo": 0.5538,
-   "count": 1029,
-   "frac_up": 0.5258,
+   "count": 1031,
+   "frac_up": 0.5257,
    "mean_pred": 0.5548
   },
   {
@@ -53,44 +53,44 @@
    "mean_pred": 0.5568
   },
   {
-   "bin_hi": 0.5607,
+   "bin_hi": 0.5608,
    "bin_lo": 0.5579,
-   "count": 1029,
-   "frac_up": 0.5705,
+   "count": 1031,
+   "frac_up": 0.5723,
    "mean_pred": 0.5592
   },
   {
    "bin_hi": 0.5646,
-   "bin_lo": 0.5607,
-   "count": 1030,
-   "frac_up": 0.5738,
+   "bin_lo": 0.5608,
+   "count": 1031,
+   "frac_up": 0.5713,
    "mean_pred": 0.5625
   },
   {
-   "bin_hi": 0.5865,
+   "bin_hi": 0.5881,
    "bin_lo": 0.5646,
-   "count": 1030,
-   "frac_up": 0.6,
-   "mean_pred": 0.5696
+   "count": 1031,
+   "frac_up": 0.6033,
+   "mean_pred": 0.5697
   }
  ],
- "eval_end": "2026-12-14",
+ "eval_end": "2026-12-15",
  "eval_start": "2023-07-17",
  "horizon": 5,
  "metrics": {
-  "accuracy": 0.5575,
+  "accuracy": 0.5579,
   "brier": 0.2465,
-  "brier_base": 0.2467,
+  "brier_base": 0.2466,
   "brier_skill": 0.0008,
-  "log_loss": 0.6861,
-  "log_loss_base": 0.6865,
+  "log_loss": 0.686,
+  "log_loss_base": 0.6864,
   "model_test_auc": 0.5118
  },
- "n_predictions": 10296,
+ "n_predictions": 10308,
  "n_tickers": 12,
  "note": "Out-of-sample reliability of the ML price forecaster on data after the validation cutoff. Points on the diagonal = perfectly calibrated. The model lives near a coin flip by design \u2014 a humble, honest forecaster is the goal, not an over-confident one.",
  "oos_only": true,
- "snapshot_at": "2026-12-22T07:44Z",
+ "snapshot_at": "2026-12-23T01:35Z",
  "tickers": [
   "AAPL",
   "MSFT",
