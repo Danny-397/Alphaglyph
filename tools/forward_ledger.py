@@ -260,13 +260,17 @@ def fetch_close_on_or_after(ticker: str, due: pd.Timestamp) -> float | None:
 
 
 def is_trading_day(day: date) -> bool:
-    """True when SPY has a daily bar for `day` (so weekends and holidays are skipped)."""
+    """True on days the market is open. Weekends and NYSE holidays are ruled out by
+    the exchange calendar first, so a Yahoo outage on a holiday cannot log calls;
+    on other weekdays SPY's daily bar confirms it (one-off closures)."""
+    if not track_record.is_market_day(day):
+        return False
     try:
         import yfinance as yf
         df = yf.Ticker('SPY').history(period='5d', interval='1d')
         return any(ts.date() == day for ts in df.index)
     except Exception:
-        return day.weekday() < 5
+        return True
 
 
 def main() -> int:

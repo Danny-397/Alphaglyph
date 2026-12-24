@@ -5,7 +5,8 @@ and the committed daily record (tools/forward_ledger.py).
 Pure functions with no database or network access, so both records grade a
 call the same way and the rules can be tested on fixed numbers:
 
-  - a call made on day d with horizon h matures on d + h business days;
+  - a call made on day d with horizon h matures on d + h trading days
+    (weekends and NYSE holidays skipped);
   - it is graded against the first close on or after that day;
   - BULLISH is right when the price rose, BEARISH when it fell; NEUTRAL calls
     are recorded but never scored;
@@ -16,15 +17,57 @@ call the same way and the rules can be tested on fixed numbers:
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
 
 
+def market_holidays(year: int) -> set[date]:
+    """NYSE full-day closures in `year`, by the exchange's rules (a Saturday holiday
+    closes the Friday before, a Sunday one the Monday after; New Year's Day on a
+    Saturday closes nothing). One-off closures are not modelled. Same rules as
+    Tradeski's options capture, so both projects agree on the calendar."""
+    def nth(month, weekday, n):           # n-th given weekday of a month (n=-1: the last)
+        if n > 0:
+            d = date(year, month, 1)
+            return d + timedelta(days=(weekday - d.weekday()) % 7 + 7 * (n - 1))
+        d = date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)
+        return d - timedelta(days=(d.weekday() - weekday) % 7)
+
+    def observed(d):
+        return d - timedelta(days=1) if d.weekday() == 5 else d + timedelta(days=1) if d.weekday() == 6 else d
+
+    # Easter Sunday (anonymous Gregorian algorithm), for Good Friday.
+    a, b, c = year % 19, year // 100, year % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    k = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * k) // 451
+    easter = date(year, (h + k - 7 * m + 114) // 31, (h + k - 7 * m + 114) % 31 + 1)
+    days = {nth(1, 0, 3), nth(2, 0, 3), easter - timedelta(days=2), nth(5, 0, -1),
+            observed(date(year, 7, 4)), nth(9, 0, 1), nth(11, 3, 4), observed(date(year, 12, 25))}
+    if year >= 2022:
+        days.add(observed(date(year, 6, 19)))
+    if date(year, 1, 1).weekday() != 5:
+        days.add(observed(date(year, 1, 1)))
+    return days
+
+
+def is_market_day(day: date) -> bool:
+    """A weekday the NYSE is open (by rule; see market_holidays)."""
+    return day.weekday() < 5 and day not in market_holidays(day.year)
+
+
 def due_date(created: date, horizon: int) -> pd.Timestamp:
-    """The trading day the call matures on: created + `horizon` business days."""
-    return (pd.Timestamp(created) + pd.tseries.offsets.BDay(max(1, int(horizon)))).normalize()
+    """The trading day the call matures on: created + `horizon` trading days,
+    skipping weekends and NYSE holidays."""
+    day = pd.Timestamp(created).date()
+    left = max(1, int(horizon))
+    while left:
+        day += timedelta(days=1)
+        if is_market_day(day):
+            left -= 1
+    return pd.Timestamp(day)
 
 
 def grade(entry: float, close: float, direction: str) -> dict:
