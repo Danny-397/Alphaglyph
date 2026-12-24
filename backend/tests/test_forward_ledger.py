@@ -31,6 +31,34 @@ def test_due_date_is_horizon_business_days_later():
     assert tr.due_date(date(2026, 11, 6), 1) == pd.Timestamp('2026-11-09')   # Fri -> Mon
 
 
+def test_due_date_skips_market_holidays():
+    # Dec 25 2026 (a Friday) is closed: 5 trading days after Mon Dec 21 is Tue Dec 29.
+    assert tr.due_date(date(2026, 12, 21), 5) == pd.Timestamp('2026-12-29')
+    assert tr.due_date(date(2026, 12, 24), 1) == pd.Timestamp('2026-12-28')
+    # Thanksgiving (Thu Nov 26 2026) and New Year's Day (Fri Jan 1 2027).
+    assert tr.due_date(date(2026, 11, 25), 1) == pd.Timestamp('2026-11-27')
+    assert tr.due_date(date(2026, 12, 31), 1) == pd.Timestamp('2027-01-04')
+
+
+def test_market_holidays_by_rule():
+    assert tr.market_holidays(2027) == {
+        date(2027, 1, 1), date(2027, 1, 18), date(2027, 2, 15), date(2027, 3, 26),
+        date(2027, 5, 31), date(2027, 6, 18), date(2027, 7, 5), date(2027, 9, 6),
+        date(2027, 11, 25), date(2027, 12, 24)}
+    assert date(2027, 12, 31) not in tr.market_holidays(2027)   # Jan 1 2028 is a Saturday
+    assert not tr.is_market_day(date(2026, 12, 25))
+    assert tr.is_market_day(date(2026, 12, 24))
+
+
+def test_holiday_is_not_a_trading_day_even_if_yahoo_fails(monkeypatch):
+    import types
+    broken = types.SimpleNamespace(Ticker=lambda *_: (_ for _ in ()).throw(RuntimeError('yahoo down')))
+    monkeypatch.setitem(sys.modules, 'yfinance', broken)
+    assert fl.is_trading_day(date(2026, 12, 25)) is False   # Christmas
+    assert fl.is_trading_day(date(2026, 12, 26)) is False   # Saturday
+    assert fl.is_trading_day(date(2026, 12, 28)) is True    # Monday: falls back to open
+
+
 def test_grade_rules():
     assert tr.grade(100, 103, 'BULLISH') == {'realized_pct': 3.0, 'realized_up': 1, 'correct': 1}
     assert tr.grade(100, 103, 'BEARISH')['correct'] == 0
