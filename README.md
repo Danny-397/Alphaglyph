@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Flask-3.0-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask 3.0">
   <img src="https://img.shields.io/github/license/Danny-397/Alphaglyph?style=flat-square&color=3fb950" alt="License: MIT">
   <br>
-  <img src="https://img.shields.io/badge/tests-352%20passing-3fb950?style=flat-square&logo=pytest&logoColor=white" alt="352 tests passing">
+  <img src="https://img.shields.io/badge/tests-364%20passing-3fb950?style=flat-square&logo=pytest&logoColor=white" alt="364 tests passing">
   <img src="https://img.shields.io/badge/validation-PSR·DSR·PBO·Fama–French-3fb950?style=flat-square" alt="Statistical validation">
   <img src="https://img.shields.io/badge/ML-ONNX%20transformer-3fb950?style=flat-square&logo=onnx&logoColor=white" alt="ONNX transformer">
 </p>

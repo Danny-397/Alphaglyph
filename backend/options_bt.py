@@ -738,7 +738,7 @@ def _tiingo_actions(ticker: str, lo: str, hi: str) -> tuple | None:
             return None
         return tiingo_frame(resp.json())
     except Exception as exc:                       # pragma: no cover - network
-        logger.warning('Tiingo actions unavailable for %s: %s', ticker, exc)
+        logger.warning('Tiingo actions unavailable for %s: %s', ticker, type(exc).__name__)  # exc quotes the token
         return None
 
 

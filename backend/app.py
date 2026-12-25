@@ -45,6 +45,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
+app.config['MAX_CONTENT_LENGTH'] = 1024 * 1024  # requests are small settings; refuse huge bodies unread
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 
 # CORS. This used to default to "*", so with CORS_ORIGINS unset any site on
@@ -242,6 +243,9 @@ VALID_STRATEGIES = strategies.VALID_STRATEGIES + ('adaptive', 'custom')
 # only four threads until it finishes.
 MAX_TICKERS = 20
 
+# Sent instead of the exception text, which can carry internal paths and URLs (the log has it).
+_SERVER_ERROR = 'Something went wrong on the server. Try again shortly.'
+
 
 class _BadInput(ValueError):
     """A request field that is not a usable number."""
@@ -319,7 +323,7 @@ def get_regime():
             'vol_30d':     result.vol_30d,
         })
     except Exception as exc:
-        return jsonify({'error': str(exc)}), 500
+        return jsonify({'error': _SERVER_ERROR}), 500
 
 
 # ── Data endpoints ────────────────────────────────────────────────────────────
@@ -401,7 +405,7 @@ def predict():
         return jsonify(result)
     except Exception as exc:
         logger.exception('predict failed for %s', symbol)
-        return jsonify({'error': str(exc)}), 500
+        return jsonify({'error': _SERVER_ERROR}), 500
 
 
 @app.route('/api/predict/ledger')
@@ -421,7 +425,7 @@ def predict_ledger():
         return jsonify(ledger.get_ledger(limit=limit))
     except Exception as exc:
         logger.exception('ledger read failed')
-        return jsonify({'available': False, 'reason': str(exc)}), 500
+        return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
 
 @app.route('/api/predict/calibration')
@@ -440,7 +444,7 @@ def predict_calibration():
         return jsonify(calib.compute_calibration(tickers, oos_only=oos))
     except Exception as exc:
         logger.exception('calibration failed')
-        return jsonify({'available': False, 'reason': str(exc)}), 500
+        return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
 
 @app.route('/api/research/pead')
@@ -455,7 +459,7 @@ def research_pead():
         return jsonify(pead_study.compute_pead(tickers))
     except Exception as exc:
         logger.exception('pead study failed')
-        return jsonify({'available': False, 'reason': str(exc)}), 500
+        return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
 
 @app.route('/api/research/datamine', methods=['POST'])
@@ -473,7 +477,7 @@ def research_datamine():
         return jsonify(datamining.run_sweep(ticker, n))
     except Exception as exc:
         logger.exception('datamine failed')
-        return jsonify({'available': False, 'reason': str(exc)}), 500
+        return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
 
 @app.route('/api/research/cpcv', methods=['POST'])
@@ -492,7 +496,7 @@ def research_cpcv():
         return jsonify(cpcv.compute_cpcv(ticker, n_groups=n_groups))
     except Exception as exc:
         logger.exception('cpcv failed')
-        return jsonify({'available': False, 'reason': str(exc)}), 500
+        return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
 
 @app.route('/api/research/cost-sensitivity', methods=['POST'])
@@ -527,7 +531,7 @@ def research_cost_sensitivity():
             initial_capital, risk_tolerance, custom_rules))
     except Exception as exc:
         logger.exception('cost sweep failed')
-        return jsonify({'available': False, 'reason': str(exc)}), 500
+        return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
 
 @app.route('/api/ml/info')
@@ -582,7 +586,7 @@ def compare_strategies():
                 initial_capital, False, risk_tolerance, 0.0003, 0.0003)
         except Exception as exc:
             logger.warning('compare: %s failed: %s', strat, exc)
-            results.append({'strategy': strat, 'label': LABELS.get(strat, strat), 'error': str(exc)})
+            results.append({'strategy': strat, 'label': LABELS.get(strat, strat), 'error': _SERVER_ERROR})
             continue
         if 'error' in r:
             results.append({'strategy': strat, 'label': LABELS.get(strat, strat), 'error': r['error']})
@@ -874,7 +878,10 @@ def optimize_portfolio():
         n_points   — frontier resolution     (default: 60)
     """
     data       = request.get_json() or {}
-    tickers    = data.get('tickers', strategies.WATCHLIST)[:MAX_TICKERS]
+    tickers    = data.get('tickers', strategies.WATCHLIST)
+    if not isinstance(tickers, list):
+        return jsonify({'error': 'tickers must be a list'}), 400
+    tickers    = [t.strip().upper() for t in tickers if isinstance(t, str) and t.strip()][:MAX_TICKERS]
     start_date = data.get('start_date',
                           (datetime.now() - timedelta(days=365)).strftime('%Y-%m-%d'))
     end_date   = data.get('end_date', datetime.now().strftime('%Y-%m-%d'))

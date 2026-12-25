@@ -113,6 +113,9 @@ def _fetch_earnings_frame(ticker: str) -> pd.DataFrame | None:
 
 def _fetch_live_frame(ticker: str) -> pd.DataFrame | None:
     """Raw earnings-date table from yfinance, normalised. None when unavailable."""
+    from features import _TICKER_RE
+    if not _TICKER_RE.match(ticker):
+        return None
     try:
         raw = yf.Ticker(ticker).get_earnings_dates(limit=16)
     except Exception as exc:

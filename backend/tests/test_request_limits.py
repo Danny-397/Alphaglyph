@@ -58,3 +58,40 @@ def test_a_field_that_is_not_a_number_is_a_400_naming_it(client):
         r = client.post(path, json=body)
         assert r.status_code == 400, path
         assert field in r.get_json()['error']
+
+
+@pytest.mark.parametrize('ticker', ['AAPL/../../x', 'A&b=1', '<IMG SRC=X>', 'A' * 40, 'AAPL\n'])
+def test_text_that_is_not_a_ticker_never_reaches_a_data_provider(monkeypatch, ticker):
+    def boom(*a, **k):
+        raise AssertionError('provider called')
+    for source in ('_try_tiingo', '_try_yfinance', '_try_stooq'):
+        monkeypatch.setattr(app_module.features, source, boom)
+    assert app_module.features._download_sources(ticker, '1mo', '1d', '', '') is None
+
+
+def test_the_tiingo_token_is_not_logged(monkeypatch, caplog):
+    features = app_module.features
+    monkeypatch.setenv('TIINGO_API_KEY', 'secret-token')
+
+    def fail(url, **kwargs):
+        raise features.requests.ConnectionError('GET /prices?token=secret-token failed')
+    monkeypatch.setattr(features.requests, 'get', fail)
+    features._try_tiingo('AAPL', '1mo', '', '')
+    assert 'Tiingo fetch failed' in caplog.text and 'secret-token' not in caplog.text
+
+
+def test_server_errors_do_not_show_the_exception(client, monkeypatch):
+    def fail(*a, **k):
+        raise RuntimeError('/srv/private/path')
+    monkeypatch.setattr(app_module.datamining, 'run_sweep', fail)
+    r = client.post('/api/research/datamine', json={})
+    assert r.status_code == 500 and 'private' not in r.get_data(as_text=True)
+
+
+def test_optimize_rejects_tickers_that_are_not_a_list(client):
+    assert client.post('/api/portfolio/optimize', json={'tickers': 5}).status_code == 400
+
+
+def test_huge_bodies_are_refused(client):
+    r = client.post('/api/backtest', data=b'x' * (2 * 1024 * 1024), content_type='application/json')
+    assert r.status_code in (400, 413)

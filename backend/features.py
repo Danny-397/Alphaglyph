@@ -28,6 +28,7 @@ FEATURE_COLS
 import io
 import os
 import logging
+import re
 import threading
 import time
 from datetime import datetime, timedelta
@@ -56,6 +57,8 @@ YF_LOCK = threading.Lock()
 # Render). Caching successful downloads for a short TTL drastically cuts the
 # number of calls — a re-run of the same backtest serves entirely from cache.
 _CACHE: dict = {}
+_CACHE_MAX = 400
+_TICKER_RE = re.compile(r'^[A-Z0-9.^=\-]{1,12}\Z')
 _CACHE_TTL = 900          # 15 minutes
 # Multi-year daily histories (the research studies, calibration, PEAD) only gain
 # a bar a day, and each warm-up or study re-requests the same 5-year series for
@@ -139,7 +142,8 @@ def _try_tiingo(ticker, period, start, end):
         }).dropna()
         return (out, 'ok') if not out.empty else (None, 'nodata')
     except Exception as exc:
-        logger.warning('Tiingo fetch failed for %s: %s', ticker, exc)
+        # Not the message: a requests error quotes the URL, API token included.
+        logger.warning('Tiingo fetch failed for %s: %s', ticker, type(exc).__name__)
         return None, 'skip'
 
 
@@ -197,7 +201,7 @@ def _try_stooq(ticker, period, start, end):
     Returns a DataFrame or None.
     """
     if start and end:
-        d1, d2 = start.replace('-', ''), end.replace('-', '')
+        d1, d2 = re.sub(r'\D', '', start), re.sub(r'\D', '', end)
     else:
         days = _PERIOD_DAYS.get(period, 220)
         d2 = datetime.now().strftime('%Y%m%d')
@@ -380,6 +384,8 @@ def _download_sources(ticker: str, period: str, interval: str,
     Raises RuntimeError('rate_limited') only if BOTH sources are unavailable
     due to rate limiting.
     """
+    if not _TICKER_RE.match(ticker):
+        return None          # never put arbitrary text into a data provider's URL
     key = (ticker, period, interval, start, end)
     hit = _CACHE.get(key)
     ttl = _LONG_CACHE_TTL if (interval == '1d' and period in _LONG_PERIODS and not end) else _CACHE_TTL
@@ -389,6 +395,8 @@ def _download_sources(ticker: str, period: str, interval: str,
     statuses = []
 
     def _cache_return(df):
+        while len(_CACHE) >= _CACHE_MAX:          # oldest first; made-up date ranges must not fill memory
+            _CACHE.pop(next(iter(_CACHE)), None)
         _CACHE[key] = (time.time(), df)
         return df.copy()
 
