@@ -322,7 +322,7 @@ def get_regime():
             'bb_width':    result.bb_width,
             'vol_30d':     result.vol_30d,
         })
-    except Exception as exc:
+    except Exception:
         return jsonify({'error': _SERVER_ERROR}), 500
 
 
@@ -403,7 +403,7 @@ def predict():
         except Exception:
             logger.warning('ledger logging failed for %s', symbol, exc_info=True)
         return jsonify(result)
-    except Exception as exc:
+    except Exception:
         logger.exception('predict failed for %s', symbol)
         return jsonify({'error': _SERVER_ERROR}), 500
 
@@ -423,7 +423,7 @@ def predict_ledger():
         limit = 50
     try:
         return jsonify(ledger.get_ledger(limit=limit))
-    except Exception as exc:
+    except Exception:
         logger.exception('ledger read failed')
         return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
@@ -442,7 +442,7 @@ def predict_calibration():
     oos = request.args.get('oos', '1') != '0'
     try:
         return jsonify(calib.compute_calibration(tickers, oos_only=oos))
-    except Exception as exc:
+    except Exception:
         logger.exception('calibration failed')
         return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
@@ -457,7 +457,7 @@ def research_pead():
     tickers = [t.strip().upper() for t in raw.split(',') if t.strip()][:MAX_TICKERS] or None
     try:
         return jsonify(pead_study.compute_pead(tickers))
-    except Exception as exc:
+    except Exception:
         logger.exception('pead study failed')
         return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
@@ -475,7 +475,7 @@ def research_datamine():
     n       = int(_float(data, 'n_strategies', 200))
     try:
         return jsonify(datamining.run_sweep(ticker, n))
-    except Exception as exc:
+    except Exception:
         logger.exception('datamine failed')
         return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
@@ -494,7 +494,7 @@ def research_cpcv():
     n_groups = int(_float(data, 'n_groups', 10))
     try:
         return jsonify(cpcv.compute_cpcv(ticker, n_groups=n_groups))
-    except Exception as exc:
+    except Exception:
         logger.exception('cpcv failed')
         return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
@@ -529,7 +529,7 @@ def research_cost_sensitivity():
         return jsonify(costsweep.run_cost_sweep(
             strategy, tickers, start_date, end_date,
             initial_capital, risk_tolerance, custom_rules))
-    except Exception as exc:
+    except Exception:
         logger.exception('cost sweep failed')
         return jsonify({'available': False, 'reason': _SERVER_ERROR}), 500
 
