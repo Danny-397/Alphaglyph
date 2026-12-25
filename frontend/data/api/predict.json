@@ -62,7 +62,7 @@
     "q75": 2.21,
     "q90": 4.64
    },
-   "generated_at": "2026-12-25T01:37:19.345718+00:00",
+   "generated_at": "2026-12-25T07:53:33.839502+00:00",
    "horizon": 5,
    "prediction": {
     "agreement": 0.972,
@@ -75,7 +75,7 @@
     "verdict_text": "AAPL leans bullish over the next few days \u2014 a blended 57% chance of an up-move across price, earnings, where the signals broadly agree."
    },
    "price": 345.67,
-   "snapshot_at": "2026-12-25T01:35Z",
+   "snapshot_at": "2026-12-25T07:52Z",
    "ticker": "AAPL"
   },
   "AMZN": {
@@ -147,7 +147,7 @@
     "q75": 2.71,
     "q90": 5.35
    },
-   "generated_at": "2026-12-25T01:38:38.536059+00:00",
+   "generated_at": "2026-12-25T07:55:05.034206+00:00",
    "horizon": 5,
    "prediction": {
     "agreement": 0.937,
@@ -160,7 +160,7 @@
     "verdict_text": "AMZN is roughly balanced over the next few days \u2014 a blended 52% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
    },
    "price": 274.21,
-   "snapshot_at": "2026-12-25T01:35Z",
+   "snapshot_at": "2026-12-25T07:52Z",
    "ticker": "AMZN"
   },
   "JPM": {
@@ -225,7 +225,7 @@
     "q75": 2.48,
     "q90": 4.85
    },
-   "generated_at": "2026-12-25T01:39:17.757306+00:00",
+   "generated_at": "2026-12-25T07:55:45.158591+00:00",
    "horizon": 5,
    "prediction": {
     "agreement": 0.993,
@@ -238,7 +238,7 @@
     "verdict_text": "JPM leans bullish over the next few days \u2014 a blended 56% chance of an up-move across price, earnings, where the signals broadly agree."
    },
    "price": 311.5,
-   "snapshot_at": "2026-12-25T01:35Z",
+   "snapshot_at": "2026-12-25T07:52Z",
    "ticker": "JPM"
   },
   "MSFT": {
@@ -303,7 +303,7 @@
     "q75": 2.9,
     "q90": 5.88
    },
-   "generated_at": "2026-12-25T01:37:58.465520+00:00",
+   "generated_at": "2026-12-25T07:53:54.668163+00:00",
    "horizon": 5,
    "prediction": {
     "agreement": 0.986,
@@ -316,7 +316,7 @@
     "verdict_text": "MSFT leans bullish over the next few days \u2014 a blended 57% chance of an up-move across price, earnings, where the signals broadly agree."
    },
    "price": 466.63,
-   "snapshot_at": "2026-12-25T01:35Z",
+   "snapshot_at": "2026-12-25T07:52Z",
    "ticker": "MSFT"
   },
   "NVDA": {
@@ -344,7 +344,7 @@
      "signal": "HOLD",
      "source": "ml",
      "vol": 57.15,
-     "weight": 0.437
+     "weight": 0.332
     },
     {
      "available": true,
@@ -363,14 +363,21 @@
      "next_days": 61,
      "score": 0.5324151554674167,
      "surprise_pct": 8.36,
-     "weight": 0.563
+     "weight": 0.428
     },
     {
-     "available": false,
-     "factors": [],
+     "available": true,
+     "confidence": 0.6,
+     "factors": [
+      "News tone over the last week is negative (-2.0 on GDELT's \u221210\u2026+10 scale) and deteriorating vs its 60-day average."
+     ],
      "key": "sentiment",
      "label": "News sentiment (GDELT)",
-     "reason": "no coverage"
+     "n_points": 60,
+     "score": -0.5396703917651965,
+     "tone": -1.99,
+     "tone_momentum": -1.04,
+     "weight": 0.239
     }
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
@@ -381,20 +388,20 @@
     "q75": 4.58,
     "q90": 8.4
    },
-   "generated_at": "2026-12-25T01:36:39.652945+00:00",
+   "generated_at": "2026-12-25T07:52:46.594198+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.827,
-    "confidence": 0.501,
+    "agreement": 0.58,
+    "confidence": 0.443,
     "confidence_label": "WEAK",
     "direction": "BULLISH",
-    "p_up": 0.6899,
-    "score": 0.3797,
+    "p_up": 0.5798,
+    "score": 0.1596,
     "signal": "BUY",
-    "verdict_text": "NVDA leans bullish over the next few days \u2014 a blended 69% chance of an up-move across price, earnings, where the signals broadly agree."
+    "verdict_text": "NVDA leans bullish over the next few days \u2014 a blended 58% chance of an up-move across price, earnings, sentiment, where the signals are mixed."
    },
    "price": 141.83,
-   "snapshot_at": "2026-12-25T01:35Z",
+   "snapshot_at": "2026-12-25T07:52Z",
    "ticker": "NVDA"
   },
   "TSLA": {
@@ -422,7 +429,7 @@
      "signal": "HOLD",
      "source": "ml",
      "vol": 37.27,
-     "weight": 0.316
+     "weight": 0.456
     },
     {
      "available": true,
@@ -441,21 +448,14 @@
      "next_days": 33,
      "score": -0.034883798118734564,
      "surprise_pct": 6.4,
-     "weight": 0.377
+     "weight": 0.544
     },
     {
-     "available": true,
-     "confidence": 0.6,
-     "factors": [
-      "News tone over the last week is neutral (-0.1 on GDELT's \u221210\u2026+10 scale) and steady vs its 60-day average."
-     ],
+     "available": false,
+     "factors": [],
      "key": "sentiment",
      "label": "News sentiment (GDELT)",
-     "n_points": 60,
-     "score": 0.030559135799787446,
-     "tone": -0.05,
-     "tone_momentum": 0.21,
-     "weight": 0.307
+     "reason": "no coverage"
     }
    ],
    "disclaimer": "A transparent weighted blend of three signals \u2014 not a trained meta-model and not financial advice. The price channel alone is close to a coin flip; treat this as a lean, not a forecast.",
@@ -466,20 +466,20 @@
     "q75": 3.4,
     "q90": 6.91
    },
-   "generated_at": "2026-12-25T01:38:21.660293+00:00",
+   "generated_at": "2026-12-25T07:54:51.438293+00:00",
    "horizon": 5,
    "prediction": {
-    "agreement": 0.945,
-    "confidence": 0.436,
+    "agreement": 0.934,
+    "confidence": 0.368,
     "confidence_label": "WEAK",
     "direction": "NEUTRAL",
-    "p_up": 0.5135,
-    "score": 0.027,
+    "p_up": 0.5127,
+    "score": 0.0254,
     "signal": "HOLD",
-    "verdict_text": "TSLA is roughly balanced over the next few days \u2014 a blended 51% chance of an up-move across price, earnings, sentiment, where the signals broadly agree."
+    "verdict_text": "TSLA is roughly balanced over the next few days \u2014 a blended 51% chance of an up-move across price, earnings, where the signals broadly agree."
    },
    "price": 393.52,
-   "snapshot_at": "2026-12-25T01:35Z",
+   "snapshot_at": "2026-12-25T07:52Z",
    "ticker": "TSLA"
   }
  }
