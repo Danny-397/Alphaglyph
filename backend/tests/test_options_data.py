@@ -162,6 +162,15 @@ def test_calibrate_scales_volatility_only_when_asked(monkeypatch):
     assert cal['trades'][0]['legs'][0]['open'] > plain['trades'][0]['legs'][0]['open']
 
 
+def test_a_factor_that_made_later_days_worse_is_not_applied(monkeypatch):
+    monkeypatch.setattr(ob, '_IV_CALIBRATION', {
+        'days': ['a', 'b'], 'tickers': {t: {'factor': 1.2, 'contracts': 300} for t in ('BAD', 'GOOD', 'NEW')},
+        'validation': {'by_symbol': {'BAD': {'before': 5.6, 'after': 13.1}, 'GOOD': {'before': 11.0, 'after': 7.2}}}})
+    assert ob.iv_calibration('BAD') is None
+    assert ob.iv_calibration('good')['factor'] == 1.2
+    assert ob.iv_calibration('NEW')['factor'] == 1.2        # not tested yet
+
+
 def test_a_calibrated_run_reports_the_default_model_alongside(monkeypatch):
     import options_robust as rob
     idx, m = _market_with_reports([])

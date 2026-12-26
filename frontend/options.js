@@ -610,22 +610,6 @@ const OB_QUICK = {
 
 // How close the model gets to Cboe's real PutWrite index (tools/options_validation.py).
 // The model priced against real closing quotes archived by Tradeski (tools/options_quotes_check.py).
-// The opt-in volatility factor for the ticker in the box, explained with its held-out test.
-function obCalibrationText(cal, ticker) {
-  if (!cal || !cal.tickers) return { ok: false, text: "Scales a stock's volatility to what its options have actually traded at lately." }
-  const t = cal.tickers[ticker]
-  const names = Object.keys(cal.tickers).join(', ')
-  if (!t) {
-    return { ok: false, text: `Available for single stocks with enough archived quotes: ${names}. Index funds keep the model ` +
-      "fitted to Cboe's indices." }
-  }
-  const v = (cal.validation && cal.validation.by_symbol || {})[ticker]
-  const test = v ? ` Fitted on earlier days, it moved ${ticker}'s typical miss on later days from ${v.before.toFixed(1)} to ` +
-    `${v.after.toFixed(1)} points.` : ''
-  return { ok: true, text: `${ticker}'s options have traded at ${t.factor.toFixed(2)}× the model's volatility over ` +
-    `${cal.n_days} recent days.${test} Applied to the whole history, which assumes that premium held.` }
-}
-
 function obRenderCalibration() {
   const r = obCalibrationText(obState.calibration, el('ob-ticker').value.trim().toUpperCase())
   el('ob-calibrate').disabled = !r.ok
@@ -670,9 +654,7 @@ async function obLoadQuotes() {
     ${em ? `Across ${em.n} stocks with a report ahead, the move the market prices is ${em.median_ratio.toFixed(2)}× the
     one the model assumes at the median (${em.iqr[0].toFixed(2)}-${em.iqr[1].toFixed(2)}× for the middle half): right on
     average, off for individual stocks.` : ''}
-    ${cv && cv.before != null ? `A per-stock factor fitted on ${cv.fit_days[0]} to ${cv.fit_days[1]} cut the typical miss on
-    ${cv.test_days[0]} to ${cv.test_days[1]} from ${cv.before.toFixed(1)} to ${cv.after.toFixed(1)} points, though it helped only
-    ${cv.improved} of ${Object.keys(cv.by_symbol).length} stocks; it is an option under Costs and pricing, off by default.` : ''}
+    ${obFactorResult(cv)}
     The archive grows every trading day.`
   el('ob-quotes-stats').innerHTML = [
     statCard('Model minus market IV', pts(o.iv_bias)),

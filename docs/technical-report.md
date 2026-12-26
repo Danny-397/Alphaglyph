@@ -593,8 +593,13 @@ shrink, while stocks the model already priced well (AAPL, MSFT, JPM, RDW) get sl
 Index funds got worse too, so they are left out. Eight days can't say whether a stock's
 premium held over a five-year backtest, so the factor is off by default; ticking "Match
 recent real quotes" applies it (refit on every archived day), and the result shows the
-default model's figures beside it. It matters: META short puts 2021-2026 return +17.4% a
-year with the default model and +39.6% with the factor (×1.39); long calls +10.7% and −12.0%.
+default model's figures beside it. The gain didn't last for every stock: once the model's
+own volatility caught up after the late-November swings, the factors fitted before them
+overshot, and on 2026-11-27 to 12-24 the typical miss rose from 6.2 to 7.5 points (GOOGL 5.6
+to 13.1, META 4.8 to 12.1). So the factor is unavailable for any stock whose later days it
+made worse, rechecked at every run. It matters: META short puts 2021-2026 return +17.4% a
+year with the default model and +39.6% with the factor of the first eight days (×1.39); long
+calls +10.7% and −12.0%.
 
 ### 9.2 Results on SPY
 
@@ -808,7 +813,7 @@ that, which free data cannot check.
 git clone https://github.com/Danny-397/Alphaglyph
 cd Alphaglyph/backend
 pip install -r requirements.txt
-pytest                     # 366 tests
+pytest                     # 367 tests
 python app.py              # http://localhost:5000
 cd .. && node --test tests/js/*.test.cjs        # the page's link and CSV helpers
 python tools/options_validation.py              # refit and recheck against Cboe's indices

@@ -169,7 +169,43 @@ const OB_EQUITY_COLS = [
   ['delta $ per 1%', e => e.delta], ['theta $ per day', e => e.theta], ['vega $ per vol point', e => e.vega],
 ]
 
+// Whether a stock's factor did worse than no factor on the later days; options_bt.iv_calibration
+// ignores it then too.
+const obFactorHurt = v => !!v && v.after > v.before
+
+// The opt-in volatility factor for the ticker in the box, explained with its held-out test.
+function obCalibrationText(cal, ticker) {
+  if (!cal || !cal.tickers) return { ok: false, text: "Scales a stock's volatility to what its options have actually traded at lately." }
+  const t = cal.tickers[ticker]
+  const tested = cal.validation && cal.validation.by_symbol || {}
+  const names = Object.keys(cal.tickers).filter(s => !obFactorHurt(tested[s])).join(', ')
+  if (!t) {
+    return { ok: false, text: `Available for single stocks with enough archived quotes: ${names}. Index funds keep the model ` +
+      "fitted to Cboe's indices." }
+  }
+  const v = tested[ticker]
+  if (obFactorHurt(v)) {
+    return { ok: false, text: `Off for ${ticker}: fitted on earlier days, the factor made its typical miss on later days worse ` +
+      `(${v.before.toFixed(1)} to ${v.after.toFixed(1)} points). Rechecked as new quotes arrive.` }
+  }
+  const test = v ? ` Fitted on earlier days, it moved ${ticker}'s typical miss on later days from ${v.before.toFixed(1)} to ` +
+    `${v.after.toFixed(1)} points.` : ''
+  return { ok: true, text: `${ticker}'s options have traded at ${t.factor.toFixed(2)}× the model's volatility over ` +
+    `${cal.n_days} recent days.${test} Applied to the whole history, which assumes that premium held.` }
+}
+
+// How the per-stock factors did on the later days, over all stocks together.
+function obFactorResult(cv) {
+  if (!cv || cv.before == null) return ''
+  const before = cv.before.toFixed(1), after = cv.after.toFixed(1)
+  const move = before === after ? `left the typical miss on ${cv.test_days[0]} to ${cv.test_days[1]} at ${before} points`
+    : `${cv.after < cv.before ? 'cut' : 'raised'} the typical miss on ${cv.test_days[0]} to ${cv.test_days[1]} from ${before} to ${after} points`
+  const all = Object.values(cv.by_symbol), hurt = all.filter(obFactorHurt).length
+  return `A per-stock factor fitted on ${cv.fit_days[0]} to ${cv.fit_days[1]} ${move}, helping ${cv.improved} of ${all.length} ` +
+    `stocks. It is an option under Costs and pricing, off by default${hurt ? ` and unavailable for the ${hurt} it made worse` : ''}.`
+}
+
 if (typeof module !== 'undefined') {
   module.exports = { obParseImport, obImportSummary, obShareQuery, obParseSettings, obLegToken, obCsv, obCsvCell,
-    OB_TRADE_COLS, OB_EQUITY_COLS }
+    obCalibrationText, obFactorResult, OB_TRADE_COLS, OB_EQUITY_COLS }
 }
