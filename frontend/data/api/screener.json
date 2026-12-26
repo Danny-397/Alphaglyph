@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-25T07:52Z",
+ "generated_at": "2026-12-26T01:30Z",
  "regime": {
-  "adx": 24.33,
-  "bb_width": 0.0898,
+  "adx": 22.95,
+  "bb_width": 0.0927,
   "description": "Elevated volatility (30d vol > 25.0%, unstable)",
   "label": "High Volatility",
   "minus_di": 27.64,
   "plus_di": 30.56,
   "regime": "HIGH_VOLATILITY",
   "strategy": "rsi",
-  "vol_30d": 26.22
+  "vol_30d": 26.2
  },
  "scan": {
   "count": 7,
@@ -17,9 +17,9 @@
   "scanned": [
    {
     "buys": 0,
-    "p_up": 0.5524,
+    "p_up": 0.5513,
     "price": 345.67,
-    "q50": -0.18,
+    "q50": -0.21,
     "sells": 2,
     "signals": {
      "ma_crossover": "HOLD",
@@ -31,7 +31,7 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5658,
+    "p_up": 0.5654,
     "price": 466.63,
     "q50": -0.28,
     "sells": 3,
@@ -45,9 +45,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5915,
+    "p_up": 0.5918,
     "price": 141.83,
-    "q50": -0.76,
+    "q50": -0.73,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -59,7 +59,7 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5692,
+    "p_up": 0.5682,
     "price": 292.91,
     "q50": -0.22,
     "sells": 3,
@@ -73,9 +73,9 @@
    },
    {
     "buys": 1,
-    "p_up": 0.5487,
+    "p_up": 0.5466,
     "price": 393.52,
-    "q50": -0.34,
+    "q50": -0.35,
     "sells": 0,
     "signals": {
      "ma_crossover": "HOLD",
@@ -87,9 +87,9 @@
    },
    {
     "buys": 1,
-    "p_up": 0.5632,
+    "p_up": 0.562,
     "price": 311.5,
-    "q50": 0.16,
+    "q50": 0.17,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -100,14 +100,14 @@
     "ticker": "JPM"
    },
    {
-    "buys": 0,
-    "p_up": 0.5622,
+    "buys": 1,
+    "p_up": 0.5616,
     "price": 740.23,
     "q50": -0.01,
-    "sells": 3,
+    "sells": 2,
     "signals": {
      "ma_crossover": "SELL",
-     "macd": "SELL",
+     "macd": "BUY",
      "ml": "HOLD",
      "rsi": "SELL"
     },
