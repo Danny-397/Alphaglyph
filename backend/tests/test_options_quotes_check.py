@@ -3,9 +3,11 @@ tools/options_quotes_check.py: model option prices against real archived quotes.
 Fully offline: a synthetic archive priced at a known volatility.
 """
 
+import io
 import math
 import os
 import sys
+import urllib.error
 
 import pytest
 
@@ -149,3 +151,35 @@ def test_no_vix_stops_the_check(monkeypatch):
     monkeypatch.setattr(ob, 'load_market', lambda *a: {'vix': None})
     with pytest.raises(SystemExit, match='VIX'):
         qc.build('x')
+
+
+def _fake_downloads(monkeypatch, replies):
+    """urlopen gives each reply in turn: an HTTP status to fail with, or a body to return."""
+    waits, left = [], list(replies)
+
+    def urlopen(url, timeout):
+        reply = left.pop(0)
+        if isinstance(reply, int):
+            raise urllib.error.HTTPError(url, reply, 'error', {}, None)
+        return io.BytesIO(reply)
+    monkeypatch.setattr(qc.urllib.request, 'urlopen', urlopen)
+    monkeypatch.setattr(qc.time, 'sleep', waits.append)
+    return waits, left
+
+
+def test_a_brief_download_error_is_retried(monkeypatch):
+    """On 2026-12-26 one 503 from GitHub's file host failed the whole run."""
+    waits, _ = _fake_downloads(monkeypatch, [503, 429, b'{"days": []}'])
+    assert qc.read('https://x/', 'index.json') == {'days': []}
+    assert waits == list(qc.RETRY_WAITS)
+
+
+def test_a_lasting_or_permanent_download_error_still_fails(monkeypatch):
+    _, left = _fake_downloads(monkeypatch, [503, 503, 503, b'{}'])
+    with pytest.raises(urllib.error.HTTPError):
+        qc.read('https://x/', 'index.json')
+    assert left == [b'{}']                               # three attempts, then it gives up
+    waits, _ = _fake_downloads(monkeypatch, [404])
+    with pytest.raises(urllib.error.HTTPError):
+        qc.read('https://x/', 'index.json')
+    assert waits == []                                   # a missing file is not retried
