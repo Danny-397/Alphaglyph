@@ -956,7 +956,8 @@ def iv_calibration(ticker: str) -> dict | None:
     The factor is the median ratio of market to model implied volatility over near-the-money
     contracts quoted in Tradeski's archive that don't span a report. It is measured on recent
     days only: applying it to a whole backtest assumes the stock's premium held, so it is off
-    unless the user asks for it.
+    unless the user asks for it. None too for a stock where the factor fitted on the earlier
+    days made the miss on the later days worse (obCalibrationText on the page says so).
     """
     global _IV_CALIBRATION
     if _IV_CALIBRATION is None:
@@ -966,8 +967,10 @@ def iv_calibration(ticker: str) -> dict | None:
         except (OSError, ValueError):
             _IV_CALIBRATION = {}
     t = (_IV_CALIBRATION.get('tickers') or {}).get(ticker.upper())
-    return {**t, 'days': _IV_CALIBRATION.get('days'), 'validation': (_IV_CALIBRATION.get('validation') or {})
-            .get('by_symbol', {}).get(ticker.upper())} if t else None
+    v = (_IV_CALIBRATION.get('validation') or {}).get('by_symbol', {}).get(ticker.upper())
+    if not t or (v and v['after'] > v['before']):
+        return None
+    return {**t, 'days': _IV_CALIBRATION.get('days'), 'validation': v}
 
 
 def load_market(ticker: str, start: str, end: str) -> dict:
