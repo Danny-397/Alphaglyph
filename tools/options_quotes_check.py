@@ -29,6 +29,8 @@ import argparse
 import json
 import math
 import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -54,13 +56,22 @@ CALIBRATION_OUT = ROOT / 'backend' / 'options_iv_calibration.json'
 OPTIONS_DATA = 'https://raw.githubusercontent.com/Danny-397/Tradeski/options-data/options/'
 CAL_MIN_CONTRACTS = 20
 CAL_CLIP = (0.7, 2.0)
+RETRY_WAITS = (2, 8)     # seconds before the second and third download attempts
 MAX_BIAS_JUMP = 3.0      # IV points; day to day the overall error moves by well under one
 
 
 def read(source: str, name: str) -> dict:
     if source.startswith('http'):
-        with urllib.request.urlopen(source + name, timeout=30) as resp:
-            return json.loads(resp.read().decode('utf-8'))
+        for wait in (*RETRY_WAITS, None):
+            try:
+                with urllib.request.urlopen(source + name, timeout=30) as resp:
+                    return json.loads(resp.read().decode('utf-8'))
+            except OSError as e:     # URLError, HTTPError, timeouts and dropped connections
+                permanent = isinstance(e, urllib.error.HTTPError) and e.code != 429 and e.code < 500
+                if permanent or wait is None:
+                    raise
+                print(f'{name}: {e}; trying again in {wait}s')
+                time.sleep(wait)
     return json.loads((Path(source) / name).read_text(encoding='utf-8'))
 
 
