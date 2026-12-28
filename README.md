@@ -205,6 +205,7 @@ Under the forecast, a **Public attention** panel compares a company's Wikipedia 
 last five weekdays with its usual level. It is context only and does not feed the forecast: a
 test with the rules fixed in advance (10 stocks, 249 weeks, the last 83 held out) found that
 attention cut next-week trading-volume forecast error by 0.00%.
+Plan, prediction and code: [attention-study](https://github.com/Danny-397/attention-study).
 
 ### Research Lab (the "am I fooling myself?" toolkit)
 - **Post-Earnings Drift (PEAD) event study** — pools every earnings event across a
