@@ -1720,6 +1720,7 @@ function initPredictor() {
     run.disabled = true; run.textContent = '…'
     el('pred-loading').hidden = false
     el('pred-result').hidden = true
+    if (window.attShow) attShow(sym)                    // Wikipedia attention: context beside the forecast, not part of it
     const all = QUICK.includes(sym) && !asked.has(sym) ? await savedApi('predict.json') : null
     // A copy from the last few days only: an older one (a ticker that kept failing
     // in the nightly job) may be past its 5-day horizon, so ask the backend instead.
@@ -1730,6 +1731,7 @@ function initPredictor() {
     el('pred-loading').hidden = true
     run.disabled = false; run.textContent = 'Predict'
     render(data)
+    if (window.attShowTone) attShowTone((data && data.components) || [])
     if (saved) savedNote(el('pred-result'), saved.snapshot_at, 'Predict again')
   }
 

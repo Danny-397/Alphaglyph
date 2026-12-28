@@ -201,6 +201,11 @@ each by **(prior × confidence)**, renormalised over whatever's available, and c
 to a component you can see, and it never claims better than "moderate" confidence
 because this is still a near-coin-flip domain.
 
+Under the forecast, a **Public attention** panel compares a company's Wikipedia views over the
+last five weekdays with its usual level. It is context only and does not feed the forecast: a
+test with the rules fixed in advance (10 stocks, 249 weeks, the last 83 held out) found that
+attention cut next-week trading-volume forecast error by 0.00%.
+
 ### Research Lab (the "am I fooling myself?" toolkit)
 - **Post-Earnings Drift (PEAD) event study** — pools every earnings event across a
   basket, plots the average market-adjusted cumulative return by surprise tercile, and

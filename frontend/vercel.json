@@ -19,6 +19,12 @@
       ]
     },
     {
+      "source": "/attention.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
+    {
       "source": "/options-import.js",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache" }
