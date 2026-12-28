@@ -917,6 +917,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 40px; cu
 .comp-factors li { position: relative; padding-left: 14px; font-size: 13px; color: var(--muted); line-height: 1.6; }
 .comp-factors li::before { content: ''; position: absolute; left: 3px; top: 0.7em; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); }
 
+/* ── Public attention panel ─────────────────────────────────────────────── */
+.att-head  { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-size: 15px; margin-bottom: var(--s2); }
+.att-ratio { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.att-chart { height: 220px; margin: var(--s4) 0; }
+.att-tone  { font-size: 14px; margin-top: var(--s3); }
+.att-found, .att-study p { font-size: 14px; line-height: 1.6; margin: var(--s3) 0; }
+
 /* ── CSCV split diagram ─────────────────────────────────────────────────── */
 .cpcv-grid { display: flex; flex-direction: column; gap: 3px; }
 .cpcv-row  { display: flex; gap: 3px; }

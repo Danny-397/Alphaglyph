@@ -67,6 +67,35 @@
 
     <div id="pred-result" hidden></div>
 
+    <!-- Public attention: context, not part of the forecast -->
+    <section class="card mt-4" id="att-card" hidden>
+      <h2 class="section-header" id="att-title">Public attention</h2>
+      <div id="att-body" aria-live="polite"></div>
+      <p class="att-tone">News tone, last week: <strong id="att-tone"></strong></p>
+      <p class="att-found"><strong>Does Wikipedia traffic predict next week’s trading? In our test, no.</strong>
+        We looked at ten stocks over 249 weeks and found that once you already know this week’s trading volume, checking Wikipedia
+        page views doesn’t make next week’s forecast any more accurate — 0.00% improvement. We’re still showing the view counts here
+        because they’re interesting to look at, but they don’t affect the forecast above.</p>
+      <details class="collapsible" id="att-more">
+        <summary>How the test worked</summary>
+        <div class="att-study">
+          <p>The question, the rules and a prediction were written down before the result was known. The prediction was that a jump in
+            attention would mean “likely more retail trading in the stock as a result.” The test did not support it.</p>
+          <p>Two forecasts of next week’s off-exchange trading were compared: one from past trading, market activity and earnings dates,
+            and one that also saw Wikipedia attention. Both were fitted on 166 weeks and scored once on the 83 after them. Attention cut
+            the squared error by 0.00% (95% interval 0.00% to 0.01%). We had set 2% as the smallest gain that would matter.</p>
+          <div class="chart-wrap att-chart"><canvas id="att-study" role="img"
+            aria-label="Average trading compared with usual, by fifth of Wikipedia attention. Same week: from minus 7.5 percent in the least-attention weeks to plus 7.8 percent in the most. Next week: from minus 6.2 to plus 3.8 percent."></canvas></div>
+          <p>Attention and trading do rise together, mostly in the same week. This chart was made after the result and shows plain averages,
+            before accounting for anything else, so treat it as a clue. The part that carries into next week is already visible in this week’s trading.</p>
+          <p><strong>Limits.</strong> Off-exchange trading (FINRA’s weekly non-ATS volume) is a stand-in for retail trading and includes
+            institutions. A small effect, around 3%, would usually be missed. The test covers Wikipedia only, not Reddit, X, sentiment or prices.
+            Some views may come from bots.</p>
+          <p class="text-muted">Stocks: TSLA, AAPL, NVDA, MSFT, F, EXC, AIG, DD, BKNG, CHTR. February 2022 to December 2026. Data: Wikimedia, FINRA, Yahoo Finance.</p>
+        </div>
+      </details>
+    </section>
+
     <!-- Track record / calibration -->
     <section class="card mt-4">
       <div class="section-header">
@@ -120,6 +149,7 @@
   </footer>
 
   <script src="config.js" defer></script>
+  <script src="attention.js" defer></script>
   <script src="app.js" defer></script>
 <script src="progress.js" defer></script>
 <script src="scroll-focus.js" defer></script>
