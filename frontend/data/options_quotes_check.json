@@ -308,7 +308,7 @@
     "model": 64.3,
     "market": 79.2
    },
-   "note": null
+   "note": "no earnings dates: priced without an earnings premium"
   },
   {
    "symbol": "SOFI",
@@ -2416,10 +2416,10 @@
   "method": "Median ratio of market to model implied volatility, near-the-money contracts (25-60 delta) 11-60 days out that do not span a report; single stocks only."
  },
  "earnings_moves": {
-  "n": 50,
+  "n": 40,
   "median_ratio": 1.03,
   "iqr": [
-   0.8,
+   0.79,
    1.22
   ],
   "rows": [
@@ -2522,46 +2522,11 @@
     "ratio": 1.201
    },
    {
-    "symbol": "GM",
-    "report": "2027-01-27",
-    "market": 7.86,
-    "model": 7.87,
-    "ratio": 0.998
-   },
-   {
     "symbol": "GOOGL",
     "report": "2027-02-03",
     "market": 7.48,
     "model": 7.03,
     "ratio": 1.064
-   },
-   {
-    "symbol": "GS",
-    "report": "2027-01-19",
-    "market": 3.73,
-    "model": 4.2,
-    "ratio": 0.887
-   },
-   {
-    "symbol": "HOOD",
-    "report": "2027-02-10",
-    "market": 9.03,
-    "model": 9.05,
-    "ratio": 0.999
-   },
-   {
-    "symbol": "INTC",
-    "report": "2027-01-28",
-    "market": 9.31,
-    "model": 16.33,
-    "ratio": 0.57
-   },
-   {
-    "symbol": "JNJ",
-    "report": "2027-01-26",
-    "market": 3.32,
-    "model": 3.23,
-    "ratio": 1.03
    },
    {
     "symbol": "JPM",
@@ -2571,46 +2536,11 @@
     "ratio": 1.699
    },
    {
-    "symbol": "KO",
-    "report": "2027-02-09",
-    "market": 3.03,
-    "model": 3.19,
-    "ratio": 0.95
-   },
-   {
-    "symbol": "LLY",
-    "report": "2027-02-03",
-    "market": 4.65,
-    "model": 9.07,
-    "ratio": 0.512
-   },
-   {
-    "symbol": "MA",
-    "report": "2027-01-28",
-    "market": 4.02,
-    "model": 2.97,
-    "ratio": 1.356
-   },
-   {
-    "symbol": "MCD",
-    "report": "2027-02-11",
-    "market": 3.44,
-    "model": 3.31,
-    "ratio": 1.04
-   },
-   {
     "symbol": "META",
     "report": "2027-01-27",
     "market": 8.01,
     "model": 8.49,
     "ratio": 0.943
-   },
-   {
-    "symbol": "MRNA",
-    "report": "2027-02-12",
-    "market": 8.97,
-    "model": 4.77,
-    "ratio": 1.879
    },
    {
     "symbol": "MS",
