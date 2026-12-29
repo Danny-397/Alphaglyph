@@ -1,13 +1,13 @@
 {
  "available": true,
- "base_rate": 0.5595,
+ "base_rate": 0.5594,
  "bin_mode": "quantile",
  "bins": [
   {
    "bin_hi": 0.5404,
    "bin_lo": 0.5187,
    "count": 1035,
-   "frac_up": 0.5556,
+   "frac_up": 0.5546,
    "mean_pred": 0.5352
   },
   {
@@ -78,7 +78,7 @@
  "eval_start": "2023-07-17",
  "horizon": 5,
  "metrics": {
-  "accuracy": 0.5595,
+  "accuracy": 0.5594,
   "brier": 0.2463,
   "brier_base": 0.2465,
   "brier_skill": 0.0008,
@@ -90,7 +90,7 @@
  "n_tickers": 12,
  "note": "Out-of-sample reliability of the ML price forecaster on data after the validation cutoff. Points on the diagonal = perfectly calibrated. The model lives near a coin flip by design \u2014 a humble, honest forecaster is the goal, not an over-confident one.",
  "oos_only": true,
- "snapshot_at": "2026-12-26T07:34Z",
+ "snapshot_at": "2026-12-29T03:55Z",
  "tickers": [
   "AAPL",
   "MSFT",
