@@ -75,6 +75,12 @@ def _load_snapshot() -> dict:
     return _SNAPSHOT
 
 
+def captured_on(snap: dict, ticker: str) -> str:
+    """The day a ticker's saved rows were last confirmed ('' if unknown). Files written before
+    2026-12-30 have one date for all."""
+    return (snap.get('captured') or {}).get(ticker) or str(snap.get('captured_at', ''))[:10]
+
+
 def _snapshot_frame(ticker: str) -> pd.DataFrame | None:
     """The snapshot's rows for one ticker, in the same shape as the live frame."""
     rows = (_load_snapshot().get('tickers') or {}).get(ticker)
@@ -107,7 +113,7 @@ def _fetch_earnings_frame(ticker: str) -> pd.DataFrame | None:
     snap = _snapshot_frame(ticker)
     if snap is not None:
         logger.info('earnings: using snapshot for %s', ticker)
-        snap.attrs['snapshot_date'] = str(_load_snapshot().get('captured_at', ''))[:10]
+        snap.attrs['snapshot_date'] = captured_on(_load_snapshot(), ticker)
     return snap
 
 

@@ -166,6 +166,7 @@ def _compute_pead(tickers=None, window: int = _WINDOW) -> dict:
     else:
         corr = None
 
+    span = sorted({min(snapshot_dates), max(snapshot_dates)}) if snapshot_dates else []
     result = {
         'available':    True,
         'window':       window,
@@ -186,7 +187,7 @@ def _compute_pead(tickers=None, window: int = _WINDOW) -> dict:
             'only a few hundred free-data events, treat this as a demonstration of '
             'the method — the drift is real in the literature but the sample here is '
             'small, the timing coarse, and the basket survivorship-biased.'
-            + (f' Earnings dates come from a saved snapshot ({max(snapshot_dates)}) '
+            + (f' Earnings dates come from a saved snapshot ({" to ".join(span)}) '
                'because the live feed was unavailable.' if snapshot_dates else '')
         ),
     }

@@ -24,7 +24,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 
@@ -54,7 +54,7 @@ jobs:
             echo "No redeploy due tonight; leaving the snapshot for Saturday."
             exit 0
           fi
-          python backend/refresh_earnings_snapshot.py || echo "::warning::earnings snapshot not refreshed"
+          timeout 300 python backend/refresh_earnings_snapshot.py || echo "::warning::earnings snapshot not refreshed"
 
       - name: Commit
         run: |
@@ -68,3 +68,11 @@ jobs:
           git commit -m "Options model vs real quotes: $(date -u +%Y-%m-%d)"
           git pull --rebase
           git push
+
+      - name: Check the earnings snapshot is not overdue
+        # Last, so the comparison is saved either way. Turns the job red when a due report
+        # is missing or a ticker has not been confirmed for weeks (Yahoo keeps refusing).
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%u)" != 6 ]; then exit 0; fi
+          python backend/refresh_earnings_snapshot.py --check
