@@ -75,6 +75,12 @@ def _load_snapshot() -> dict:
     return _SNAPSHOT
 
 
+def captured_on(snap: dict, ticker: str) -> str:
+    """The day a ticker's saved rows were last confirmed ('' if unknown). Files written before
+    2026-12-30 have one date for all."""
+    return (snap.get('captured') or {}).get(ticker) or str(snap.get('captured_at', ''))[:10]
+
+
 def _snapshot_frame(ticker: str) -> pd.DataFrame | None:
     """The snapshot's rows for one ticker, in the same shape as the live frame."""
     rows = (_load_snapshot().get('tickers') or {}).get(ticker)
@@ -94,12 +100,12 @@ def _fetch_earnings_frame(ticker: str) -> pd.DataFrame | None:
     Columns are normalised to: eps_est, eps_actual, surprise_pct (any may be NaN;
     future rows have NaN eps_actual). Returns None when unavailable.
 
-    Live yfinance first. Yahoo routinely refuses this endpoint from datacenter
+    Live yfinance first. Yahoo has refused this endpoint from datacenter
     IPs, including Render's, which left the PEAD study at 0 events and the
     Predictor without its earnings channel in production while both worked
     from a home connection. When the live call comes back empty, fall back to
-    earnings_snapshot.json, refreshed from a home connection with
-    refresh_earnings_snapshot.py.
+    earnings_snapshot.json, kept current by refresh_earnings_snapshot.py in the
+    "Options model vs real quotes" workflow.
     """
     frame = _fetch_live_frame(ticker)
     if frame is not None:
@@ -107,7 +113,7 @@ def _fetch_earnings_frame(ticker: str) -> pd.DataFrame | None:
     snap = _snapshot_frame(ticker)
     if snap is not None:
         logger.info('earnings: using snapshot for %s', ticker)
-        snap.attrs['snapshot_date'] = str(_load_snapshot().get('captured_at', ''))[:10]
+        snap.attrs['snapshot_date'] = captured_on(_load_snapshot(), ticker)
     return snap
 
 

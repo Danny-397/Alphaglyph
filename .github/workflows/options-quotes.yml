@@ -24,7 +24,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 
@@ -44,11 +44,23 @@ jobs:
           TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
         run: python tools/options_quotes_check.py
 
+      - name: Refresh the earnings snapshot
+        # Any commit under backend/ redeploys the Render service. So this runs when the
+        # step above already changed a file there, and otherwise only on Saturdays (or by
+        # hand). A failure must not lose the comparison above.
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%u)" != 6 ] &&
+             git diff --quiet -- backend/options_iv_calibration.json; then
+            echo "No redeploy due tonight; leaving the snapshot for Saturday."
+            exit 0
+          fi
+          timeout 300 python backend/refresh_earnings_snapshot.py || echo "::warning::earnings snapshot not refreshed"
+
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/data/options_quotes_check.json backend/options_iv_calibration.json
+          git add frontend/data/options_quotes_check.json backend/options_iv_calibration.json backend/earnings_snapshot.json
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
@@ -56,3 +68,11 @@ jobs:
           git commit -m "Options model vs real quotes: $(date -u +%Y-%m-%d)"
           git pull --rebase
           git push
+
+      - name: Check the earnings snapshot is not overdue
+        # Last, so the comparison is saved either way. Turns the job red when a due report
+        # is missing or a ticker has not been confirmed for weeks (Yahoo keeps refusing).
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%u)" != 6 ]; then exit 0; fi
+          python backend/refresh_earnings_snapshot.py --check
