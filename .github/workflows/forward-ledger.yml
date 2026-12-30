@@ -75,4 +75,13 @@ jobs:
           fi
           git add frontend/data/forward_ledger.json
           git commit -m "Forward ledger: $(date -u +%Y-%m-%d)"
-          git push
+          # The other jobs may have pushed in the meantime. A conflict in the ledger
+          # files stops the job here (bash -e) with nothing pushed: never resolve it
+          # automatically, the rows are the record.
+          for try in 1 2 3; do
+            git pull --rebase
+            if git push; then exit 0; fi
+            sleep $((try * 5))
+          done
+          echo "::error::could not push the ledger after 3 tries"
+          exit 1
