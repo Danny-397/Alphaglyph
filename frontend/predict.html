@@ -126,7 +126,7 @@
         Every trading day near the close, the Predictor's call for a fixed basket of ten tickers is <strong>committed to GitHub</strong> (ticker, probability, price), and graded once its horizon passes. The commit lands before the outcome exists and a graded row is never edited, so the hit rate is a forward record that can't be fitted in hindsight. <a href="https://github.com/Danny-397/Alphaglyph/commits/main/frontend/data/forward_ledger.csv" target="_blank" rel="noopener">See every commit</a>.
       </p>
       <p class="card-desc">
-        <strong>Note, December 29, 2026:</strong> the December 21, 2026 calls on the eight individual stocks used outdated earnings reports (from spring 2025), because an old version of the data library returned them. With current reports, AMZN would have been neutral instead of bullish, TSLA neutral instead of bearish, and META bearish instead of bullish. The calls stand as logged and count in the results; the library was upgraded on December 29.
+        <strong>Note, December 29, 2026:</strong> some calls were made with out-of-date earnings reports. Between November 6 and 27, 68 calls on AAPL, MSFT, AMZN, GOOGL and NVDA used a saved file from October 25 that was missing the company's newest report, and 35 of them, mostly AMZN and GOOGL, would have been different with it. On December 21, the calls on the eight individual stocks used reports from spring 2025 returned by an old data library; with current reports, AMZN and TSLA would have been neutral and META bearish. The saved file was updated on December 1 and the library on December 29, and every call stays exactly as logged, with none removed from the results because of this.
       </p>
       <div id="ledger-loading" hidden>
         <div class="loading-state">
