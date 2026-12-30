@@ -813,7 +813,7 @@ that, which free data cannot check.
 git clone https://github.com/Danny-397/Alphaglyph
 cd Alphaglyph/backend
 pip install -r requirements.txt
-pytest                     # 367 tests
+pytest                     # 368 tests
 python app.py              # http://localhost:5000
 cd .. && node --test tests/js/*.test.cjs        # the page's link and CSV helpers
 python tools/options_validation.py              # refit and recheck against Cboe's indices
