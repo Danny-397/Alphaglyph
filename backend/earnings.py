@@ -123,7 +123,9 @@ def _fetch_live_frame(ticker: str) -> pd.DataFrame | None:
     if not _TICKER_RE.match(ticker):
         return None
     try:
-        raw = yf.Ticker(ticker).get_earnings_dates(limit=16)
+        # 25, about six years: yfinance up to 1.8.0 rounds 16 up to this, 1.9.0 returns 16
+        # and the PEAD study would lose a third of its events.
+        raw = yf.Ticker(ticker).get_earnings_dates(limit=25)
     except Exception as exc:
         logger.warning('earnings: yfinance failed for %s: %s', ticker, exc)
         return None
