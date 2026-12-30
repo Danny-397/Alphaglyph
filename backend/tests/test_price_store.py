@@ -115,23 +115,38 @@ def test_fresh_store_is_reused_and_stale_store_is_refreshed(monkeypatch):
 
 
 def test_yahoo_downloads_never_overlap(monkeypatch):
-    """yf.download keeps results in module-level state: overlapping calls swap tickers."""
+    """Overlapping calls into yfinance once swapped tickers; YF_LOCK keeps them apart."""
+    import types
     from concurrent.futures import ThreadPoolExecutor
     shared = {}
 
-    def download(ticker, **_):
+    def history(ticker):
         shared.clear()
         time.sleep(0.01)
         shared[ticker] = float(ticker[1:])
         time.sleep(0.01)
         close = next(iter(shared.values()))
         return pd.DataFrame({'Close': [close]}, index=pd.to_datetime(['2026-01-02']))
-    monkeypatch.setattr(feat.yf, 'download', download)
+    monkeypatch.setattr(feat.yf, 'Ticker', lambda t: types.SimpleNamespace(history=lambda **_: history(t)))
 
     tickers = [f'T{n}' for n in range(8)]
     with ThreadPoolExecutor(4) as pool:
         got = list(pool.map(lambda t: feat._try_yfinance(t, '5d', '1d', None, None)[0]['Close'].iloc[0], tickers))
     assert got == [float(t[1:]) for t in tickers]
+
+
+def test_yahoo_rate_limit_is_not_reported_as_an_unknown_ticker(monkeypatch):
+    """The real yfinance, refused by Yahoo: 'rate_limited', never 'nodata' ("ticker not found")."""
+    from yfinance.data import YfData
+    from yfinance.exceptions import YFRateLimitError
+
+    def refused(*_, **__):
+        raise YFRateLimitError()
+    monkeypatch.setattr(YfData, 'get', refused)
+    monkeypatch.setattr(YfData, 'cache_get', refused)
+    monkeypatch.setattr(feat.time, 'sleep', lambda *_: None)
+    assert feat._try_yfinance('AAPL', '1mo', '1d', None, None) == (None, 'rate_limited')
+    assert feat._try_yfinance('AAPL', None, '1d', '2026-01-02', '2026-02-02') == (None, 'rate_limited')
 
 
 def test_a_stalled_database_connection_gives_up(monkeypatch):

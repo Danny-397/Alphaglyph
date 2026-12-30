@@ -38,18 +38,10 @@ import pandas as pd
 import requests
 import yfinance as yf
 
-try:
-    # Internal per-ticker error registry. Newer yfinance swallows download
-    # errors (incl. rate limits) and returns an empty frame instead of raising,
-    # so we inspect this dict to tell "rate limited" apart from "invalid ticker".
-    from yfinance import shared as _yf_shared
-except Exception:        # pragma: no cover
-    _yf_shared = None
-
 logger = logging.getLogger(__name__)
 
-# yf.download collects its results in module-level state, so two requests
-# downloading at once get each other's tickers back. One download at a time.
+# One Yahoo download at a time. yfinance shares one session between all callers,
+# and its older versions gave two overlapping downloads each other's tickers.
 YF_LOCK = threading.Lock()
 
 # In-process OHLCV cache: key -> (fetched_at, DataFrame).
@@ -151,24 +143,13 @@ def _try_tiingo(ticker, period, start, end):
 
 def _try_yfinance(ticker, period, interval, start, end):
     """Return (DataFrame | None, status) where status is 'ok'|'nodata'|'rate_limited'."""
-    def _yahoo_error(sym):
-        if _yf_shared is None:
-            return ''
-        try:
-            return str(_yf_shared._ERRORS.get(sym, ''))
-        except Exception:
-            return ''
-
     for attempt in range(_MAX_ATTEMPTS):
         try:
             with YF_LOCK:
-                if start and end:
-                    df = yf.download(ticker, start=start, end=end,
-                                     progress=False, auto_adjust=True)
-                else:
-                    df = yf.download(ticker, period=period, interval=interval,
-                                     progress=False, auto_adjust=True)
-                yahoo_error = _yahoo_error(ticker)
+                # history(), not download(): download() swallows a rate limit and
+                # returns an empty frame, which reads as "no such ticker".
+                span = {'start': start, 'end': end} if start and end else {'period': period, 'interval': interval}
+                df = yf.Ticker(ticker).history(auto_adjust=True, actions=False, **span)
         except Exception as exc:
             if _is_rate_limit(exc):
                 if attempt < _MAX_ATTEMPTS - 1:
@@ -179,15 +160,8 @@ def _try_yfinance(ticker, period, interval, start, end):
             return None, 'nodata'
 
         if df is not None and not df.empty:
-            if isinstance(df.columns, pd.MultiIndex):
-                df.columns = df.columns.get_level_values(0)
+            df.index = df.index.tz_localize(None)      # a plain date, as Tiingo's and Stooq's are
             return df, 'ok'
-
-        if _is_rate_limit(yahoo_error):
-            if attempt < _MAX_ATTEMPTS - 1:
-                time.sleep(1.5 * (2 ** attempt))
-                continue
-            return None, 'rate_limited'
         return None, 'nodata'
     return None, 'rate_limited'
 
