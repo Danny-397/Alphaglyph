@@ -236,6 +236,15 @@ whose horizon has passed, and commits. Each call is in a commit dated before its
 so the record can't be revised in hindsight. The backend's own SQLite ledger still logs
 visitors' predictions, but on Render's free tier it resets on every redeploy.
 
+**Note, December 29, 2026:** some calls were made with out-of-date earnings reports. Between
+November 6 and 27, 68 calls on AAPL, MSFT, AMZN, GOOGL and NVDA used a saved file from
+October 25 that was missing the company's newest report, and 35 of them, mostly AMZN and
+GOOGL, would have been different with it. On December 21, the calls on the eight individual
+stocks used reports from spring 2025 returned by an old data library; with current reports,
+AMZN and TSLA would have been neutral and META bearish. The saved file was updated on
+December 1 and the library on December 29, and every call stays exactly as logged, with none
+removed from the results because of this.
+
 ### Strategies (6 + adaptive + custom)
 - **MA Crossover** — trend stance with a 1% hysteresis band (dead band kills whipsaw churn).
 - **RSI Mean Reversion** — buy oversold dips *only within an uptrend*; no falling knives.

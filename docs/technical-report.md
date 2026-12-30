@@ -264,6 +264,15 @@ before the outcome. A third, later schedule is a backup. Both records grade with
 ([`track_record.py`](../backend/track_record.py)), and `/health` now reports which database
 the live ledger is using.
 
+**Note, December 29, 2026:** some calls were made with out-of-date earnings reports.
+Between November 6 and 27, 68 calls on AAPL, MSFT, AMZN, GOOGL and NVDA used a saved file
+from October 25 that was missing the company's newest report, and 35 of them, mostly AMZN
+and GOOGL, would have been different with it. On December 21, the calls on the eight
+individual stocks used reports from spring 2025 returned by an old data library; with
+current reports, AMZN and TSLA would have been neutral and META bearish. The saved file
+was updated on December 1 and the library on December 29, and every call stays exactly as
+logged, with none removed from the results because of this.
+
 ---
 
 ## 7. Results
