@@ -2643,9 +2643,9 @@
    {
     "symbol": "PEP",
     "report": "2027-02-02",
-    "market": 3.59,
+    "market": 3.6,
     "model": 4.58,
-    "ratio": 0.784
+    "ratio": 0.785
    },
    {
     "symbol": "PFE",
@@ -2678,7 +2678,7 @@
    {
     "symbol": "RIVN",
     "report": "2027-02-11",
-    "market": 9.98,
+    "market": 9.99,
     "model": 12.7,
     "ratio": 0.786
    },
@@ -2687,7 +2687,7 @@
     "report": "2027-01-27",
     "market": 5.7,
     "model": 4.59,
-    "ratio": 1.241
+    "ratio": 1.242
    },
    {
     "symbol": "SCHW",
@@ -2743,7 +2743,7 @@
     "report": "2027-02-03",
     "market": 6.7,
     "model": 5.51,
-    "ratio": 1.217
+    "ratio": 1.216
    },
    {
     "symbol": "UNH",
