@@ -236,6 +236,12 @@ whose horizon has passed, and commits. Each call is in a commit dated before its
 so the record can't be revised in hindsight. The backend's own SQLite ledger still logs
 visitors' predictions, but on Render's free tier it resets on every redeploy.
 
+**Note, December 29, 2026:** the December 21, 2026 calls on the eight individual stocks used
+outdated earnings reports (from spring 2025), because an old version of the data library
+returned them. With current reports, AMZN would have been neutral instead of bullish, TSLA
+neutral instead of bearish, and META bearish instead of bullish. The calls stand as logged
+and count in the results; the library was upgraded on December 29.
+
 ### Strategies (6 + adaptive + custom)
 - **MA Crossover** — trend stance with a 1% hysteresis band (dead band kills whipsaw churn).
 - **RSI Mean Reversion** — buy oversold dips *only within an uptrend*; no falling knives.

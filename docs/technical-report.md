@@ -264,6 +264,12 @@ before the outcome. A third, later schedule is a backup. Both records grade with
 ([`track_record.py`](../backend/track_record.py)), and `/health` now reports which database
 the live ledger is using.
 
+**Note, December 29, 2026:** the December 21, 2026 calls on the eight individual stocks
+used outdated earnings reports (from spring 2025), because an old version of the data
+library returned them. With current reports, AMZN would have been neutral instead of
+bullish, TSLA neutral instead of bearish, and META bearish instead of bullish. The calls
+stand as logged and count in the results; the library was upgraded on December 29.
+
 ---
 
 ## 7. Results
