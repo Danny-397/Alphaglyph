@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "days": [
   "2026-11-06",
   "2026-12-28"
@@ -35,7 +35,7 @@
    "contracts": 879
   },
   "RDW": {
-   "factor": 0.817,
+   "factor": 0.958,
    "contracts": 352
   },
   "SOFI": {
@@ -56,8 +56,8 @@
    "2026-11-27",
    "2026-12-28"
   ],
-  "before": 6.1,
-  "after": 7.3,
+  "before": 6.09,
+  "after": 7.28,
   "improved": 6,
   "by_symbol": {
    "AAPL": {
@@ -103,9 +103,9 @@
     "contracts": 2784
    },
    "RDW": {
-    "fit_factor": 0.79,
-    "before": 15.7,
-    "after": 14.47,
+    "fit_factor": 0.978,
+    "before": 12.21,
+    "after": 10.77,
     "contracts": 187
    },
    "SOFI": {

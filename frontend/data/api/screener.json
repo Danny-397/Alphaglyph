@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-29T08:38Z",
+ "generated_at": "2026-12-30T00:55Z",
  "regime": {
-  "adx": 22.83,
-  "bb_width": 0.0922,
+  "adx": 21.41,
+  "bb_width": 0.0934,
   "description": "Elevated volatility (30d vol > 25.0%, unstable)",
   "label": "High Volatility",
-  "minus_di": 27.63,
-  "plus_di": 29.52,
+  "minus_di": 27.03,
+  "plus_di": 28.72,
   "regime": "HIGH_VOLATILITY",
   "strategy": "rsi",
-  "vol_30d": 26.21
+  "vol_30d": 26.2
  },
  "scan": {
   "count": 7,
@@ -17,12 +17,12 @@
   "scanned": [
    {
     "buys": 0,
-    "p_up": 0.5512,
-    "price": 343.76,
-    "q50": -0.22,
-    "sells": 2,
+    "p_up": 0.5504,
+    "price": 343.4,
+    "q50": -0.24,
+    "sells": 3,
     "signals": {
-     "ma_crossover": "HOLD",
+     "ma_crossover": "SELL",
      "macd": "SELL",
      "ml": "HOLD",
      "rsi": "SELL"
@@ -31,9 +31,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5653,
-    "price": 463.73,
-    "q50": -0.3,
+    "p_up": 0.5649,
+    "price": 461.84,
+    "q50": -0.32,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -45,9 +45,9 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5923,
-    "price": 141.85,
-    "q50": -0.74,
+    "p_up": 0.5932,
+    "price": 140.11,
+    "q50": -0.59,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -59,8 +59,8 @@
    },
    {
     "buys": 0,
-    "p_up": 0.5684,
-    "price": 290.16,
+    "p_up": 0.5681,
+    "price": 285.55,
     "q50": -0.23,
     "sells": 3,
     "signals": {
@@ -73,23 +73,23 @@
    },
    {
     "buys": 1,
-    "p_up": 0.5472,
-    "price": 385.83,
-    "q50": -0.37,
-    "sells": 0,
+    "p_up": 0.5455,
+    "price": 384.24,
+    "q50": -0.4,
+    "sells": 1,
     "signals": {
      "ma_crossover": "HOLD",
      "macd": "BUY",
      "ml": "HOLD",
-     "rsi": "HOLD"
+     "rsi": "SELL"
     },
     "ticker": "TSLA"
    },
    {
     "buys": 1,
-    "p_up": 0.5622,
-    "price": 311.42,
-    "q50": 0.16,
+    "p_up": 0.5616,
+    "price": 311.19,
+    "q50": 0.17,
     "sells": 3,
     "signals": {
      "ma_crossover": "SELL",
@@ -100,14 +100,14 @@
     "ticker": "JPM"
    },
    {
-    "buys": 0,
-    "p_up": 0.562,
-    "price": 738.58,
+    "buys": 1,
+    "p_up": 0.5614,
+    "price": 736.27,
     "q50": -0.02,
-    "sells": 3,
+    "sells": 2,
     "signals": {
      "ma_crossover": "SELL",
-     "macd": "SELL",
+     "macd": "BUY",
      "ml": "HOLD",
      "rsi": "SELL"
     },
