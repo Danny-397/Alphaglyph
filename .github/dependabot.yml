@@ -17,5 +17,7 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: pandas
         update-types: ["version-update:semver-major"]
+      # Minor bumps too: from 1.31 the official Linux build sends usage telemetry to Microsoft
+      # by default. Taking one is the owner's decision (see PR #90), not a routine update.
       - dependency-name: onnxruntime
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
