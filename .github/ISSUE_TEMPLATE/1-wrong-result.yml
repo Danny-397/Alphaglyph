@@ -1,0 +1,25 @@
+name: "Wrong or surprising result"
+description: "A backtest or a statistical test gave a number that looks wrong."
+title: "[Result] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: "What did you run?"
+      description: "The strategy, symbol, dates and any settings you changed."
+      placeholder: "Moving average crossover on SPY, 2010 to 2020, 20 and 50 days"
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: "What did it show, and what did you expect?"
+      description: "If you worked it out another way, say how."
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: "When did you run it?"
+      placeholder: "2 Jan 2027"
