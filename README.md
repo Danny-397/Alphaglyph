@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/ML-ONNX%20transformer-3fb950?style=flat-square&logo=onnx&logoColor=white" alt="ONNX transformer">
 </p>
 
-<strong>Backtest any trading strategy on real historical prices, then do what almost no student project does &mdash; run the same statistical tests institutional quant funds use to decide whether the edge is genuine skill or just luck.</strong>
+<strong>Backtest any trading strategy on real historical prices, then run the same statistical tests institutional quant funds use to decide whether the edge is genuine skill or just luck.</strong>
 
 <br><br>
 
@@ -37,9 +37,9 @@ Backtest Overfitting**, a transaction-cost sensitivity sweep, and an append-only
 **forward track record** that grades predictions after the fact.
 
 <p align="center">
-  <a href="https://alphaglyph.org"><img src="docs/demo.gif" width="860" alt="A real backtest, recorded: the Ride the trend preset (SMA 20/50 on SPY and QQQ) runs, earns +0.54% against +67.6% for buying SPY, and the Monte Carlo, Validation and Trades tabs show why"></a>
+  <a href="https://alphaglyph.org"><img src="docs/demo.gif" width="860" alt="A real backtest, recorded: the Ride the trend preset (SMA 20/50 on SPY and QQQ) runs, earns +2.41% against +61.9% for buying SPY, and the Monte Carlo, Validation and Trades tabs show why"></a>
 </p>
-<p align="center"><sub>A real run, recorded by <code>tools/make_demo.py</code>: every number was computed by the backend during the capture.</sub></p>
+<p align="center"><sub>A real run, recorded by <code>tools/capture_site.py</code>: every number was computed by the backend during the capture.</sub></p>
 
 > ⚠️ **Disclaimer — educational, simulated only.** AlphaGlyph backtests strategies at
 > **real historical market prices** with **simulated capital**. There is no brokerage
@@ -393,7 +393,7 @@ benchmark**, and a plain-English reason for every trade.
 
 ## What makes this different
 
-| Typical student trading project | AlphaGlyph |
+| Typical trading project | AlphaGlyph |
 |---|---|
 | "My Sharpe is 1.4" | "My Sharpe is 1.4, the Deflated Sharpe gives 91% it's real after 5 strategies, and the **PBO says the search that found it overfits 72% of the time**" |
 | Backtest and stop | After the backtest: skill test, DSR, Fama-French, CSCV/PBO, and a cost-sensitivity sweep |
@@ -411,13 +411,13 @@ benchmark**, and a plain-English reason for every trade.
 
 The fastest way to see it is the **[live demo → alphaglyph.org](https://alphaglyph.org)**.
 
-| Backtest — equity curve vs SPY, every trade explained | Monte Carlo outcome-spread fan chart |
+| Backtest — equity curve vs SPY and a plain-English verdict | Monte Carlo outcome-spread fan chart |
 |---|---|
-| ![Backtest](docs/screenshots/backtest.png) | ![Monte Carlo](docs/screenshots/montecarlo.png) |
+| ![Backtest: the Ride the trend preset earned +2.41% against +61.88% for buying SPY, with the equity curves of both](docs/screenshots/backtest.png) | ![Monte Carlo: the range of outcomes from resampling the same run, with the actual result drawn over it](docs/screenshots/montecarlo.png) |
 
-| Signal Scanner — every strategy's stance (ML honestly near a coin flip) | Portfolio Optimizer — efficient frontier + naive-mean caveat |
+| Screener — every strategy's stance (ML honestly near a coin flip) | Portfolio Optimizer — efficient frontier + naive-mean caveat |
 |---|---|
-| ![Scanner](docs/screenshots/scanner.png) | ![Optimizer](docs/screenshots/optimizer.png) |
+| ![Screener: where the moving-average, RSI, MACD and ML strategies stand on seven tickers](docs/screenshots/scanner.png) | ![Portfolio optimizer: the efficient frontier with max-Sharpe and minimum-variance weights](docs/screenshots/optimizer.png) |
 
 ---
 
