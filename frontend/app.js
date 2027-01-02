@@ -1117,12 +1117,14 @@ function initBacktest() {
     const skillPct = skill.enabled ? (skill.skill_percentile ?? 0) : null
     const test1    = skill.enabled && skillPct >= 95   // beat 95% of random-timing schedules
     const test2    = dsr.is_significant ?? false
-    const test3    = ff3.enabled && Math.abs(ff3.alpha_t_stat || 0) > 2.0
+    const alphaT   = ff3.enabled ? (ff3.alpha_t_stat || 0) : 0
+    const test3    = alphaT > 2.0   // a significantly negative alpha is not a pass
 
     const passes   = [test1, test2, test3].filter(Boolean).length
     let vClass, vText
     if (passes === 3) { vClass = 'verdict-significant';  vText = 'Statistically significant' }
     else if (passes >= 1) { vClass = 'verdict-promising'; vText = 'Promising, but needs more data' }
+    else if (alphaT < -2) { vClass = 'verdict-inconclusive'; vText = 'No sign of an edge' }
     else               { vClass = 'verdict-inconclusive'; vText = 'Inconclusive. This may be noise' }
 
     const testRow = (pass, html) => `
@@ -1141,7 +1143,7 @@ function initBacktest() {
             : 'Skill test: needs a benchmark series — run with SPY available')}
           ${testRow(test2, `Deflated Sharpe: <strong>${dsr.dsr != null ? (dsr.dsr * 100).toFixed(1) + '% confidence' : 'n/a'}</strong> result is real — corrected for ${dsr.n_strategies || 5} strategies (DSR&nbsp;=&nbsp;${dsr.dsr != null ? fmtN(dsr.dsr, 3) : 'n/a'})`)}
           ${testRow(test3, ff3.enabled
-            ? `Fama-French: annual alpha <strong class="${clr(ff3.alpha_annual)}">${fmtPct(ff3.alpha_annual, 2)}/yr</strong> — ${Math.abs(ff3.alpha_t_stat || 0) > 2 ? 'statistically significant' : 'not significant'} (|t|&nbsp;=&nbsp;${fmtN(Math.abs(ff3.alpha_t_stat || 0), 2)})`
+            ? `Fama-French: annual alpha <strong class="${clr(ff3.alpha_annual)}">${fmtPct(ff3.alpha_annual, 2)}/yr</strong> — ${alphaT > 2 ? 'statistically significant' : alphaT < -2 ? 'significantly negative' : 'not significant'} (|t|&nbsp;=&nbsp;${fmtN(Math.abs(ff3.alpha_t_stat || 0), 2)})`
             : 'Fama-French: factor data unavailable — connect to the internet and re-run')}
         </div>
       </div>`
@@ -1205,7 +1207,7 @@ function initBacktest() {
             </div>
             <div style="font-size:11px;color:var(--muted);margin-top:3px;">
               Jensen's Alpha &nbsp;·&nbsp;
-              ${Math.abs(ff3.alpha_t_stat || 0) > 2 ? '<span style="color:var(--green);">✓ significant</span>' : '<span style="color:var(--muted);">✗ not significant</span>'}
+              ${alphaT > 2 ? '<span style="color:var(--green);">✓ significant</span>' : alphaT < -2 ? '<span style="color:var(--red);">✗ significantly negative</span>' : '<span style="color:var(--muted);">✗ not significant</span>'}
               &nbsp;(|t|=${fmtN(Math.abs(ff3.alpha_t_stat || 0), 2)})
               &nbsp;·&nbsp; R²=${fmtN(ff3.r_squared, 3)}
             </div>

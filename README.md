@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/ML-ONNX%20transformer-3fb950?style=flat-square&logo=onnx&logoColor=white" alt="ONNX transformer">
 </p>
 
-<strong>Backtest any trading strategy on real historical prices, then do what almost no student project does &mdash; run the same statistical tests institutional quant funds use to decide whether the edge is genuine skill or just luck.</strong>
+<strong>Backtest any trading strategy on real historical prices, then run the same statistical tests institutional quant funds use to decide whether the edge is genuine skill or just luck.</strong>
 
 <br><br>
 
@@ -393,7 +393,7 @@ benchmark**, and a plain-English reason for every trade.
 
 ## What makes this different
 
-| Typical student trading project | AlphaGlyph |
+| Typical trading project | AlphaGlyph |
 |---|---|
 | "My Sharpe is 1.4" | "My Sharpe is 1.4, the Deflated Sharpe gives 91% it's real after 5 strategies, and the **PBO says the search that found it overfits 72% of the time**" |
 | Backtest and stop | After the backtest: skill test, DSR, Fama-French, CSCV/PBO, and a cost-sensitivity sweep |
