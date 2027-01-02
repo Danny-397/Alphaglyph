@@ -196,3 +196,13 @@ class TestCashInMarket:
 
         # The synthetic path moves over the window, so the two policies diverge.
         assert abs(mm['total_return'] - fm['total_return']) > 0.5
+
+    def test_walk_forward_starts_from_initial_capital(self):
+        # Growth of the reserve before the held-out period must not count.
+        r    = bt.run_backtest('custom', ['AAA'], '2020-06-01', '2021-06-01',
+                               100_000, True, 'moderate', 0.0, 0.0,
+                               cash_in_market=True, custom_rules=self._NEVER)
+        ec, spy = r['equity_curve'], _synth()['Close']
+        assert abs(ec[0]['value'] - 100_000) < 0.01
+        expected = (spy.loc[pd.Timestamp(ec[-1]['date'])] / spy.loc[pd.Timestamp(ec[0]['date'])] - 1) * 100
+        assert abs(r['metrics']['total_return'] - expected) < 0.01

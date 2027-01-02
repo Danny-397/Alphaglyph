@@ -404,7 +404,7 @@ def run_backtest(
 
         # Grow idle cash at the S&P 500's daily return (reserve held in VOO/SPY).
         today_spy = spy_close_map.get(date)
-        if today_spy:
+        if today_spy and recording:     # walk-forward: no growth before the graded period
             if cash_in_market and prev_spy_close:
                 cash *= today_spy / prev_spy_close
             prev_spy_close = today_spy

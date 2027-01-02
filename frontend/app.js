@@ -926,6 +926,13 @@ function initBacktest() {
     box.hidden = false
   }
 
+  // A curve's values on the given dates. Curves can start on different days or be
+  // sampled, so line them up by date, never by position.
+  function valuesOn(curve, dates) {
+    const byDate = new Map((curve || []).map(p => [p.date, p.value]))
+    return dates.map(d => byDate.get(d) ?? null)
+  }
+
   function renderBtChart(data) {
     const curve = data.equity_curve || []
     const spy   = data.spy_curve    || []
@@ -939,7 +946,7 @@ function initBacktest() {
       },
     ]
     if (spy.length) datasets.push({
-      label: 'SPY Benchmark', data: spy.map(p => p.value),
+      label: 'SPY Benchmark', data: valuesOn(spy, curve.map(p => p.date)),
       borderColor: '#5e6a63', borderWidth: 1.5, borderDash: [4, 4],
       fill: false, tension: 0.2, pointRadius: 0,
     })
@@ -1044,7 +1051,6 @@ function initBacktest() {
       return
     }
     const fc = mc.fan_chart
-    const actualValues = curve ? curve.map(p => p.value) : []
 
     mcChart = new Chart(el('mc-chart').getContext('2d'), {
       type: 'line',
@@ -1058,7 +1064,7 @@ function initBacktest() {
           { label: 'P5',           data: fc.p5,  borderColor: 'transparent', backgroundColor: 'transparent', fill: false, pointRadius: 0 },
           {
             label: 'Actual Strategy',
-            data:  fc.dates.map((d, i) => actualValues[i + 1] ?? null),
+            data:  valuesOn(curve, fc.dates),
             borderColor: '#16201b', borderWidth: 2.5, fill: false, pointRadius: 0,
           },
         ],
