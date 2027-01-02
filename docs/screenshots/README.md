@@ -1,13 +1,14 @@
 # Screenshots
 
-These PNGs are embedded in the main README's **Screenshots** section. All five
-are captured from the current UI (dark theme, ~1440px window):
+Captured from [alphaglyph.org](https://alphaglyph.org) in its current light design.
+All but `verdict.png` are in the main README's **Screenshots** section:
 
-- `verdict.png` — ⚗ Research tab, the Strategy Validation Report (skill test + DSR + Fama-French)
-- `backtest.png` — equity curve vs SPY + "Watch it trade" explained trades
-- `montecarlo.png` — Monte Carlo outcome-spread fan chart + distribution tables
-- `scanner.png` — Signal Scanner watchlist stance table
-- `optimizer.png` — Markowitz efficient frontier with the naive-mean caveat
+- `backtest.png`: a finished backtest (the "Ride the trend" preset), its verdict and equity curve vs SPY
+- `montecarlo.png`: the same run's Monte Carlo fan chart
+- `verdict.png`: the same run's Validation tab (skill test, Deflated Sharpe, Fama-French)
+- `scanner.png`: the Screener, with each strategy's stance on the watchlist
+- `optimizer.png`: the efficient frontier, with the naive-mean caveat
 
-To refresh one, re-capture from [alphaglyph.org](https://alphaglyph.org) (hard-refresh
-first so you're on the latest build), keep it under ~500 KB, and overwrite the file.
+To refresh them, with the README hero and demo GIF, run `python tools/capture_site.py`,
+then update the numbers in the README's alt text. `python tools/make_og.py` redraws the
+link preview.
