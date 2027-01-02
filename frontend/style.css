@@ -1190,7 +1190,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 40px; cu
   .bt-summary  { padding: 20px; font-size: 14px; }
   .verdict-line { font-size: 19px; }
   /* 16px inputs stop iOS Safari from zooming when a field is focused */
-  input[type="text"], input[type="number"], input[type="date"], select, .input, .select { font-size: 16px; height: 44px; }
+  input[type="text"], input[type="number"], input[type="date"], .form-row-2 input[type="date"], select, .input, .select { font-size: 16px; height: 44px; }
   .btn { height: 42px; }
   .btn-sm { height: 36px; }
   .data-table th, .data-table td { padding: 10px; }
